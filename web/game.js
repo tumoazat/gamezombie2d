@@ -585,11 +585,23 @@
         reloadWeapon();
       }
     }
+    if (gameState.status === 'ready_gate') {
+      gameState.status = 'playing';
+      playSound('reload');
+      return;
+    }
+
+    if (e.code === 'KeyQ') tryMeleePush();
     if (e.code === 'KeyH') useMedkit();
     if (e.code === 'KeyC') quickCraft();
     if (e.code === 'KeyE') tryInteract();
 
     if (e.code === 'Enter' || e.code === 'Space') {
+      if (gameState.status === 'ready_gate') {
+        gameState.status = 'playing';
+        playSound('reload');
+        return;
+      }
       if (gameState.status === 'stage_clear') {
         e.preventDefault();
         loadStageByIndex(gameState.stageIndex + 1, true);
@@ -631,6 +643,11 @@
             return;
           }
         }
+        return;
+      }
+      if (gameState.status === 'ready_gate') {
+        gameState.status = 'playing';
+        playSound('reload');
         return;
       }
       if (gameState.status === 'stage_clear') {
@@ -721,6 +738,8 @@
     medkits: 2,
     fireTimer: 0,
     shootAnimTimer: 0,
+    meleePushTimer: 0,
+    meleeCooldown: 0,
     isReloading: false,
     reloadTimer: 0,
     facingAngle: 0,
@@ -797,7 +816,7 @@
     recalcPlayerMaxHp();
 
     loadStageByIndex(gameState.stageIndex, false);
-    gameState.status = 'playing';
+    gameState.status = 'ready_gate';
     playSound('stage_clear');
   }
 
@@ -1092,6 +1111,80 @@
     player.ammo[w.ammoType] += added;
     playSound('heal');
     addFloatingText(`+${added} ${w.name} AMMO (Còn ${gameState.craftsLeftThisStage}/${gameState.maxCraftsThisStage} lượt)`, player.x, player.y - 20, '#38bdf8');
+  }
+
+  // ==========================================
+  // TACTICAL MELEE KNOCKBACK PUSH [Q]
+  // ==========================================
+  function tryMeleePush() {
+    if (player.meleeCooldown > 0 || player.isDodging || player.hp <= 0 || gameState.status !== 'playing') return;
+
+    const st = CAMPAIGN_STAGES[gameState.stageIndex] || CAMPAIGN_STAGES[0];
+    const pushStaminaCost = Math.round(20 * playerMods.dodgeStaminaMult * st.mutator.staminaCostMult);
+
+    if (player.stamina < pushStaminaCost) {
+      addFloatingText(`CẦN ${pushStaminaCost} STAMINA ĐỂ ĐẨY QUÁI!`, player.x, player.y - 18, '#f59e0b');
+      return;
+    }
+
+    player.stamina = Math.max(0, player.stamina - pushStaminaCost);
+    player.staminaRegenDelay = 0.50;
+    player.meleeCooldown = 0.75;
+    player.meleePushTimer = 0.22;
+    gameState.screenShake = 6;
+    playSound('hit');
+
+    // Spawn visual slash / impact shockwave in front of player
+    const pushAngle = player.facingAngle;
+    const fxX = player.x + Math.cos(pushAngle) * 20;
+    const fxY = player.y + Math.sin(pushAngle) * 20;
+    spawnVfx('Telegraph_Shockwave_Ring', fxX, fxY, 0.45, 0.22, 'bossHud');
+    spawnVfx('VFX_Impact_1', fxX, fxY, 0.45, 0.16);
+
+    const PUSH_RANGE = 48; // Phạm vi cận chiến áp sát
+    let pushedCount = 0;
+
+    for (let j = enemies.length - 1; j >= 0; j--) {
+      const e = enemies[j];
+      const dx = e.x - player.x;
+      const dy = e.y - player.y;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist <= PUSH_RANGE + e.radius) {
+        // Kiểm tra góc quét phía trước (khoảng 140 độ) hoặc cực sát người
+        const angToEnemy = Math.atan2(dy, dx);
+        let angDiff = Math.abs(angToEnemy - pushAngle);
+        if (angDiff > Math.PI) angDiff = Math.PI * 2 - angDiff;
+
+        if (angDiff < 1.35 || dist < 24) {
+          pushedCount++;
+          const pushForce = e.type === 'boss' ? 32 : (e.type === 'tank' || e.type === 'juggernaut' ? 58 : 92);
+          const pushDirX = dist > 0.001 ? dx / dist : Math.cos(pushAngle);
+          const pushDirY = dist > 0.001 ? dy / dist : Math.sin(pushAngle);
+
+          e.x += pushDirX * pushForce;
+          e.y += pushDirY * pushForce;
+          e.stagger = 0.45;
+          e.hurtTimer = 0.28;
+          resolveEntityObstacleCollisions(e);
+
+          // Gây chút sát thương va đập và choáng
+          e.hp -= 12;
+          spawnVfx('VFX_Impact_0', e.x, e.y, 0.35, 0.14);
+          addFloatingText('STUN & PUSH!', e.x, e.y - 18, '#38bdf8');
+
+          if (e.hp <= 0) {
+            applyDamageToEnemy(j, 1, e.x, e.y, 0);
+          }
+        }
+      }
+    }
+
+    if (pushedCount > 0) {
+      addFloatingText(`ĐÃ ĐẨY VĂNG ${pushedCount} QUÁI!`, player.x, player.y - 28, '#38bdf8');
+    } else {
+      addFloatingText('CẬN CHIẾN ĐẨY LÙI [Q]', player.x, player.y - 20, '#94a3b8');
+    }
   }
 
   function tryDodge() {
@@ -1567,6 +1660,8 @@
 
     if (player.invulnerableTimer > 0) player.invulnerableTimer -= dt;
     if (player.shootAnimTimer > 0) player.shootAnimTimer -= dt;
+    if (player.meleePushTimer > 0) player.meleePushTimer -= dt;
+    if (player.meleeCooldown > 0) player.meleeCooldown -= dt;
     if (player.fireTimer > 0) player.fireTimer -= dt;
     if (player.dodgeCooldown > 0) player.dodgeCooldown -= dt;
 
@@ -2414,6 +2509,36 @@
         ctx.font = 'bold 11px monospace';
         ctx.fillText('BẮT ĐẦU CHIẾN DỊCH [ENTER]', V_WIDTH / 2, 204);
       }
+    } else if (gameState.status === 'ready_gate') {
+      ctx.fillStyle = 'rgba(6, 8, 15, 0.78)';
+      ctx.fillRect(0, 0, V_WIDTH, V_HEIGHT);
+
+      ctx.fillStyle = '#facc15';
+      ctx.font = 'bold 15px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`MÀN ${stageInfo.id}: SẴN SÀNG CHIẾN ĐẤU`, V_WIDTH / 2, 88);
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 10px monospace';
+      ctx.fillText(`Đã nạp Đột biến: ${gameState.chosenCards.length > 0 ? gameState.chosenCards[gameState.chosenCards.length - 1].title : 'Cơ bản'}`, V_WIDTH / 2, 112);
+
+      ctx.fillStyle = '#f87171';
+      ctx.font = 'bold 8.5px monospace';
+      ctx.fillText('Cơ chế phòng thủ: Bị quái dí sát bấm [Q] để đẩy văng và gây choáng!', V_WIDTH / 2, 134);
+
+      ctx.fillStyle = '#e11d48';
+      ctx.fillRect(V_WIDTH / 2 - 120, 162, 240, 36);
+      ctx.strokeStyle = '#fda4af';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(V_WIDTH / 2 - 120, 162, 240, 36);
+      ctx.lineWidth = 1;
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 10px monospace';
+      ctx.fillText('CLICK CHUỘT HOẶC NHẤN PHÍM BẤT KỲ ĐỂ BẮT ĐẦU', V_WIDTH / 2, 184);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '8px monospace';
+      ctx.fillText('(Quái vật và nhân vật đều đang đóng băng chờ bạn sẵn sàng)', V_WIDTH / 2, 214);
     } else if (gameState.status === 'stage_clear') {
       ctx.fillStyle = 'rgba(6, 8, 15, 0.84)';
       ctx.fillRect(0, 0, V_WIDTH, V_HEIGHT);
