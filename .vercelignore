@@ -17,3 +17,7 @@ test-results.xml
 *.log
 !web/**
 !web/assets/**
+web/assets/**/*.png
+web/assets/**/*.json
+web/assets/**/*.meta
+web/**/*.meta
