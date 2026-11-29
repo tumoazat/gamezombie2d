@@ -40,6 +40,21 @@
   let bgmFilter = null;
   let bgmPulseTimer = null;
   let isBgmRunning = false;
+  const loadedAudioBuffers = {};
+
+  function preloadAudioClip(key, url) {
+    if (!audioCtx) return;
+    fetch(url)
+      .then(res => {
+        if (!res.ok) throw new Error('Audio not found');
+        return res.arrayBuffer();
+      })
+      .then(buf => audioCtx.decodeAudioData(buf))
+      .then(decoded => {
+        loadedAudioBuffers[key] = decoded;
+      })
+      .catch(() => {});
+  }
 
   function initAudio() {
     if (!audioCtx) {
@@ -54,6 +69,11 @@
         bgmMasterGain.gain.setValueAtTime(isAudioMuted ? 0 : 0.12, audioCtx.currentTime);
         bgmMasterGain.connect(audioCtx.destination);
       }
+    }
+    if (audioCtx) {
+      if (!loadedAudioBuffers['pistol_matilda']) preloadAudioClip('pistol_matilda', 'audio/matilda-gun-sound-effect.mp3');
+      if (!loadedAudioBuffers['gun_m19']) preloadAudioClip('gun_m19', 'audio/m19-gun-sound-effect.mp3');
+      if (!loadedAudioBuffers['ui_select']) preloadAudioClip('ui_select', 'audio/residentevil2-select.mp3');
     }
     if (audioCtx && audioCtx.state === 'suspended') {
       audioCtx.resume();
@@ -183,7 +203,40 @@
     if (!audioCtx || isAudioMuted) return;
     const now = audioCtx.currentTime;
     try {
-      if (type === 'pistol') {
+      if (type === 'ui_select') {
+        if (loadedAudioBuffers['ui_select']) {
+          const src = audioCtx.createBufferSource();
+          src.buffer = loadedAudioBuffers['ui_select'];
+          const g = audioCtx.createGain();
+          g.gain.setValueAtTime(0.55, now);
+          src.connect(g);
+          routeNode(g, sourceX);
+          src.start(now);
+          return;
+        }
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.setValueAtTime(1320, now + 0.05);
+        g.gain.setValueAtTime(0.25, now);
+        g.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+        osc.connect(g);
+        routeNode(g, sourceX);
+        osc.start(now);
+        osc.stop(now + 0.12);
+        return;
+      } else if (type === 'pistol') {
+        if (loadedAudioBuffers['pistol_matilda']) {
+          const src = audioCtx.createBufferSource();
+          src.buffer = loadedAudioBuffers['pistol_matilda'];
+          const g = audioCtx.createGain();
+          g.gain.setValueAtTime(0.68, now);
+          src.connect(g);
+          routeNode(g, sourceX);
+          src.start(now);
+          return;
+        }
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sawtooth';
@@ -209,6 +262,29 @@
         routeNode(nGain, sourceX);
         noise.start(now);
       } else if (type === 'shotgun') {
+        if (loadedAudioBuffers['gun_m19']) {
+          const src = audioCtx.createBufferSource();
+          src.buffer = loadedAudioBuffers['gun_m19'];
+          const g = audioCtx.createGain();
+          g.gain.setValueAtTime(0.75, now);
+          src.connect(g);
+          routeNode(g, sourceX);
+          src.start(now);
+
+          // Add heavy sub-bass foundation
+          const sub = audioCtx.createOscillator();
+          const subG = audioCtx.createGain();
+          sub.type = 'sine';
+          sub.frequency.setValueAtTime(130, now);
+          sub.frequency.exponentialRampToValueAtTime(30, now + 0.28);
+          subG.gain.setValueAtTime(0.58, now);
+          subG.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+          sub.connect(subG);
+          routeNode(subG, sourceX);
+          sub.start(now);
+          sub.stop(now + 0.28);
+          return;
+        }
         // Sub-bass heavy boom
         const osc = audioCtx.createOscillator();
         const oscGain = audioCtx.createGain();
@@ -909,6 +985,7 @@
       if (e.code === 'Enter' || e.code === 'Space') {
         e.preventDefault();
         if (allAssetsReady) {
+          playSound('ui_select');
           openBuffDraft();
         }
       }
@@ -980,6 +1057,7 @@
     if (e.button === 0) {
       if (gameState.status === 'start_menu') {
         if (allAssetsReady) {
+          playSound('ui_select');
           openBuffDraft();
         }
         return;
@@ -1162,6 +1240,7 @@
   function chooseDraftCard(cardIdx) {
     const card = gameState.draftCards[cardIdx];
     if (!card) return;
+    playSound('ui_select');
     card.apply(playerMods);
     gameState.chosenCards.push(card);
     recalcPlayerMaxHp();
