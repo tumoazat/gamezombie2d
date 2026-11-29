@@ -3216,6 +3216,20 @@
         if (visible) {
           drawSprite('player', getPlayerSpriteName(), player.x, player.y + 10, 0.30, player.flipX);
         }
+        // Diegetic micro HP & Stamina bars under player's feet during active combat
+        if (gameState.status === 'playing' && (player.hp < player.maxHp || player.stamina < player.maxStamina - 1 || player.isReloading)) {
+          const bx = Math.floor(player.x - 11);
+          const by = Math.floor(player.y + 13);
+          ctx.fillStyle = 'rgba(5, 8, 15, 0.72)';
+          ctx.fillRect(bx - 1, by - 1, 24, 6);
+          ctx.fillStyle = player.hp > 35 ? '#e11d48' : '#ef4444';
+          ctx.fillRect(bx, by, 22 * Math.max(0, player.hp / player.maxHp), 2);
+          ctx.fillStyle = player.isReloading ? '#38bdf8' : (player.stamina >= 35 ? '#f59e0b' : '#64748b');
+          const subRatio = player.isReloading
+            ? Math.max(0, 1 - (player.reloadTimer / (WEAPONS[player.activeSlot].reloadTime * playerMods.reloadMult)))
+            : Math.max(0, player.stamina / player.maxStamina);
+          ctx.fillRect(bx, by + 2.5, 22 * subRatio, 1.5);
+        }
       } else {
         const e = item.ref;
         drawEnemyWithAnimation(e);
@@ -3262,117 +3276,128 @@
     ctx.restore();
 
     // ==========================================
-    // 13. HUD UI (HP + STAMINA + CRAFT QUOTA + RESOURCES)
+    // 13. COMPACT TRANSLUCENT HUD WITH SMART PROXIMITY AUTO-FADE
     // ==========================================
-    // Top-Left: HP & Stamina Panel
-    ctx.fillStyle = 'rgba(11, 15, 25, 0.90)';
-    ctx.fillRect(6, 6, 148, 38);
-    ctx.strokeStyle = '#334155';
-    ctx.strokeRect(6, 6, 148, 38);
-    drawUiSprite('hud', 'HUD_Icon_Health', 8, 8, 20, 20);
+    const pScreenX = player.x - camera.x;
+    const pScreenY = player.y - camera.y;
 
-    // HP Bar
-    ctx.fillStyle = '#1e293b';
-    ctx.fillRect(30, 9, 118, 13);
-    ctx.fillStyle = player.hp > 35 ? '#e11d48' : '#ef4444';
-    ctx.fillRect(31, 10, 116 * Math.max(0, player.hp / player.maxHp), 11);
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 8px monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText(`HP: ${Math.ceil(player.hp)} / ${player.maxHp}`, 90, 19);
-
-    // Stamina Bar
-    drawUiSprite('hud', 'HUD_Icon_Dodge', 10, 26, 15, 15);
-    ctx.fillStyle = '#1e293b';
-    ctx.fillRect(30, 26, 118, 12);
-    ctx.fillStyle = player.stamina >= 35 ? '#f59e0b' : '#64748b';
-    ctx.fillRect(31, 27, 116 * Math.max(0, player.stamina / player.maxStamina), 10);
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 7.5px monospace';
-    ctx.fillText(`STAMINA: ${Math.floor(player.stamina)}/${player.maxStamina}`, 90, 35);
-
-    // Resources Panel (Scrap + Gunpowder + Medkit + Limited Craft Quota)
-    ctx.fillStyle = 'rgba(11, 15, 25, 0.90)';
-    ctx.fillRect(6, 47, 178, 32);
-    ctx.strokeStyle = '#334155';
-    ctx.strokeRect(6, 47, 178, 32);
-
-    drawUiSprite('outpost', 'Outpost_Scrap_Metal', 8, 49, 14, 14);
-    ctx.font = 'bold 7.5px monospace';
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#38bdf8';
-    ctx.fillText(`${player.scrap}`, 24, 59);
-
-    drawUiSprite('outpost', 'Outpost_Gunpowder', 48, 49, 14, 14);
-    ctx.fillStyle = '#fb923c';
-    ctx.fillText(`${player.gunpowder}`, 64, 59);
-
-    drawUiSprite('outpost', 'Outpost_Medkit_Small', 88, 49, 14, 14);
-    ctx.fillStyle = '#4ade80';
-    ctx.fillText(`${player.medkits} [H]`, 104, 59);
-
-    ctx.fillStyle = gameState.craftsLeftThisStage > 0 ? '#facc15' : '#ef4444';
-    ctx.fillText(`CRAFT [C]: ${gameState.craftsLeftThisStage}/${gameState.maxCraftsThisStage} lượt (6 Scrap+1 Thuốc)`, 10, 73);
-
-    // Bottom-Left: Weapon & Scarce Ammo
-    const w = WEAPONS[player.activeSlot];
-    ctx.fillStyle = 'rgba(11, 15, 25, 0.90)';
-    ctx.fillRect(6, V_HEIGHT - 42, 160, 36);
-    ctx.strokeStyle = '#334155';
-    ctx.strokeRect(6, V_HEIGHT - 42, 160, 36);
-    drawUiSprite('weapons', w.sprite, 8, V_HEIGHT - 40, 32, 32);
-    drawUiSprite('hud', 'HUD_Icon_Ammo', 42, V_HEIGHT - 38, 15, 15);
-    ctx.font = 'bold 8px monospace';
-    ctx.fillStyle = '#f59e0b';
-    ctx.fillText(`${w.name} T${player.weaponTier} (${Math.round(playerMods.dmgMult * 100)}%)`, 58, V_HEIGHT - 27);
-    ctx.font = 'bold 10px monospace';
-    const lowAmmo = player.ammo[w.ammoType] <= w.magSize;
-    ctx.fillStyle = player.isReloading ? '#fb7185' : (lowAmmo ? '#facc15' : '#ffffff');
-    ctx.fillText(player.isReloading ? 'RELOADING...' : `${player.currentMag[player.activeSlot]} / ${player.ammo[w.ammoType]}`, 44, V_HEIGHT - 13);
-
-    // Bottom-Center: QuickSlots
-    for (let sIdx = 1; sIdx <= 3; sIdx++) {
-      const sx = V_WIDTH / 2 - 48 + (sIdx - 1) * 34;
-      const sy = V_HEIGHT - 34;
-      ctx.fillStyle = player.activeSlot === sIdx ? 'rgba(225, 29, 72, 0.35)' : 'rgba(15, 23, 42, 0.85)';
-      ctx.fillRect(sx, sy, 28, 28);
-      ctx.strokeStyle = player.activeSlot === sIdx ? '#fb7185' : '#334155';
-      ctx.strokeRect(sx, sy, 28, 28);
-      drawUiSprite('weapons', WEAPONS[sIdx].sprite, sx + 2, sy + 2, 24, 24);
-      ctx.fillStyle = '#e2e8f0';
-      ctx.font = 'bold 7px monospace';
-      ctx.fillText(`${sIdx}`, sx + 3, sy + 8);
+    function hudAlphaForRect(rx, ry, rw, rh) {
+      if (gameState.status !== 'playing') return 0.90;
+      const pad = 18;
+      const playerNear = pScreenX >= rx - pad && pScreenX <= rx + rw + pad && pScreenY >= ry - pad && pScreenY <= ry + rh + pad;
+      const mouseNear = mouse.x >= rx - 8 && mouse.x <= rx + rw + 8 && mouse.y >= ry - 8 && mouse.y <= ry + rh + 8;
+      return (playerNear || mouseNear) ? 0.30 : 0.90;
     }
 
-    // Top-Center: Boss Health Bar + Current Moveset Alert
+    function drawHudText(text, x, y, color, align = 'left') {
+      ctx.textAlign = align;
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
+      ctx.fillText(text, x + 0.8, y + 0.8);
+      ctx.fillStyle = color;
+      ctx.fillText(text, x, y);
+    }
+
+    // --- TOP-LEFT: Compact HP + Stamina + Single-Row Resources (126 x 37) ---
+    ctx.save();
+    ctx.globalAlpha = hudAlphaForRect(5, 5, 126, 37);
+    ctx.fillStyle = 'rgba(8, 12, 22, 0.56)';
+    ctx.fillRect(5, 5, 126, 37);
+    ctx.strokeStyle = player.hp <= 35 ? 'rgba(239, 68, 68, 0.85)' : 'rgba(71, 85, 105, 0.65)';
+    ctx.strokeRect(5, 5, 126, 37);
+
+    // HP Bar (sleek)
+    drawUiSprite('hud', 'HUD_Icon_Health', 7, 7, 11, 11);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+    ctx.fillRect(20, 8, 107, 9);
+    ctx.fillStyle = player.hp > 35 ? '#e11d48' : '#ef4444';
+    ctx.fillRect(21, 9, 105 * Math.max(0, player.hp / player.maxHp), 7);
+    ctx.font = 'bold 7px monospace';
+    drawHudText(`${Math.ceil(player.hp)}/${player.maxHp}`, 73, 15, '#ffffff', 'center');
+
+    // Stamina Bar (ultra-slim)
+    drawUiSprite('hud', 'HUD_Icon_Dodge', 8, 19, 9, 9);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+    ctx.fillRect(20, 20, 107, 6);
+    ctx.fillStyle = player.stamina >= 35 ? '#f59e0b' : '#64748b';
+    ctx.fillRect(21, 21, 105 * Math.max(0, player.stamina / player.maxStamina), 4);
+
+    // Compact 1-Line Resource Strip (Scrap | Gunpowder | Medkit | Craft)
+    ctx.font = 'bold 6.5px monospace';
+    drawUiSprite('outpost', 'Outpost_Scrap_Metal', 7, 29, 10, 10);
+    drawHudText(`${player.scrap}`, 18, 37, '#38bdf8', 'left');
+
+    drawUiSprite('outpost', 'Outpost_Gunpowder', 34, 29, 10, 10);
+    drawHudText(`${player.gunpowder}`, 45, 37, '#fb923c', 'left');
+
+    drawUiSprite('outpost', 'Outpost_Medkit_Small', 58, 29, 10, 10);
+    drawHudText(`${player.medkits}[H]`, 69, 37, '#4ade80', 'left');
+
+    drawHudText(`C:${gameState.craftsLeftThisStage}/${gameState.maxCraftsThisStage}`, 127, 37, gameState.craftsLeftThisStage > 0 ? '#facc15' : '#ef4444', 'right');
+    ctx.restore();
+
+    // --- BOTTOM-LEFT: Compact Weapon & Ammo Pill (118 x 24) ---
+    const w = WEAPONS[player.activeSlot];
+    ctx.save();
+    ctx.globalAlpha = hudAlphaForRect(5, V_HEIGHT - 29, 118, 24);
+    ctx.fillStyle = 'rgba(8, 12, 22, 0.56)';
+    ctx.fillRect(5, V_HEIGHT - 29, 118, 24);
+    ctx.strokeStyle = 'rgba(71, 85, 105, 0.65)';
+    ctx.strokeRect(5, V_HEIGHT - 29, 118, 24);
+    drawUiSprite('weapons', w.sprite, 7, V_HEIGHT - 28, 22, 22);
+    ctx.font = 'bold 6.5px monospace';
+    drawHudText(`${w.name} T${player.weaponTier}`, 31, V_HEIGHT - 20, '#f59e0b', 'left');
+    ctx.font = 'bold 8.5px monospace';
+    const lowAmmo = player.ammo[w.ammoType] <= w.magSize;
+    const ammoColor = player.isReloading ? '#fb7185' : (lowAmmo ? '#facc15' : '#ffffff');
+    drawHudText(player.isReloading ? 'RELOAD...' : `${player.currentMag[player.activeSlot]} / ${player.ammo[w.ammoType]}`, 31, V_HEIGHT - 9, ammoColor, 'left');
+    ctx.restore();
+
+    // --- BOTTOM-CENTER: Compact QuickSlots (21 x 21) ---
+    ctx.save();
+    ctx.globalAlpha = hudAlphaForRect(V_WIDTH / 2 - 36, V_HEIGHT - 26, 72, 22);
+    for (let sIdx = 1; sIdx <= 3; sIdx++) {
+      const sx = V_WIDTH / 2 - 35 + (sIdx - 1) * 25;
+      const sy = V_HEIGHT - 26;
+      ctx.fillStyle = player.activeSlot === sIdx ? 'rgba(225, 29, 72, 0.35)' : 'rgba(8, 12, 22, 0.55)';
+      ctx.fillRect(sx, sy, 21, 21);
+      ctx.strokeStyle = player.activeSlot === sIdx ? '#fb7185' : 'rgba(71, 85, 105, 0.65)';
+      ctx.strokeRect(sx, sy, 21, 21);
+      drawUiSprite('weapons', WEAPONS[sIdx].sprite, sx + 1, sy + 2, 18, 18);
+      ctx.font = 'bold 6px monospace';
+      drawHudText(`${sIdx}`, sx + 2, sy + 7, '#e2e8f0', 'left');
+    }
+    ctx.restore();
+
+    // --- TOP-CENTER: Sleek Boss Health Bar ---
     const boss = enemies.find((e) => e.type === 'boss');
     if (boss) {
-      ctx.fillStyle = 'rgba(15, 18, 28, 0.94)';
-      ctx.fillRect(V_WIDTH / 2 - 102, 6, 204, 24);
+      ctx.save();
+      ctx.globalAlpha = hudAlphaForRect(V_WIDTH / 2 - 86, 5, 172, 17);
+      ctx.fillStyle = 'rgba(10, 12, 22, 0.68)';
+      ctx.fillRect(V_WIDTH / 2 - 86, 5, 172, 17);
       ctx.strokeStyle = boss.isEnraged ? '#fb7185' : '#ef4444';
-      ctx.strokeRect(V_WIDTH / 2 - 102, 6, 204, 24);
+      ctx.strokeRect(V_WIDTH / 2 - 86, 5, 172, 17);
       ctx.fillStyle = boss.isEnraged ? '#e11d48' : '#b91c1c';
-      ctx.fillRect(V_WIDTH / 2 - 99, 9, 198 * Math.max(0, boss.hp / boss.maxHp), 18);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 7.5px monospace';
-      ctx.textAlign = 'center';
+      ctx.fillRect(V_WIDTH / 2 - 84, 7, 168 * Math.max(0, boss.hp / boss.maxHp), 13);
+      ctx.font = 'bold 7px monospace';
       const moveLabel = boss.currentAttack ? ` [${boss.currentAttack.toUpperCase()}]` : '';
-      const bossName = boss.isMiniBoss ? 'MINI-BOSS TITAN' : 'THE BIO-TITAN';
-      ctx.fillText(`${bossName}${moveLabel}: ${Math.ceil(boss.hp)}/${boss.maxHp}`, V_WIDTH / 2, 21);
+      const bossName = boss.isMiniBoss ? 'MINI-BOSS' : 'BIO-TITAN';
+      drawHudText(`${bossName}${moveLabel}: ${Math.ceil(boss.hp)}/${boss.maxHp}`, V_WIDTH / 2, 16, '#ffffff', 'center');
+      ctx.restore();
     }
 
-    // Top-Right: Floor & Stage + Mutator Debuff Summary
-    ctx.fillStyle = 'rgba(11, 15, 25, 0.90)';
-    ctx.fillRect(V_WIDTH - 140, 6, 134, 34);
-    ctx.strokeStyle = '#334155';
-    ctx.strokeRect(V_WIDTH - 140, 6, 134, 34);
-    ctx.font = 'bold 8px monospace';
-    ctx.fillStyle = '#facc15';
-    ctx.textAlign = 'right';
-    ctx.fillText(`MÀN ${stageInfo.id} (T${stageInfo.floor}/3) • ${enemies.length} QUÁI`, V_WIDTH - 10, 18);
-    ctx.font = '7px monospace';
-    ctx.fillStyle = '#fb7185';
-    ctx.fillText(`HP Quái x${(stageInfo.mutator.enemyHpMult * (1 + playerMods.enemyHpBonus)).toFixed(2)} | Thẻ: ${gameState.chosenCards.length}`, V_WIDTH - 10, 32);
+    // --- TOP-RIGHT: Compact Stage & Enemy Counter Pill (106 x 23) ---
+    ctx.save();
+    ctx.globalAlpha = hudAlphaForRect(V_WIDTH - 111, 5, 106, 23);
+    ctx.fillStyle = 'rgba(8, 12, 22, 0.56)';
+    ctx.fillRect(V_WIDTH - 111, 5, 106, 23);
+    ctx.strokeStyle = 'rgba(71, 85, 105, 0.65)';
+    ctx.strokeRect(V_WIDTH - 111, 5, 106, 23);
+    ctx.font = 'bold 7.5px monospace';
+    drawHudText(`MÀN ${stageInfo.id} • ${enemies.length} QUÁI`, V_WIDTH - 9, 14, '#facc15', 'right');
+    ctx.font = 'bold 6.5px monospace';
+    drawHudText(`T${stageInfo.floor}/3 | x${(stageInfo.mutator.enemyHpMult * (1 + playerMods.enemyHpBonus)).toFixed(1)} | Thẻ:${gameState.chosenCards.length}`, V_WIDTH - 9, 24, '#fb7185', 'right');
+    ctx.restore();
 
     // Stage Banner (Tự mờ dần và biến mất trong 1.0 giây để không cản trở tầm nhìn)
     if (gameState.bannerTimer > 0 && gameState.status === 'playing') {
