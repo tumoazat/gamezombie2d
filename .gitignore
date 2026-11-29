@@ -118,3 +118,9 @@ test-results.xml
 CLAUDE.md
 AI_*.md
 production/session-state/
+
+# Raw generated phase asset folders
+Phase1_Combat_Prototype_Assets/
+Phase2_Escalation_Zone_Assets/
+Phase3_Final_Escape_and_Giant_Boss_Assets/
+Phase4_Post_Apocalyptic_Military_Outpost_Assets/
