@@ -1,0 +1,104 @@
+{
+  "texture": "environment_props_sheet.png",
+  "ppu": 16,
+  "cellWidth": 96,
+  "cellHeight": 96,
+  "sprites": [
+    {
+      "name": "Prop_WoodenCrate_Stack",
+      "col": 0,
+      "row": 0,
+      "x": 0,
+      "y": 96,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.1,
+      "category": "Obstacle_Destructible"
+    },
+    {
+      "name": "Prop_Toxic_Barrel",
+      "col": 1,
+      "row": 0,
+      "x": 96,
+      "y": 96,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.1,
+      "category": "Obstacle_Hazard"
+    },
+    {
+      "name": "Prop_Concrete_Rubble",
+      "col": 2,
+      "row": 0,
+      "x": 192,
+      "y": 96,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.1,
+      "category": "Obstacle_Solid"
+    },
+    {
+      "name": "Prop_Military_SupplyCrate",
+      "col": 3,
+      "row": 0,
+      "x": 288,
+      "y": 96,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.1,
+      "category": "Loot_Container"
+    },
+    {
+      "name": "Prop_Ammo_Canister",
+      "col": 0,
+      "row": 1,
+      "x": 0,
+      "y": 0,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.1,
+      "category": "Loot_Ammo"
+    },
+    {
+      "name": "Prop_Sandbag_Barricade",
+      "col": 1,
+      "row": 1,
+      "x": 96,
+      "y": 0,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.1,
+      "category": "Cover_Low"
+    },
+    {
+      "name": "Prop_Concrete_Jersey_Barrier",
+      "col": 2,
+      "row": 1,
+      "x": 192,
+      "y": 0,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.1,
+      "category": "Obstacle_Solid"
+    },
+    {
+      "name": "Prop_Diesel_Generator",
+      "col": 3,
+      "row": 1,
+      "x": 288,
+      "y": 0,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.1,
+      "category": "Obstacle_Solid"
+    }
+  ]
+}

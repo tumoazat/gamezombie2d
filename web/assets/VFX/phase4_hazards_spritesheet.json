@@ -1,0 +1,112 @@
+{
+  "texture": "phase4_hazards_spritesheet.png",
+  "ppu": 16,
+  "cellWidth": 96,
+  "cellHeight": 96,
+  "sprites": [
+    {
+      "name": "Hazard_Acid_Pool_0",
+      "col": 0,
+      "row": 0,
+      "x": 0,
+      "y": 96,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Hazard_Acid_Pool",
+      "loop": true
+    },
+    {
+      "name": "Hazard_Acid_Pool_1",
+      "col": 1,
+      "row": 0,
+      "x": 96,
+      "y": 96,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Hazard_Acid_Pool",
+      "loop": true
+    },
+    {
+      "name": "Hazard_Fire_Pool_0",
+      "col": 2,
+      "row": 0,
+      "x": 192,
+      "y": 96,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Hazard_Fire_Pool",
+      "loop": true
+    },
+    {
+      "name": "Hazard_Fire_Pool_1",
+      "col": 3,
+      "row": 0,
+      "x": 288,
+      "y": 96,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Hazard_Fire_Pool",
+      "loop": true
+    },
+    {
+      "name": "Hazard_Toxic_Cloud_0",
+      "col": 0,
+      "row": 1,
+      "x": 0,
+      "y": 0,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Hazard_Toxic_Cloud",
+      "loop": true
+    },
+    {
+      "name": "Hazard_Projectile_Acid",
+      "col": 1,
+      "row": 1,
+      "x": 96,
+      "y": 0,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Hazard_Projectile",
+      "loop": false
+    },
+    {
+      "name": "Hazard_Sparks_Burst",
+      "col": 2,
+      "row": 1,
+      "x": 192,
+      "y": 0,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Hazard_Sparks",
+      "loop": false
+    },
+    {
+      "name": "Hazard_Scorch_Decal",
+      "col": 3,
+      "row": 1,
+      "x": 288,
+      "y": 0,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Hazard_Decal",
+      "loop": false
+    }
+  ]
+}

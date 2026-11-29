@@ -1,0 +1,494 @@
+fileFormatVersion: 2
+guid: 28664d08a50c3b046b24d412bcd84a86
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8158201871974266078
+    second: phase4_outpost_loot_spritesheet_0
+  - first:
+      213: 7551421988271042952
+    second: phase4_outpost_loot_spritesheet_1
+  - first:
+      213: 6217449422257603489
+    second: phase4_outpost_loot_spritesheet_2
+  - first:
+      213: 1838363936003705513
+    second: phase4_outpost_loot_spritesheet_3
+  - first:
+      213: 8592104318201511136
+    second: phase4_outpost_loot_spritesheet_4
+  - first:
+      213: -5461829870576113717
+    second: phase4_outpost_loot_spritesheet_5
+  - first:
+      213: 750710549381069307
+    second: phase4_outpost_loot_spritesheet_6
+  - first:
+      213: -7560969844772480536
+    second: phase4_outpost_loot_spritesheet_7
+  - first:
+      213: 854044499267618164
+    second: phase4_outpost_loot_spritesheet_8
+  - first:
+      213: -3065790526162855908
+    second: phase4_outpost_loot_spritesheet_9
+  - first:
+      213: 8328405331934047289
+    second: phase4_outpost_loot_spritesheet_10
+  - first:
+      213: 2753862121081969010
+    second: phase4_outpost_loot_spritesheet_11
+  - first:
+      213: 5294582095350523968
+    second: phase4_outpost_loot_spritesheet_12
+  - first:
+      213: 2500305748285611340
+    second: Outpost_Scrap_Metal
+  - first:
+      213: -7716198963946571941
+    second: Outpost_Gunpowder
+  - first:
+      213: 1492681832246047293
+    second: Outpost_Medkit_Small
+  - first:
+      213: 1942830190054786130
+    second: Outpost_Ammo_Crate
+  - first:
+      213: 2368965442914059844
+    second: Outpost_Attachment_Suppressor
+  - first:
+      213: 5012661209956617964
+    second: Outpost_Attachment_Magazine
+  - first:
+      213: -4486341189825276549
+    second: Outpost_Attachment_RedDot
+  - first:
+      213: 8738332148480942584
+    second: Outpost_Attachment_Scope
+  - first:
+      213: -2537848028659436019
+    second: Outpost_Weapon_Rifle
+  - first:
+      213: -8964391769362443389
+    second: Outpost_Workbench
+  - first:
+      213: 648505310618435694
+    second: Outpost_Military_Barricade
+  - first:
+      213: 2973136620487186887
+    second: Outpost_Radar_Terminal
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Outpost_Scrap_Metal
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4d5e64b4ded2b220800000000000000
+      internalID: 2500305748285611340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Outpost_Gunpowder
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b573ab9aced8ae490800000000000000
+      internalID: -7716198963946571941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Outpost_Medkit_Small
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3274b5c73217b410800000000000000
+      internalID: 1492681832246047293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Outpost_Ammo_Crate
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 254ce19a3c156fa10800000000000000
+      internalID: 1942830190054786130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Outpost_Attachment_Suppressor
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 446811ed48140e020800000000000000
+      internalID: 2368965442914059844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Outpost_Attachment_Magazine
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cee08deefcc809540800000000000000
+      internalID: 5012661209956617964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Outpost_Attachment_RedDot
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b75d24f15705db1c0800000000000000
+      internalID: -4486341189825276549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Outpost_Attachment_Scope
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f125979acac44970800000000000000
+      internalID: 8738332148480942584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Outpost_Weapon_Rifle
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0634ddf9a0c7ccd0800000000000000
+      internalID: -2537848028659436019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Outpost_Workbench
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38357bf5e25189380800000000000000
+      internalID: -8964391769362443389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Outpost_Military_Barricade
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e60cd52e424fff800800000000000000
+      internalID: 648505310618435694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Outpost_Radar_Terminal
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c918d40104b24920800000000000000
+      internalID: 2973136620487186887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Outpost_Ammo_Crate: 1942830190054786130
+      Outpost_Attachment_Magazine: 5012661209956617964
+      Outpost_Attachment_RedDot: -4486341189825276549
+      Outpost_Attachment_Scope: 8738332148480942584
+      Outpost_Attachment_Suppressor: 2368965442914059844
+      Outpost_Gunpowder: -7716198963946571941
+      Outpost_Medkit_Small: 1492681832246047293
+      Outpost_Military_Barricade: 648505310618435694
+      Outpost_Radar_Terminal: 2973136620487186887
+      Outpost_Scrap_Metal: 2500305748285611340
+      Outpost_Weapon_Rifle: -2537848028659436019
+      Outpost_Workbench: -8964391769362443389
+      phase4_outpost_loot_spritesheet_0: -8158201871974266078
+      phase4_outpost_loot_spritesheet_1: 7551421988271042952
+      phase4_outpost_loot_spritesheet_10: 8328405331934047289
+      phase4_outpost_loot_spritesheet_11: 2753862121081969010
+      phase4_outpost_loot_spritesheet_12: 5294582095350523968
+      phase4_outpost_loot_spritesheet_2: 6217449422257603489
+      phase4_outpost_loot_spritesheet_3: 1838363936003705513
+      phase4_outpost_loot_spritesheet_4: 8592104318201511136
+      phase4_outpost_loot_spritesheet_5: -5461829870576113717
+      phase4_outpost_loot_spritesheet_6: 750710549381069307
+      phase4_outpost_loot_spritesheet_7: -7560969844772480536
+      phase4_outpost_loot_spritesheet_8: 854044499267618164
+      phase4_outpost_loot_spritesheet_9: -3065790526162855908
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

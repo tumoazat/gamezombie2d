@@ -1,0 +1,1034 @@
+fileFormatVersion: 2
+guid: e785d1ad7161fd64283ba995cc76a21a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8538862443813571883
+    second: zombies_spritesheet_0
+  - first:
+      213: -2702043966257912058
+    second: zombies_spritesheet_1
+  - first:
+      213: 2417885591255559290
+    second: zombies_spritesheet_2
+  - first:
+      213: 6290382321636706258
+    second: zombies_spritesheet_3
+  - first:
+      213: 6891671405792626985
+    second: zombies_spritesheet_4
+  - first:
+      213: 3650458035302078825
+    second: zombies_spritesheet_5
+  - first:
+      213: -8706763735723318301
+    second: zombies_spritesheet_6
+  - first:
+      213: 7767783397887445733
+    second: zombies_spritesheet_7
+  - first:
+      213: 6339440999653128270
+    second: zombies_spritesheet_8
+  - first:
+      213: -6131883938116074749
+    second: zombies_spritesheet_9
+  - first:
+      213: -2909989726846131307
+    second: zombies_spritesheet_10
+  - first:
+      213: -6680488842340254836
+    second: zombies_spritesheet_11
+  - first:
+      213: 5017465641326088215
+    second: zombies_spritesheet_12
+  - first:
+      213: -2645275934319122175
+    second: zombies_spritesheet_13
+  - first:
+      213: -1205043182781418208
+    second: zombies_spritesheet_14
+  - first:
+      213: -7822655329800807449
+    second: zombies_spritesheet_15
+  - first:
+      213: -6023191948068587294
+    second: zombies_spritesheet_16
+  - first:
+      213: 5719251474103001851
+    second: zombies_spritesheet_17
+  - first:
+      213: 5834389321365578881
+    second: zombies_spritesheet_18
+  - first:
+      213: -1436218280708837760
+    second: zombies_spritesheet_19
+  - first:
+      213: 649030349213128631
+    second: zombies_spritesheet_20
+  - first:
+      213: 8051556298549678515
+    second: zombies_spritesheet_21
+  - first:
+      213: 8444523202858678172
+    second: zombies_spritesheet_22
+  - first:
+      213: -8585778843912997242
+    second: zombies_spritesheet_23
+  - first:
+      213: -6940582399035303083
+    second: zombies_spritesheet_24
+  - first:
+      213: 2972748568730936000
+    second: zombies_spritesheet_25
+  - first:
+      213: 1509580706508766881
+    second: zombies_spritesheet_26
+  - first:
+      213: -5164848108823171743
+    second: zombies_spritesheet_27
+  - first:
+      213: 5714897882479501568
+    second: zombies_spritesheet_28
+  - first:
+      213: -3282172991174271252
+    second: zombies_spritesheet_29
+  - first:
+      213: -8293890300728000005
+    second: zombies_spritesheet_30
+  - first:
+      213: 4857009801630742576
+    second: Zombie_Shambler_Walk_0
+  - first:
+      213: 3085123076878607515
+    second: Zombie_Shambler_Walk_1
+  - first:
+      213: 5426845997918457789
+    second: Zombie_Shambler_Walk_2
+  - first:
+      213: -8719020460818059825
+    second: Zombie_Shambler_Walk_3
+  - first:
+      213: -1361038425359035524
+    second: Zombie_Shambler_Walk_4
+  - first:
+      213: -7786854526172337133
+    second: Zombie_Shambler_Walk_5
+  - first:
+      213: 7774371356760310134
+    second: Zombie_Shambler_Hurt_0
+  - first:
+      213: 7960951183402682766
+    second: Zombie_Shambler_Hurt_1
+  - first:
+      213: 8989088824847082496
+    second: Zombie_Shambler_Death_0
+  - first:
+      213: -5760459956871399477
+    second: Zombie_Shambler_Death_1
+  - first:
+      213: -1652647609232757312
+    second: Zombie_Runner_Walk_0
+  - first:
+      213: -4784361640351505163
+    second: Zombie_Runner_Walk_1
+  - first:
+      213: 2256629352432353482
+    second: Zombie_Runner_Walk_2
+  - first:
+      213: -1101846384514039344
+    second: Zombie_Runner_Walk_3
+  - first:
+      213: 8898803731317851262
+    second: Zombie_Runner_Walk_4
+  - first:
+      213: -7952279074138056079
+    second: Zombie_Runner_Walk_5
+  - first:
+      213: 1054571409002937576
+    second: Zombie_Runner_Attack_0
+  - first:
+      213: 2421204373482830724
+    second: Zombie_Runner_Attack_1
+  - first:
+      213: 1104146254390819071
+    second: Zombie_Runner_Death_0
+  - first:
+      213: -5604538297249008064
+    second: Zombie_Runner_Death_1
+  - first:
+      213: -4296676787627672871
+    second: Zombie_Tank_Walk_0
+  - first:
+      213: 200750923264336595
+    second: Zombie_Tank_Walk_1
+  - first:
+      213: -547303456856088125
+    second: Zombie_Tank_Walk_2
+  - first:
+      213: -1255604872834614908
+    second: Zombie_Tank_Walk_3
+  - first:
+      213: 2451846872041998230
+    second: Zombie_Tank_Walk_4
+  - first:
+      213: -7752149936405665379
+    second: Zombie_Tank_Walk_5
+  - first:
+      213: -427476810775762457
+    second: Zombie_Tank_Attack_0
+  - first:
+      213: -2117070782906789747
+    second: Zombie_Tank_Attack_1
+  - first:
+      213: -7049376134009742173
+    second: Zombie_Tank_Death_0
+  - first:
+      213: -533540047031086896
+    second: Zombie_Tank_Death_1
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Zombie_Shambler_Walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 224
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0387ac85ea0976340800000000000000
+      internalID: 4857009801630742576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Shambler_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 224
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b94a5bdb71f80da20800000000000000
+      internalID: 3085123076878607515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Shambler_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 224
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbf0ea4bea7005b40800000000000000
+      internalID: 5426845997918457789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Shambler_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 224
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcda3931611dff680800000000000000
+      internalID: -8719020460818059825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Shambler_Walk_4
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 224
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7351d263ce9c1de0800000000000000
+      internalID: -1361038425359035524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Shambler_Walk_5
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 224
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31cead1a0198fe390800000000000000
+      internalID: -7786854526172337133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Shambler_Hurt_0
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 224
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6718baffe8d14eb60800000000000000
+      internalID: 7774371356760310134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Shambler_Hurt_1
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 224
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8941f02ceafa7e60800000000000000
+      internalID: 7960951183402682766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Shambler_Death_0
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 224
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 004a173f8a8afbc70800000000000000
+      internalID: 8989088824847082496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Shambler_Death_1
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 224
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc771df703cbe00b0800000000000000
+      internalID: -5760459956871399477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Runner_Walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cd68c861cd9019e0800000000000000
+      internalID: -1652647609232757312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Runner_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f4e7ddcf688a9db0800000000000000
+      internalID: -4784361640351505163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Runner_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac0437d9078215f10800000000000000
+      internalID: 2256629352432353482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Runner_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d10ef51d8475b0f0800000000000000
+      internalID: -1101846384514039344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Runner_Walk_4
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e740f1388d6ee7b70800000000000000
+      internalID: 8898803731317851262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Runner_Walk_5
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17a9a37a054d3a190800000000000000
+      internalID: -7952279074138056079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Runner_Attack_0
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ec37efeb1792ae00800000000000000
+      internalID: 1054571409002937576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Runner_Attack_1
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48bf012bc88d99120800000000000000
+      internalID: 2421204373482830724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Runner_Death_0
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff8fa091b27b25f00800000000000000
+      internalID: 1104146254390819071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Runner_Death_1
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 046766edc1ea832b0800000000000000
+      internalID: -5604538297249008064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Tank_Walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9da39c6f9332f54c0800000000000000
+      internalID: -4296676787627672871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Tank_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d2a08da6e539c200800000000000000
+      internalID: 200750923264336595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Tank_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c1efbdd7669768f0800000000000000
+      internalID: -547303456856088125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Tank_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48971784502339ee0800000000000000
+      internalID: -1255604872834614908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Tank_Walk_4
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69747bb5db5b60220800000000000000
+      internalID: 2451846872041998230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Tank_Walk_5
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9929fa94b4da6490800000000000000
+      internalID: -7752149936405665379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Tank_Attack_0
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e96efffa1c411af0800000000000000
+      internalID: -427476810775762457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Tank_Attack_1
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d809b74f657ae92e0800000000000000
+      internalID: -2117070782906789747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Tank_Death_0
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ac9b3c51c59b2e90800000000000000
+      internalID: -7049376134009742173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_Tank_Death_1
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d0544f672c7898f0800000000000000
+      internalID: -533540047031086896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Zombie_Runner_Attack_0: 1054571409002937576
+      Zombie_Runner_Attack_1: 2421204373482830724
+      Zombie_Runner_Death_0: 1104146254390819071
+      Zombie_Runner_Death_1: -5604538297249008064
+      Zombie_Runner_Walk_0: -1652647609232757312
+      Zombie_Runner_Walk_1: -4784361640351505163
+      Zombie_Runner_Walk_2: 2256629352432353482
+      Zombie_Runner_Walk_3: -1101846384514039344
+      Zombie_Runner_Walk_4: 8898803731317851262
+      Zombie_Runner_Walk_5: -7952279074138056079
+      Zombie_Shambler_Death_0: 8989088824847082496
+      Zombie_Shambler_Death_1: -5760459956871399477
+      Zombie_Shambler_Hurt_0: 7774371356760310134
+      Zombie_Shambler_Hurt_1: 7960951183402682766
+      Zombie_Shambler_Walk_0: 4857009801630742576
+      Zombie_Shambler_Walk_1: 3085123076878607515
+      Zombie_Shambler_Walk_2: 5426845997918457789
+      Zombie_Shambler_Walk_3: -8719020460818059825
+      Zombie_Shambler_Walk_4: -1361038425359035524
+      Zombie_Shambler_Walk_5: -7786854526172337133
+      Zombie_Tank_Attack_0: -427476810775762457
+      Zombie_Tank_Attack_1: -2117070782906789747
+      Zombie_Tank_Death_0: -7049376134009742173
+      Zombie_Tank_Death_1: -533540047031086896
+      Zombie_Tank_Walk_0: -4296676787627672871
+      Zombie_Tank_Walk_1: 200750923264336595
+      Zombie_Tank_Walk_2: -547303456856088125
+      Zombie_Tank_Walk_3: -1255604872834614908
+      Zombie_Tank_Walk_4: 2451846872041998230
+      Zombie_Tank_Walk_5: -7752149936405665379
+      zombies_spritesheet_0: -8538862443813571883
+      zombies_spritesheet_1: -2702043966257912058
+      zombies_spritesheet_10: -2909989726846131307
+      zombies_spritesheet_11: -6680488842340254836
+      zombies_spritesheet_12: 5017465641326088215
+      zombies_spritesheet_13: -2645275934319122175
+      zombies_spritesheet_14: -1205043182781418208
+      zombies_spritesheet_15: -7822655329800807449
+      zombies_spritesheet_16: -6023191948068587294
+      zombies_spritesheet_17: 5719251474103001851
+      zombies_spritesheet_18: 5834389321365578881
+      zombies_spritesheet_19: -1436218280708837760
+      zombies_spritesheet_2: 2417885591255559290
+      zombies_spritesheet_20: 649030349213128631
+      zombies_spritesheet_21: 8051556298549678515
+      zombies_spritesheet_22: 8444523202858678172
+      zombies_spritesheet_23: -8585778843912997242
+      zombies_spritesheet_24: -6940582399035303083
+      zombies_spritesheet_25: 2972748568730936000
+      zombies_spritesheet_26: 1509580706508766881
+      zombies_spritesheet_27: -5164848108823171743
+      zombies_spritesheet_28: 5714897882479501568
+      zombies_spritesheet_29: -3282172991174271252
+      zombies_spritesheet_3: 6290382321636706258
+      zombies_spritesheet_30: -8293890300728000005
+      zombies_spritesheet_4: 6891671405792626985
+      zombies_spritesheet_5: 3650458035302078825
+      zombies_spritesheet_6: -8706763735723318301
+      zombies_spritesheet_7: 7767783397887445733
+      zombies_spritesheet_8: 6339440999653128270
+      zombies_spritesheet_9: -6131883938116074749
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
