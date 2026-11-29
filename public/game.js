@@ -1143,27 +1143,38 @@
     }
   }, 1200);
 
+  const MAX_IMG_RETRIES = 6;
   for (const key of Object.keys(IMAGE_MANIFEST)) {
-    const img = new Image();
     let done = false;
+    let attempt = 0;
+    const sheet = { img: null, sprites: EMBEDDED_SPRITES[key] || {} };
+    sheets[key] = sheet;
     const finish = () => {
       if (done) return;
       done = true;
       onImageLoaded();
     };
-    img.onload = finish;
-    img.onerror = () => {
-      console.warn('[Assets] Image fallback active for ' + key);
-      finish();
+    const load = () => {
+      const img = new Image();
+      img.decoding = 'sync';
+      img.onload = () => {
+        sheet.img = img; // only swap in a fully loaded image
+        finish();
+      };
+      img.onerror = () => {
+        attempt++;
+        console.warn('[Assets] ' + key + ' failed (attempt ' + attempt + ')');
+        if (attempt <= MAX_IMG_RETRIES) {
+          // Retry with a unique URL so a cached/reset response is never reused
+          setTimeout(load, 400 * attempt);
+        } else {
+          finish();
+        }
+      };
+      const sep = IMAGE_MANIFEST[key].indexOf('?') >= 0 ? '&' : '?';
+      img.src = attempt === 0 ? IMAGE_MANIFEST[key] : IMAGE_MANIFEST[key] + sep + 'r=' + attempt + '_' + Date.now();
     };
-    img.src = IMAGE_MANIFEST[key];
-    if (img.complete && img.naturalWidth > 0) {
-      finish();
-    }
-    sheets[key] = {
-      img,
-      sprites: EMBEDDED_SPRITES[key] || {}
-    };
+    load();
   }
 
   function drawSprite(sheetKey, spriteName, x, y, scale = 1, flipX = false, alpha = 1, rotation = 0, centered = false) {
