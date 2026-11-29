@@ -168,10 +168,12 @@
   function updateAudioToggleButton() {
     const btn = document.getElementById('btn-audio-toggle');
     if (btn) {
-      btn.textContent = isAudioMuted ? '🔇 Âm Thanh: TẮT' : '🔊 Âm Thanh: BẬT';
-      btn.style.background = isAudioMuted ? '#451a1a' : '#1e293b';
-      btn.style.color = isAudioMuted ? '#f87171' : '#38bdf8';
-      btn.style.borderColor = isAudioMuted ? '#ef4444' : '#334155';
+      btn.innerHTML = isAudioMuted
+        ? '<span>🔇</span> <span>ÂM THANH: TẮT</span>'
+        : '<span>🔊</span> <span>ÂM THANH: BẬT</span>';
+      btn.style.background = isAudioMuted ? 'rgba(239, 68, 68, 0.15)' : 'var(--bg-panel-elevated)';
+      btn.style.color = isAudioMuted ? '#f87171' : 'var(--text-sub)';
+      btn.style.borderColor = isAudioMuted ? 'rgba(239, 68, 68, 0.5)' : 'var(--border-subtle)';
     }
   }
   window.toggleAudioFromUI = function() {
@@ -1103,10 +1105,12 @@
     if (assetStatusEl) {
       if (readyCount >= totalSheets * 2) {
         allAssetsReady = true;
-        assetStatusEl.textContent = '14/14 Sprites Ready • 60 FPS';
-        assetStatusEl.style.color = '#4ade80';
+        assetStatusEl.textContent = 'SYSTEM: ONLINE • 60 FPS';
+        assetStatusEl.style.color = '#34d399';
+        assetStatusEl.style.borderColor = 'rgba(52, 211, 153, 0.4)';
       } else {
-        assetStatusEl.textContent = `Loading (${percent}%)...`;
+        assetStatusEl.textContent = `SYNCING SENSORS (${percent}%)...`;
+        assetStatusEl.style.color = '#fbbf24';
       }
     } else if (readyCount >= totalSheets * 2) {
       allAssetsReady = true;
