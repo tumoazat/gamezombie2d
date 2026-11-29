@@ -454,8 +454,8 @@
         osc2.start(now + 0.08);
         osc2.stop(now + 0.20);
       } else if (type === 'dodge') {
-        // Rushing air whoosh
-        const len = Math.floor(audioCtx.sampleRate * 0.22);
+        // Rushing air whoosh + cloth rustle + soft landing thud
+        const len = Math.floor(audioCtx.sampleRate * 0.24);
         const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
         const d = buf.getChannelData(0);
         for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
@@ -463,19 +463,124 @@
         noise.buffer = buf;
         const filter = audioCtx.createBiquadFilter();
         filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(450, now);
-        filter.frequency.exponentialRampToValueAtTime(900, now + 0.10);
-        filter.frequency.exponentialRampToValueAtTime(320, now + 0.22);
-        filter.Q.setValueAtTime(2.5, now);
+        filter.frequency.setValueAtTime(500, now);
+        filter.frequency.exponentialRampToValueAtTime(1050, now + 0.09);
+        filter.frequency.exponentialRampToValueAtTime(300, now + 0.24);
+        filter.Q.setValueAtTime(2.2, now);
         const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(0.35, now);
-        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+        gain.gain.setValueAtTime(0.40, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
         noise.connect(filter);
         filter.connect(gain);
         routeNode(gain, sourceX);
         noise.start(now);
-      } else if (type === 'zombie_growl') {
-        // Guttural frequency-modulated groan
+
+        // Quick boot roll thump at 0.14s
+        const thump = audioCtx.createOscillator();
+        const tG = audioCtx.createGain();
+        thump.type = 'sine';
+        thump.frequency.setValueAtTime(110, now + 0.14);
+        thump.frequency.exponentialRampToValueAtTime(42, now + 0.23);
+        tG.gain.setValueAtTime(0.28, now + 0.14);
+        tG.gain.exponentialRampToValueAtTime(0.01, now + 0.23);
+        thump.connect(tG);
+        routeNode(tG, sourceX);
+        thump.start(now + 0.14);
+        thump.stop(now + 0.23);
+      } else if (type === 'melee_impact') {
+        // Meaty knockback connection crunch
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(175, now);
+        osc.frequency.exponentialRampToValueAtTime(45, now + 0.14);
+        g.gain.setValueAtTime(0.50, now);
+        g.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
+        osc.connect(g);
+        routeNode(g, sourceX);
+        osc.start(now);
+        osc.stop(now + 0.14);
+      } else if (type === 'player_bite') {
+        // Sharp zombie bite chomp + flesh tear + female pain gasp
+        const len = Math.floor(audioCtx.sampleRate * 0.16);
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.045));
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buf;
+        const nFilter = audioCtx.createBiquadFilter();
+        nFilter.type = 'bandpass';
+        nFilter.frequency.setValueAtTime(1100, now);
+        nFilter.Q.setValueAtTime(1.8, now);
+        const nGain = audioCtx.createGain();
+        nGain.gain.setValueAtTime(0.55, now);
+        nGain.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
+        noise.connect(nFilter);
+        nFilter.connect(nGain);
+        routeNode(nGain, sourceX);
+        noise.start(now);
+
+        // Female pain vocal gasp (560Hz -> 290Hz)
+        const vox = audioCtx.createOscillator();
+        const vFilter = audioCtx.createBiquadFilter();
+        const vGain = audioCtx.createGain();
+        vox.type = 'sawtooth';
+        vox.frequency.setValueAtTime(560, now + 0.03);
+        vox.frequency.exponentialRampToValueAtTime(280, now + 0.24);
+        vFilter.type = 'bandpass';
+        vFilter.frequency.setValueAtTime(950, now + 0.03);
+        vFilter.Q.setValueAtTime(3.0, now + 0.03);
+        vGain.gain.setValueAtTime(0.01, now + 0.03);
+        vGain.gain.linearRampToValueAtTime(0.36, now + 0.07);
+        vGain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+        vox.connect(vFilter);
+        vFilter.connect(vGain);
+        routeNode(vGain, sourceX);
+        vox.start(now + 0.03);
+        vox.stop(now + 0.25);
+      } else if (type === 'player_hurt') {
+        // Bullet/explosion/boss impact + sharp gasp
+        const thud = audioCtx.createOscillator();
+        const tG = audioCtx.createGain();
+        thud.type = 'sawtooth';
+        thud.frequency.setValueAtTime(160, now);
+        thud.frequency.exponentialRampToValueAtTime(48, now + 0.14);
+        tG.gain.setValueAtTime(0.38, now);
+        tG.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
+        thud.connect(tG);
+        routeNode(tG, sourceX);
+        thud.start(now);
+        thud.stop(now + 0.14);
+
+        const vox = audioCtx.createOscillator();
+        const vFilter = audioCtx.createBiquadFilter();
+        const vGain = audioCtx.createGain();
+        vox.type = 'triangle';
+        vox.frequency.setValueAtTime(490, now + 0.02);
+        vox.frequency.exponentialRampToValueAtTime(250, now + 0.18);
+        vFilter.type = 'bandpass';
+        vFilter.frequency.setValueAtTime(880, now + 0.02);
+        vGain.gain.setValueAtTime(0.30, now + 0.02);
+        vGain.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
+        vox.connect(vFilter);
+        vFilter.connect(vGain);
+        routeNode(vGain, sourceX);
+        vox.start(now + 0.02);
+        vox.stop(now + 0.18);
+      } else if (type === 'player_death') {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(320, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.75);
+        g.gain.setValueAtTime(0.45, now);
+        g.gain.exponentialRampToValueAtTime(0.01, now + 0.75);
+        osc.connect(g);
+        routeNode(g, sourceX);
+        osc.start(now);
+        osc.stop(now + 0.75);
+      } else if (type === 'zombie_growl' || type === 'growl_shambler') {
+        // Classic slow guttural shambler groan
         const carrier = audioCtx.createOscillator();
         const mod = audioCtx.createOscillator();
         const modGain = audioCtx.createGain();
@@ -483,19 +588,19 @@
         const filter = audioCtx.createBiquadFilter();
 
         carrier.type = 'sawtooth';
-        carrier.frequency.setValueAtTime(80, now);
-        carrier.frequency.exponentialRampToValueAtTime(58, now + 0.45);
+        carrier.frequency.setValueAtTime(78, now);
+        carrier.frequency.exponentialRampToValueAtTime(55, now + 0.48);
 
         mod.type = 'sine';
-        mod.frequency.setValueAtTime(16, now);
-        modGain.gain.setValueAtTime(40, now);
+        mod.frequency.setValueAtTime(14, now);
+        modGain.gain.setValueAtTime(36, now);
 
         filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(400, now);
+        filter.frequency.setValueAtTime(380, now);
 
         cGain.gain.setValueAtTime(0.01, now);
         cGain.gain.linearRampToValueAtTime(0.28, now + 0.12);
-        cGain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+        cGain.gain.exponentialRampToValueAtTime(0.01, now + 0.48);
 
         mod.connect(modGain);
         modGain.connect(carrier.frequency);
@@ -505,9 +610,207 @@
 
         carrier.start(now);
         mod.start(now);
-        carrier.stop(now + 0.45);
-        mod.stop(now + 0.45);
-      } else if (type === 'zombie_death') {
+        carrier.stop(now + 0.48);
+        mod.stop(now + 0.48);
+      } else if (type === 'growl_runner') {
+        // Feral high-pitched screech & hiss for fast Runner
+        const osc = audioCtx.createOscillator();
+        const mod = audioCtx.createOscillator();
+        const modG = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+        const g = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(460, now + 0.12);
+        osc.frequency.exponentialRampToValueAtTime(180, now + 0.34);
+        mod.type = 'square';
+        mod.frequency.setValueAtTime(32, now);
+        modG.gain.setValueAtTime(55, now);
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(950, now);
+        filter.Q.setValueAtTime(2.5, now);
+        g.gain.setValueAtTime(0.01, now);
+        g.gain.linearRampToValueAtTime(0.26, now + 0.06);
+        g.gain.exponentialRampToValueAtTime(0.01, now + 0.34);
+        mod.connect(modG);
+        modG.connect(osc.frequency);
+        osc.connect(filter);
+        filter.connect(g);
+        routeNode(g, sourceX);
+        osc.start(now);
+        mod.start(now);
+        osc.stop(now + 0.34);
+        mod.stop(now + 0.34);
+      } else if (type === 'growl_tank') {
+        // Deep heavy sub-bass beastly rumble for Tank
+        const osc = audioCtx.createOscillator();
+        const mod = audioCtx.createOscillator();
+        const modG = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+        const g = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(56, now);
+        osc.frequency.exponentialRampToValueAtTime(34, now + 0.58);
+        mod.type = 'sine';
+        mod.frequency.setValueAtTime(9, now);
+        modG.gain.setValueAtTime(22, now);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(240, now);
+        g.gain.setValueAtTime(0.01, now);
+        g.gain.linearRampToValueAtTime(0.42, now + 0.14);
+        g.gain.exponentialRampToValueAtTime(0.01, now + 0.58);
+        mod.connect(modG);
+        modG.connect(osc.frequency);
+        osc.connect(filter);
+        filter.connect(g);
+        routeNode(g, sourceX);
+        osc.start(now);
+        mod.start(now);
+        osc.stop(now + 0.58);
+        mod.stop(now + 0.58);
+      } else if (type === 'growl_spitter') {
+        // Wet bubbling acid gurgle
+        const osc = audioCtx.createOscillator();
+        const lfo = audioCtx.createOscillator();
+        const lfoG = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+        const g = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.exponentialRampToValueAtTime(120, now + 0.36);
+        lfo.type = 'sine';
+        lfo.frequency.setValueAtTime(22, now);
+        lfoG.gain.setValueAtTime(380, now);
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(620, now);
+        filter.Q.setValueAtTime(5.5, now);
+        g.gain.setValueAtTime(0.28, now);
+        g.gain.exponentialRampToValueAtTime(0.01, now + 0.36);
+        lfo.connect(lfoG);
+        lfoG.connect(filter.frequency);
+        osc.connect(filter);
+        filter.connect(g);
+        routeNode(g, sourceX);
+        osc.start(now);
+        lfo.start(now);
+        osc.stop(now + 0.36);
+        lfo.stop(now + 0.36);
+      } else if (type === 'growl_juggernaut') {
+        // Muffled helmet breathing + metallic stomp
+        const osc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const g = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(66, now);
+        osc.frequency.exponentialRampToValueAtTime(44, now + 0.42);
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(320, now);
+        filter.Q.setValueAtTime(4.0, now);
+        g.gain.setValueAtTime(0.32, now);
+        g.gain.exponentialRampToValueAtTime(0.01, now + 0.42);
+        osc.connect(filter);
+        filter.connect(g);
+        routeNode(g, sourceX);
+        osc.start(now);
+        osc.stop(now + 0.42);
+      } else if (type === 'armor_clang') {
+        // Metallic ricochet ping off riot armor
+        const o1 = audioCtx.createOscillator();
+        const o2 = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o1.type = 'square';
+        o2.type = 'triangle';
+        o1.frequency.setValueAtTime(1380, now);
+        o2.frequency.setValueAtTime(2190, now);
+        g.gain.setValueAtTime(0.22, now);
+        g.gain.exponentialRampToValueAtTime(0.008, now + 0.14);
+        o1.connect(g);
+        o2.connect(g);
+        routeNode(g, sourceX);
+        o1.start(now);
+        o2.start(now);
+        o1.stop(now + 0.14);
+        o2.stop(now + 0.14);
+      } else if (type === 'soldier_radio') {
+        // Military walkie-talkie chirp + static burst
+        const beep = audioCtx.createOscillator();
+        const bG = audioCtx.createGain();
+        beep.type = 'sine';
+        beep.frequency.setValueAtTime(1850, now);
+        beep.frequency.setValueAtTime(1520, now + 0.045);
+        bG.gain.setValueAtTime(0.18, now);
+        bG.gain.exponentialRampToValueAtTime(0.008, now + 0.09);
+        beep.connect(bG);
+        routeNode(bG, sourceX);
+        beep.start(now);
+        beep.stop(now + 0.09);
+
+        const len = Math.floor(audioCtx.sampleRate * 0.08);
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1);
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buf;
+        const filt = audioCtx.createBiquadFilter();
+        filt.type = 'bandpass';
+        filt.frequency.setValueAtTime(2200, now);
+        const nG = audioCtx.createGain();
+        nG.gain.setValueAtTime(0.14, now);
+        nG.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+        noise.connect(filt);
+        filt.connect(nG);
+        routeNode(nG, sourceX);
+        noise.start(now);
+      } else if (type === 'soldier_rifle') {
+        // Sharp military rifle crack (distinct from player handgun)
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(620, now);
+        osc.frequency.exponentialRampToValueAtTime(110, now + 0.09);
+        g.gain.setValueAtTime(0.24, now);
+        g.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+        osc.connect(g);
+        routeNode(g, sourceX);
+        osc.start(now);
+        osc.stop(now + 0.09);
+
+        const len = Math.floor(audioCtx.sampleRate * 0.045);
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.012));
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buf;
+        const nG = audioCtx.createGain();
+        nG.gain.setValueAtTime(0.28, now);
+        noise.connect(nG);
+        routeNode(nG, sourceX);
+        noise.start(now);
+      } else if (type === 'soldier_death') {
+        // Grunt + radio disconnect squelch
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(195, now);
+        osc.frequency.exponentialRampToValueAtTime(85, now + 0.24);
+        g.gain.setValueAtTime(0.28, now);
+        g.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
+        osc.connect(g);
+        routeNode(g, sourceX);
+        osc.start(now);
+        osc.stop(now + 0.24);
+
+        const beep = audioCtx.createOscillator();
+        const bG = audioCtx.createGain();
+        beep.type = 'sine';
+        beep.frequency.setValueAtTime(1100, now + 0.14);
+        bG.gain.setValueAtTime(0.14, now + 0.14);
+        bG.gain.exponentialRampToValueAtTime(0.008, now + 0.30);
+        beep.connect(bG);
+        routeNode(bG, sourceX);
+        beep.start(now + 0.14);
+        beep.stop(now + 0.30);
+      } else if (type === 'zombie_death' || type === 'death_shambler') {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sawtooth';
@@ -519,6 +822,147 @@
         routeNode(gain, sourceX);
         osc.start(now);
         osc.stop(now + 0.35);
+      } else if (type === 'death_runner') {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(380, now);
+        osc.frequency.exponentialRampToValueAtTime(75, now + 0.26);
+        gain.gain.setValueAtTime(0.30, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.26);
+        osc.connect(gain);
+        routeNode(gain, sourceX);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      } else if (type === 'death_tank' || type === 'death_juggernaut') {
+        // Heavy collapse thud + low death groan
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(82, now);
+        osc.frequency.exponentialRampToValueAtTime(22, now + 0.52);
+        gain.gain.setValueAtTime(0.58, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.52);
+        osc.connect(gain);
+        routeNode(gain, sourceX);
+        osc.start(now);
+        osc.stop(now + 0.52);
+      } else if (type === 'death_spitter') {
+        // Acid sac pop + hiss
+        const len = Math.floor(audioCtx.sampleRate * 0.30);
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.08));
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buf;
+        const filt = audioCtx.createBiquadFilter();
+        filt.type = 'bandpass';
+        filt.frequency.setValueAtTime(1400, now);
+        filt.frequency.exponentialRampToValueAtTime(350, now + 0.30);
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.36, now);
+        noise.connect(filt);
+        filt.connect(g);
+        routeNode(g, sourceX);
+        noise.start(now);
+      } else if (type === 'boss_roar') {
+        // Massive multi-layer Bio-Titan roar (sub + FM growl + scream noise)
+        const sub = audioCtx.createOscillator();
+        const subG = audioCtx.createGain();
+        sub.type = 'sawtooth';
+        sub.frequency.setValueAtTime(62, now);
+        sub.frequency.exponentialRampToValueAtTime(26, now + 0.85);
+        subG.gain.setValueAtTime(0.55, now);
+        subG.gain.exponentialRampToValueAtTime(0.01, now + 0.85);
+        sub.connect(subG);
+        routeNode(subG, sourceX);
+        sub.start(now);
+        sub.stop(now + 0.85);
+
+        const carrier = audioCtx.createOscillator();
+        const mod = audioCtx.createOscillator();
+        const modG = audioCtx.createGain();
+        const filt = audioCtx.createBiquadFilter();
+        const cG = audioCtx.createGain();
+        carrier.type = 'sawtooth';
+        carrier.frequency.setValueAtTime(135, now);
+        carrier.frequency.exponentialRampToValueAtTime(52, now + 0.85);
+        mod.type = 'sine';
+        mod.frequency.setValueAtTime(24, now);
+        modG.gain.setValueAtTime(65, now);
+        filt.type = 'lowpass';
+        filt.frequency.setValueAtTime(750, now);
+        cG.gain.setValueAtTime(0.02, now);
+        cG.gain.linearRampToValueAtTime(0.50, now + 0.14);
+        cG.gain.exponentialRampToValueAtTime(0.01, now + 0.85);
+        mod.connect(modG);
+        modG.connect(carrier.frequency);
+        carrier.connect(filt);
+        filt.connect(cG);
+        routeNode(cG, sourceX);
+        carrier.start(now);
+        mod.start(now);
+        carrier.stop(now + 0.85);
+        mod.stop(now + 0.85);
+      } else if (type === 'boss_step') {
+        // Heavy Tyrant/Mr.X seismic footstep
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(62, now);
+        osc.frequency.exponentialRampToValueAtTime(22, now + 0.18);
+        g.gain.setValueAtTime(0.36, now);
+        g.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
+        osc.connect(g);
+        routeNode(g, sourceX);
+        osc.start(now);
+        osc.stop(now + 0.18);
+      } else if (type === 'boss_charge') {
+        // Furious rising bull-roar rush
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(75, now);
+        osc.frequency.exponentialRampToValueAtTime(195, now + 0.25);
+        osc.frequency.exponentialRampToValueAtTime(55, now + 0.55);
+        g.gain.setValueAtTime(0.45, now);
+        g.gain.exponentialRampToValueAtTime(0.01, now + 0.55);
+        osc.connect(g);
+        routeNode(g, sourceX);
+        osc.start(now);
+        osc.stop(now + 0.55);
+      } else if (type === 'boss_mortar') {
+        // Biological cannon thump + wet acid launch
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.26);
+        g.gain.setValueAtTime(0.48, now);
+        g.gain.exponentialRampToValueAtTime(0.01, now + 0.26);
+        osc.connect(g);
+        routeNode(g, sourceX);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      } else if (type === 'boss_sweep') {
+        // Giant arm cleave whoosh + heavy smash
+        const len = Math.floor(audioCtx.sampleRate * 0.28);
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buf;
+        const filt = audioCtx.createBiquadFilter();
+        filt.type = 'bandpass';
+        filt.frequency.setValueAtTime(220, now);
+        filt.frequency.exponentialRampToValueAtTime(680, now + 0.14);
+        filt.frequency.exponentialRampToValueAtTime(160, now + 0.28);
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.55, now);
+        noise.connect(filt);
+        filt.connect(g);
+        routeNode(g, sourceX);
+        noise.start(now);
       } else if (type === 'acid_spit') {
         const len = Math.floor(audioCtx.sampleRate * 0.20);
         const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
@@ -1655,6 +2099,7 @@
     }
 
     if (pushedCount > 0) {
+      playSound('melee_impact', player.x);
       addFloatingText(`ĐÃ ĐẨY VĂNG ${pushedCount} QUÁI!`, player.x, player.y - 28, '#38bdf8');
     } else {
       addFloatingText('CẬN CHIẾN ĐẨY LÙI [Q]', player.x, player.y - 20, '#94a3b8');
@@ -1794,13 +2239,32 @@
       resolveEntityObstacleCollisions(e);
     }
 
+    if (e.type === 'juggernaut' && (e.armorMultiplier || 1) < 0.8) {
+      playSound('armor_clang', e.x);
+    }
+
     spawnVfx(`VFX_Blood_${Math.floor(Math.random() * 3)}`, e.x, e.y, 0.38, 0.22);
     spawnVfx(`VFX_Impact_${Math.floor(Math.random() * 3)}`, hitX, hitY, 0.3, 0.14);
     addFloatingText(isCrit ? `CRIT -${finalDamage}!` : `-${finalDamage}`, e.x, e.y - 16, isCrit ? '#facc15' : '#fca5a5');
 
     if (e.hp <= 0) {
       gameState.enemiesKilled++;
-      playSound(e.type === 'boss' ? 'boss_slam' : 'zombie_death', e.x);
+      if (e.type === 'boss') {
+        playSound('boss_roar', e.x);
+        playSound('boss_slam', e.x);
+      } else if (e.type === 'soldier') {
+        playSound('soldier_death', e.x);
+      } else if (e.type === 'runner') {
+        playSound('death_runner', e.x);
+      } else if (e.type === 'tank') {
+        playSound('death_tank', e.x);
+      } else if (e.type === 'juggernaut') {
+        playSound('death_juggernaut', e.x);
+      } else if (e.type === 'acid_spitter') {
+        playSound('death_spitter', e.x);
+      } else {
+        playSound('death_shambler', e.x);
+      }
       spawnVfx('VFX_Blood_Large', e.x, e.y, 0.55, 0.45);
 
       if (playerMods.healOnKill > 0) {
@@ -1827,17 +2291,21 @@
     }
   }
 
-  function damagePlayer(rawAmount) {
+  function damagePlayer(rawAmount, sourceType = 'hurt') {
     if (player.invulnerableTimer > 0 || player.hp <= 0) return;
     const amount = Math.max(1, Math.round(rawAmount * playerMods.dmgTakenMult));
     player.hp = Math.max(0, player.hp - amount);
     player.invulnerableTimer = 0.72;
     spawnVfx('VFX_Blood_0', player.x, player.y, 0.4, 0.25);
-    playSound('hit');
-    addFloatingText(`-${amount} HP`, player.x, player.y - 16, '#ef4444');
     if (player.hp <= 0) {
+      playSound('player_death', player.x);
       gameState.status = 'game_over';
+    } else if (sourceType === 'bite') {
+      playSound('player_bite', player.x);
+    } else {
+      playSound('player_hurt', player.x);
     }
+    addFloatingText(`-${amount} HP`, player.x, player.y - 16, '#ef4444');
   }
 
   // ==========================================
@@ -1908,7 +2376,7 @@
       e.isEnraged = true;
       e.speed *= 1.25;
       gameState.screenShake = 16;
-      playSound('boss_slam');
+      playSound('boss_roar', e.x);
       addFloatingText('THE BIO-TITAN ENRAGED (PHASE 2: FASTER MOVESETS)!', e.x, e.y - 46, '#ef4444');
     }
 
@@ -1921,11 +2389,11 @@
         if (e.currentAttack === 'leap') {
           e.execDuration = 0.48;
           e.execTimer = e.execDuration;
-          playSound('boss_jump');
+          playSound('boss_jump', e.x);
         } else if (e.currentAttack === 'charge') {
           e.execDuration = 0.62;
           e.execTimer = e.execDuration;
-          playSound('boss_jump');
+          playSound('boss_charge', e.x);
         } else if (e.currentAttack === 'mortar') {
           // Spawn 3 to 5 airborne mortar bombs targeting around player
           const bombCount = e.isEnraged ? 5 : 3;
@@ -1944,7 +2412,7 @@
               radius: 34
             });
           }
-          playSound('hit');
+          playSound('boss_mortar', e.x);
           e.moveState = 'idle';
           e.currentAttack = null;
           e.actionTimer = e.isEnraged ? 2.1 : 2.8;
@@ -1952,7 +2420,7 @@
           e.attackAnimTimer = 0.5;
           e.weakPointTimer = 1.9;
           gameState.screenShake = 16;
-          playSound('boss_slam');
+          playSound('boss_slam', e.x);
           spawnVfx('Telegraph_Shockwave_Ring', e.x, e.y, 1.15, 0.38, 'bossHud');
 
           if (dist <= e.telegraphRadius) {
@@ -1982,7 +2450,7 @@
           e.attackAnimTimer = 0.45;
           e.weakPointTimer = 1.5;
           gameState.screenShake = 11;
-          playSound('boss_slam');
+          playSound('boss_sweep', e.x);
 
           // Lunge slightly forward
           e.x += Math.cos(e.telegraphAngle) * 24;
@@ -2100,12 +2568,17 @@
     if (dist > 34) {
       e.x += (dx / dist) * e.speed * dt;
       e.y += (dy / dist) * e.speed * dt;
+      e.stepSoundTimer = (e.stepSoundTimer || 0) - dt;
+      if (e.stepSoundTimer <= 0) {
+        playSound('boss_step', e.x);
+        e.stepSoundTimer = e.isEnraged ? 0.42 : 0.56;
+      }
     }
     resolveEntityObstacleCollisions(e);
 
     if (dist < e.radius + player.radius) {
       e.attackAnimTimer = 0.35;
-      damagePlayer(e.attackDamage);
+      damagePlayer(e.attackDamage, 'bite');
     }
   }
 
@@ -2308,11 +2781,11 @@
       }
     }
 
-    // Zombie ambient growl with spatial audio
+    // Distinct creature ambient vocals with 2D spatial stereo audio
     zombieGrowlCooldown -= dt;
     if (zombieGrowlCooldown <= 0 && enemies.length > 0) {
       let nearest = null;
-      let minDist = 240;
+      let minDist = 260;
       for (let i = 0; i < enemies.length; i++) {
         const en = enemies[i];
         if (en.type === 'boss') continue;
@@ -2323,10 +2796,15 @@
         }
       }
       if (nearest) {
-        playSound('zombie_growl', nearest.x);
-        zombieGrowlCooldown = 3.5 + Math.random() * 3.5;
+        if (nearest.type === 'runner') playSound('growl_runner', nearest.x);
+        else if (nearest.type === 'tank') playSound('growl_tank', nearest.x);
+        else if (nearest.type === 'acid_spitter') playSound('growl_spitter', nearest.x);
+        else if (nearest.type === 'juggernaut') playSound('growl_juggernaut', nearest.x);
+        else if (nearest.type === 'soldier') playSound('soldier_radio', nearest.x);
+        else playSound('growl_shambler', nearest.x);
+        zombieGrowlCooldown = 2.8 + Math.random() * 2.8;
       } else {
-        zombieGrowlCooldown = 1.5;
+        zombieGrowlCooldown = 1.2;
       }
     }
 
@@ -2364,9 +2842,16 @@
         }
         resolveEntityObstacleCollisions(e);
         e.shootTimer -= dt;
-        if (e.shootTimer <= 0.45 && e.shootTimer > 0) e.aimTimer = 0.1;
+        if (e.shootTimer <= 0.45 && e.shootTimer > 0) {
+          e.aimTimer = 0.1;
+          if (!e.radioChirpPlayed) {
+            e.radioChirpPlayed = true;
+            playSound('soldier_radio', e.x);
+          }
+        }
         if (e.shootTimer <= 0) {
           e.shootTimer = 2.0 + Math.random() * 0.5;
+          e.radioChirpPlayed = false;
           e.attackAnimTimer = 0.35;
           bullets.push({
             x: e.x, y: e.y,
@@ -2375,7 +2860,7 @@
             damage: e.attackDamage, range: 330, distTravelled: 0, isPlayer: false
           });
           spawnVfx('VFX_Muzzle_Small', e.x + (dx / dist) * 10, e.y + (dy / dist) * 10, 0.28, 0.08);
-          playSound('pistol', e.x);
+          playSound('soldier_rifle', e.x);
         }
         continue;
       }
@@ -2397,7 +2882,7 @@
             vy: (dy / dist) * 240,
             life: Math.max(0.25, travelTime)
           });
-          playSound('hit');
+          playSound('acid_spit', e.x);
         }
         continue;
       }
@@ -2426,7 +2911,7 @@
 
       if (dist < e.radius + player.radius + 2) {
         e.attackAnimTimer = 0.35;
-        damagePlayer(e.attackDamage);
+        damagePlayer(e.attackDamage, 'bite');
       }
     }
 
