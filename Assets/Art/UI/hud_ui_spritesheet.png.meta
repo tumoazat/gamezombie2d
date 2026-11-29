@@ -1,0 +1,614 @@
+fileFormatVersion: 2
+guid: 7cea390d3063b0144b78edcb1efbf106
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5790140348696277883
+    second: hud_ui_spritesheet_0
+  - first:
+      213: -2385620368867516280
+    second: hud_ui_spritesheet_1
+  - first:
+      213: 9117717653151179178
+    second: hud_ui_spritesheet_2
+  - first:
+      213: -7484309785651206002
+    second: hud_ui_spritesheet_3
+  - first:
+      213: -1009873800982497466
+    second: hud_ui_spritesheet_4
+  - first:
+      213: -4067497435701266999
+    second: hud_ui_spritesheet_5
+  - first:
+      213: 4057753604361803214
+    second: hud_ui_spritesheet_6
+  - first:
+      213: -7965034064164984720
+    second: hud_ui_spritesheet_7
+  - first:
+      213: 2588726782877219862
+    second: hud_ui_spritesheet_8
+  - first:
+      213: -1504652449279119910
+    second: hud_ui_spritesheet_9
+  - first:
+      213: -7013514468960127334
+    second: hud_ui_spritesheet_10
+  - first:
+      213: -2842453806228115896
+    second: hud_ui_spritesheet_11
+  - first:
+      213: 2163773160638076730
+    second: hud_ui_spritesheet_12
+  - first:
+      213: -4244356581619977940
+    second: hud_ui_spritesheet_13
+  - first:
+      213: -8925494639169106227
+    second: hud_ui_spritesheet_14
+  - first:
+      213: 8264361806023196090
+    second: hud_ui_spritesheet_15
+  - first:
+      213: -4433493478593022408
+    second: hud_ui_spritesheet_16
+  - first:
+      213: -5070042267865998547
+    second: HUD_Icon_Health
+  - first:
+      213: -943062596863730357
+    second: HUD_Bar_Health
+  - first:
+      213: 174301813446918013
+    second: HUD_Icon_Ammo
+  - first:
+      213: 1355704714699780529
+    second: HUD_Bar_Ammo
+  - first:
+      213: 6459639608360826781
+    second: HUD_Icon_Reload
+  - first:
+      213: -3259436348027588704
+    second: HUD_Icon_Dodge
+  - first:
+      213: -3139410286819192059
+    second: HUD_Icon_Interact
+  - first:
+      213: -6299250411269652820
+    second: HUD_QuickSlot_1
+  - first:
+      213: 2369751019019173309
+    second: HUD_QuickSlot_2
+  - first:
+      213: 4908610689331356637
+    second: HUD_QuickSlot_3
+  - first:
+      213: -5235279764451417617
+    second: HUD_Radar_Frame
+  - first:
+      213: -5359738851380500367
+    second: HUD_Crosshair_Default
+  - first:
+      213: 5206903435817272016
+    second: HUD_Crosshair_Aim
+  - first:
+      213: 7424713403661427579
+    second: HUD_Crosshair_Spread
+  - first:
+      213: 6255646894045001802
+    second: HUD_Crosshair_Hit
+  - first:
+      213: -8001406309377553292
+    second: HUD_Warning_Biohazard
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HUD_Icon_Health
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2b91ab6b6793a9b0800000000000000
+      internalID: -5070042267865998547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HUD_Bar_Health
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 288
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4ddaf0909199e2f0800000000000000
+      internalID: -943062596863730357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HUD_Icon_Ammo
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 288
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7fb53a639e3b6200800000000000000
+      internalID: 174301813446918013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HUD_Bar_Ammo
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 288
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b1b004514e60d210800000000000000
+      internalID: 1355704714699780529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HUD_Icon_Reload
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d97f369cfff35a950800000000000000
+      internalID: 6459639608360826781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HUD_Icon_Dodge
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0afa1d329e724c2d0800000000000000
+      internalID: -3259436348027588704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HUD_Icon_Interact
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5035fe93af29e64d0800000000000000
+      internalID: -3139410286819192059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HUD_QuickSlot_1
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caef90530219498a0800000000000000
+      internalID: -6299250411269652820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HUD_QuickSlot_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbdf1ce0ffb03e020800000000000000
+      internalID: 2369751019019173309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HUD_QuickSlot_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd3e74e3a63ee1440800000000000000
+      internalID: 4908610689331356637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HUD_Radar_Frame
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe1251cbacc8857b0800000000000000
+      internalID: -5235279764451417617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HUD_Crosshair_Default
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 178ea9a69e16e95b0800000000000000
+      internalID: -5359738851380500367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HUD_Crosshair_Aim
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d246a76613a24840800000000000000
+      internalID: 5206903435817272016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HUD_Crosshair_Spread
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b732258b081e90760800000000000000
+      internalID: 7424713403661427579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HUD_Crosshair_Hit
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a48f3dfc4b580d650800000000000000
+      internalID: 6255646894045001802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HUD_Warning_Biohazard
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47c4bf9da5b45f090800000000000000
+      internalID: -8001406309377553292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      HUD_Bar_Ammo: 1355704714699780529
+      HUD_Bar_Health: -943062596863730357
+      HUD_Crosshair_Aim: 5206903435817272016
+      HUD_Crosshair_Default: -5359738851380500367
+      HUD_Crosshair_Hit: 6255646894045001802
+      HUD_Crosshair_Spread: 7424713403661427579
+      HUD_Icon_Ammo: 174301813446918013
+      HUD_Icon_Dodge: -3259436348027588704
+      HUD_Icon_Health: -5070042267865998547
+      HUD_Icon_Interact: -3139410286819192059
+      HUD_Icon_Reload: 6459639608360826781
+      HUD_QuickSlot_1: -6299250411269652820
+      HUD_QuickSlot_2: 2369751019019173309
+      HUD_QuickSlot_3: 4908610689331356637
+      HUD_Radar_Frame: -5235279764451417617
+      HUD_Warning_Biohazard: -8001406309377553292
+      hud_ui_spritesheet_0: -5790140348696277883
+      hud_ui_spritesheet_1: -2385620368867516280
+      hud_ui_spritesheet_10: -7013514468960127334
+      hud_ui_spritesheet_11: -2842453806228115896
+      hud_ui_spritesheet_12: 2163773160638076730
+      hud_ui_spritesheet_13: -4244356581619977940
+      hud_ui_spritesheet_14: -8925494639169106227
+      hud_ui_spritesheet_15: 8264361806023196090
+      hud_ui_spritesheet_16: -4433493478593022408
+      hud_ui_spritesheet_2: 9117717653151179178
+      hud_ui_spritesheet_3: -7484309785651206002
+      hud_ui_spritesheet_4: -1009873800982497466
+      hud_ui_spritesheet_5: -4067497435701266999
+      hud_ui_spritesheet_6: 4057753604361803214
+      hud_ui_spritesheet_7: -7965034064164984720
+      hud_ui_spritesheet_8: 2588726782877219862
+      hud_ui_spritesheet_9: -1504652449279119910
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

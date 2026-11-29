@@ -1,0 +1,408 @@
+{
+  "cell_w": 96,
+  "cell_h": 96,
+  "cols": 9,
+  "rows": 4,
+  "sprites": [
+    {
+      "name": "player_run_down_0",
+      "rect": [
+        0,
+        96,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 1,
+      "col": 0,
+      "anim": "Run_Down"
+    },
+    {
+      "name": "player_run_down_1",
+      "rect": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 1,
+      "col": 1,
+      "anim": "Run_Down"
+    },
+    {
+      "name": "player_run_down_2",
+      "rect": [
+        192,
+        96,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 1,
+      "col": 2,
+      "anim": "Run_Down"
+    },
+    {
+      "name": "player_run_down_3",
+      "rect": [
+        288,
+        96,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 1,
+      "col": 3,
+      "anim": "Run_Down"
+    },
+    {
+      "name": "player_idle_down_0",
+      "rect": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 0,
+      "col": 0,
+      "anim": "Idle_Down"
+    },
+    {
+      "name": "player_idle_side_0",
+      "rect": [
+        96,
+        0,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 0,
+      "col": 1,
+      "anim": "Idle_Side"
+    },
+    {
+      "name": "player_shoot_side_0",
+      "rect": [
+        0,
+        288,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 3,
+      "col": 0,
+      "anim": "Shoot_Side"
+    },
+    {
+      "name": "player_shoot_side_1",
+      "rect": [
+        96,
+        288,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 3,
+      "col": 1,
+      "anim": "Shoot_Side"
+    },
+    {
+      "name": "player_shoot_side_2",
+      "rect": [
+        192,
+        288,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 3,
+      "col": 2,
+      "anim": "Shoot_Side"
+    },
+    {
+      "name": "player_shoot_side_3",
+      "rect": [
+        288,
+        288,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 3,
+      "col": 3,
+      "anim": "Shoot_Side"
+    },
+    {
+      "name": "player_run_side_0",
+      "rect": [
+        384,
+        96,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 1,
+      "col": 4,
+      "anim": "Run_Side"
+    },
+    {
+      "name": "player_run_side_1",
+      "rect": [
+        480,
+        96,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 1,
+      "col": 5,
+      "anim": "Run_Side"
+    },
+    {
+      "name": "player_run_side_2",
+      "rect": [
+        576,
+        96,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 1,
+      "col": 6,
+      "anim": "Run_Side"
+    },
+    {
+      "name": "player_run_side_3",
+      "rect": [
+        672,
+        96,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 1,
+      "col": 7,
+      "anim": "Run_Side"
+    },
+    {
+      "name": "player_idle_up_0",
+      "rect": [
+        192,
+        0,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 0,
+      "col": 2,
+      "anim": "Idle_Up"
+    },
+    {
+      "name": "player_idle_up_1",
+      "rect": [
+        288,
+        0,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 0,
+      "col": 3,
+      "anim": "Idle_Up"
+    },
+    {
+      "name": "player_dodge_0",
+      "rect": [
+        384,
+        192,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 2,
+      "col": 4,
+      "anim": "Dodge"
+    },
+    {
+      "name": "player_dodge_4",
+      "rect": [
+        768,
+        192,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 2,
+      "col": 8,
+      "anim": "Dodge"
+    },
+    {
+      "name": "player_dodge_1",
+      "rect": [
+        480,
+        192,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 2,
+      "col": 5,
+      "anim": "Dodge"
+    },
+    {
+      "name": "player_dodge_3",
+      "rect": [
+        672,
+        192,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 2,
+      "col": 7,
+      "anim": "Dodge"
+    },
+    {
+      "name": "player_dodge_2",
+      "rect": [
+        576,
+        192,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 2,
+      "col": 6,
+      "anim": "Dodge"
+    },
+    {
+      "name": "player_run_up_0",
+      "rect": [
+        0,
+        192,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 2,
+      "col": 0,
+      "anim": "Run_Up"
+    },
+    {
+      "name": "player_run_up_1",
+      "rect": [
+        96,
+        192,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 2,
+      "col": 1,
+      "anim": "Run_Up"
+    },
+    {
+      "name": "player_run_up_2",
+      "rect": [
+        192,
+        192,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 2,
+      "col": 2,
+      "anim": "Run_Up"
+    },
+    {
+      "name": "player_run_up_3",
+      "rect": [
+        288,
+        192,
+        96,
+        96
+      ],
+      "pivot": [
+        0.5,
+        0.08333333333333333
+      ],
+      "row": 2,
+      "col": 3,
+      "anim": "Run_Up"
+    }
+  ]
+}

@@ -1,0 +1,410 @@
+fileFormatVersion: 2
+guid: 0ec138182499c184fa8e26b79f494e9a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 390567695937797166
+    second: phase4_hazards_spritesheet_0
+  - first:
+      213: 7637911053613185026
+    second: phase4_hazards_spritesheet_1
+  - first:
+      213: -1907111939566074179
+    second: phase4_hazards_spritesheet_2
+  - first:
+      213: 3018323164197752452
+    second: phase4_hazards_spritesheet_3
+  - first:
+      213: -8494091996914355549
+    second: phase4_hazards_spritesheet_4
+  - first:
+      213: 5861350720610397936
+    second: phase4_hazards_spritesheet_5
+  - first:
+      213: 4674225729811931982
+    second: phase4_hazards_spritesheet_6
+  - first:
+      213: -2351637590440853271
+    second: phase4_hazards_spritesheet_7
+  - first:
+      213: 5852676765136040057
+    second: phase4_hazards_spritesheet_8
+  - first:
+      213: 1379805557308304934
+    second: phase4_hazards_spritesheet_9
+  - first:
+      213: 6623806220474166783
+    second: phase4_hazards_spritesheet_10
+  - first:
+      213: -1883553188384133144
+    second: phase4_hazards_spritesheet_11
+  - first:
+      213: 8588260643757618901
+    second: phase4_hazards_spritesheet_12
+  - first:
+      213: -8513614188828628885
+    second: phase4_hazards_spritesheet_13
+  - first:
+      213: 3524520312676103898
+    second: phase4_hazards_spritesheet_14
+  - first:
+      213: -5228855979138803026
+    second: phase4_hazards_spritesheet_15
+  - first:
+      213: 9022688520239694435
+    second: phase4_hazards_spritesheet_16
+  - first:
+      213: 2782079235310410357
+    second: phase4_hazards_spritesheet_17
+  - first:
+      213: 3843601734151589103
+    second: Hazard_Acid_Pool_0
+  - first:
+      213: -2101219760800513808
+    second: Hazard_Acid_Pool_1
+  - first:
+      213: -7314858095970502875
+    second: Hazard_Fire_Pool_0
+  - first:
+      213: -1361856809304198767
+    second: Hazard_Fire_Pool_1
+  - first:
+      213: 2303731501661953842
+    second: Hazard_Toxic_Cloud_0
+  - first:
+      213: -2581725293059992280
+    second: Hazard_Projectile_Acid
+  - first:
+      213: -5663298212159366294
+    second: Hazard_Sparks_Burst
+  - first:
+      213: -258383275922007520
+    second: Hazard_Scorch_Decal
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hazard_Acid_Pool_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fec4e26b967375530800000000000000
+      internalID: 3843601734151589103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hazard_Acid_Pool_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f04472a2c7f6d2e0800000000000000
+      internalID: -2101219760800513808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hazard_Fire_Pool_0
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 527b94741576c7a90800000000000000
+      internalID: -7314858095970502875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hazard_Fire_Pool_1
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 191f9768276b91de0800000000000000
+      internalID: -1361856809304198767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hazard_Toxic_Cloud_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23f1076589f78ff10800000000000000
+      internalID: 2303731501661953842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hazard_Projectile_Acid
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8259487468edb2cd0800000000000000
+      internalID: -2581725293059992280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hazard_Sparks_Burst
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6bd22f084ce761b0800000000000000
+      internalID: -5663298212159366294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hazard_Scorch_Decal
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02a54ce87c90a6cf0800000000000000
+      internalID: -258383275922007520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Hazard_Acid_Pool_0: 3843601734151589103
+      Hazard_Acid_Pool_1: -2101219760800513808
+      Hazard_Fire_Pool_0: -7314858095970502875
+      Hazard_Fire_Pool_1: -1361856809304198767
+      Hazard_Projectile_Acid: -2581725293059992280
+      Hazard_Scorch_Decal: -258383275922007520
+      Hazard_Sparks_Burst: -5663298212159366294
+      Hazard_Toxic_Cloud_0: 2303731501661953842
+      phase4_hazards_spritesheet_0: 390567695937797166
+      phase4_hazards_spritesheet_1: 7637911053613185026
+      phase4_hazards_spritesheet_10: 6623806220474166783
+      phase4_hazards_spritesheet_11: -1883553188384133144
+      phase4_hazards_spritesheet_12: 8588260643757618901
+      phase4_hazards_spritesheet_13: -8513614188828628885
+      phase4_hazards_spritesheet_14: 3524520312676103898
+      phase4_hazards_spritesheet_15: -5228855979138803026
+      phase4_hazards_spritesheet_16: 9022688520239694435
+      phase4_hazards_spritesheet_17: 2782079235310410357
+      phase4_hazards_spritesheet_2: -1907111939566074179
+      phase4_hazards_spritesheet_3: 3018323164197752452
+      phase4_hazards_spritesheet_4: -8494091996914355549
+      phase4_hazards_spritesheet_5: 5861350720610397936
+      phase4_hazards_spritesheet_6: 4674225729811931982
+      phase4_hazards_spritesheet_7: -2351637590440853271
+      phase4_hazards_spritesheet_8: 5852676765136040057
+      phase4_hazards_spritesheet_9: 1379805557308304934
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

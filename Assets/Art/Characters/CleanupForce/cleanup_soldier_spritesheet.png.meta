@@ -1,0 +1,490 @@
+fileFormatVersion: 2
+guid: 78d762e6fef00ee43b5e787fecf9d478
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1461630488374487751
+    second: cleanup_soldier_spritesheet_0
+  - first:
+      213: 5815155427633249968
+    second: cleanup_soldier_spritesheet_1
+  - first:
+      213: -4052312314315795979
+    second: cleanup_soldier_spritesheet_2
+  - first:
+      213: -4491162728546761881
+    second: cleanup_soldier_spritesheet_3
+  - first:
+      213: 4616913320641677196
+    second: cleanup_soldier_spritesheet_4
+  - first:
+      213: 6278215167248302708
+    second: cleanup_soldier_spritesheet_5
+  - first:
+      213: 5312478246454575565
+    second: cleanup_soldier_spritesheet_6
+  - first:
+      213: -7413717975165125444
+    second: cleanup_soldier_spritesheet_7
+  - first:
+      213: -6461184435724835408
+    second: cleanup_soldier_spritesheet_8
+  - first:
+      213: 4916405802004437842
+    second: cleanup_soldier_spritesheet_9
+  - first:
+      213: 8376569507116253018
+    second: cleanup_soldier_spritesheet_10
+  - first:
+      213: -9101926633337097455
+    second: cleanup_soldier_spritesheet_11
+  - first:
+      213: 3661309534013752325
+    second: Soldier_Walk_0
+  - first:
+      213: -4957804133577398636
+    second: Soldier_Walk_1
+  - first:
+      213: -3101956384212191621
+    second: Soldier_Walk_2
+  - first:
+      213: -8010437836585537589
+    second: Soldier_Walk_3
+  - first:
+      213: -5016799969264219418
+    second: Soldier_Aim_0
+  - first:
+      213: 85616234520063796
+    second: Soldier_Aim_1
+  - first:
+      213: 5731317020965925878
+    second: Soldier_Fire_0
+  - first:
+      213: -4813056990939404810
+    second: Soldier_Fire_1
+  - first:
+      213: 8162659410228577127
+    second: Soldier_Hurt_0
+  - first:
+      213: -8001067120496743791
+    second: Soldier_Hurt_1
+  - first:
+      213: -8837730503579240587
+    second: Soldier_Death_0
+  - first:
+      213: 2726879130252316194
+    second: Soldier_Death_1
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Soldier_Walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50404ab6f959fc230800000000000000
+      internalID: 3661309534013752325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Soldier_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 496e7287867523bb0800000000000000
+      internalID: -4957804133577398636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Soldier_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b76f64a7a13a3f4d0800000000000000
+      internalID: -3101956384212191621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Soldier_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcf68fe8a3535d090800000000000000
+      internalID: -8010437836585537589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Soldier_Aim_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eac0d2120fb06ab0800000000000000
+      internalID: -5016799969264219418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Soldier_Aim_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43f239df28b203100800000000000000
+      internalID: 85616234520063796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Soldier_Fire_0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f3f2d9f67ab98f40800000000000000
+      internalID: 5731317020965925878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Soldier_Fire_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f5a85bda26943db0800000000000000
+      internalID: -4813056990939404810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Soldier_Hurt_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7638c296c77974170800000000000000
+      internalID: 8162659410228577127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Soldier_Hurt_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19aebba68df76f090800000000000000
+      internalID: -8001067120496743791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Soldier_Death_0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57776896ee21a5580800000000000000
+      internalID: -8837730503579240587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Soldier_Death_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22e8d101f12d7d520800000000000000
+      internalID: 2726879130252316194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Soldier_Aim_0: -5016799969264219418
+      Soldier_Aim_1: 85616234520063796
+      Soldier_Death_0: -8837730503579240587
+      Soldier_Death_1: 2726879130252316194
+      Soldier_Fire_0: 5731317020965925878
+      Soldier_Fire_1: -4813056990939404810
+      Soldier_Hurt_0: 8162659410228577127
+      Soldier_Hurt_1: -8001067120496743791
+      Soldier_Walk_0: 3661309534013752325
+      Soldier_Walk_1: -4957804133577398636
+      Soldier_Walk_2: -3101956384212191621
+      Soldier_Walk_3: -8010437836585537589
+      cleanup_soldier_spritesheet_0: -1461630488374487751
+      cleanup_soldier_spritesheet_1: 5815155427633249968
+      cleanup_soldier_spritesheet_10: 8376569507116253018
+      cleanup_soldier_spritesheet_11: -9101926633337097455
+      cleanup_soldier_spritesheet_2: -4052312314315795979
+      cleanup_soldier_spritesheet_3: -4491162728546761881
+      cleanup_soldier_spritesheet_4: 4616913320641677196
+      cleanup_soldier_spritesheet_5: 6278215167248302708
+      cleanup_soldier_spritesheet_6: 5312478246454575565
+      cleanup_soldier_spritesheet_7: -7413717975165125444
+      cleanup_soldier_spritesheet_8: -6461184435724835408
+      cleanup_soldier_spritesheet_9: 4916405802004437842
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

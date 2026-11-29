@@ -1,0 +1,490 @@
+fileFormatVersion: 2
+guid: 9f0037eff43158e4495491be776c27c1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7397169504080205217
+    second: phase4_mutated_zombies_spritesheet_0
+  - first:
+      213: -2478841199512603886
+    second: phase4_mutated_zombies_spritesheet_1
+  - first:
+      213: -877211132056941307
+    second: phase4_mutated_zombies_spritesheet_2
+  - first:
+      213: 5954924849404687800
+    second: phase4_mutated_zombies_spritesheet_3
+  - first:
+      213: -6552504543598661302
+    second: phase4_mutated_zombies_spritesheet_4
+  - first:
+      213: 7294856469982056586
+    second: phase4_mutated_zombies_spritesheet_5
+  - first:
+      213: 4238571150259994486
+    second: phase4_mutated_zombies_spritesheet_6
+  - first:
+      213: 849254095691494880
+    second: phase4_mutated_zombies_spritesheet_7
+  - first:
+      213: -3387807539720229872
+    second: phase4_mutated_zombies_spritesheet_8
+  - first:
+      213: 2066298108910131236
+    second: phase4_mutated_zombies_spritesheet_9
+  - first:
+      213: 6755840633317932668
+    second: phase4_mutated_zombies_spritesheet_10
+  - first:
+      213: -3042668184808494455
+    second: phase4_mutated_zombies_spritesheet_11
+  - first:
+      213: 8926931740617709473
+    second: Zombie_AcidSpitter_Walk_0
+  - first:
+      213: -6940682083071584011
+    second: Zombie_AcidSpitter_Walk_1
+  - first:
+      213: -109729952516577535
+    second: Zombie_AcidSpitter_Walk_2
+  - first:
+      213: -4501608528531104716
+    second: Zombie_AcidSpitter_Attack_0
+  - first:
+      213: -6191300051799541489
+    second: Zombie_AcidSpitter_Attack_1
+  - first:
+      213: -7168900807275331569
+    second: Zombie_AcidSpitter_Death_0
+  - first:
+      213: -3507111443475217855
+    second: Zombie_ArmoredJuggernaut_Walk_0
+  - first:
+      213: -1383495249429319333
+    second: Zombie_ArmoredJuggernaut_Walk_1
+  - first:
+      213: 6800386555831440696
+    second: Zombie_ArmoredJuggernaut_Walk_2
+  - first:
+      213: 8009190265349292847
+    second: Zombie_ArmoredJuggernaut_Attack_0
+  - first:
+      213: 5634372930906578644
+    second: Zombie_ArmoredJuggernaut_Attack_1
+  - first:
+      213: -5813144555440903306
+    second: Zombie_ArmoredJuggernaut_Death_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Zombie_AcidSpitter_Walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a79da50f15d2eb70800000000000000
+      internalID: 8926931740617709473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_AcidSpitter_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f899933b6ebdaf90800000000000000
+      internalID: -6940682083071584011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_AcidSpitter_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 107670780392a7ef0800000000000000
+      internalID: -109729952516577535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_AcidSpitter_Attack_0
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43cd803d4e21781c0800000000000000
+      internalID: -4501608528531104716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_AcidSpitter_Attack_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0971a2e765141aa0800000000000000
+      internalID: -6191300051799541489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_AcidSpitter_Death_0
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f00c750c2b2f28c90800000000000000
+      internalID: -7168900807275331569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_ArmoredJuggernaut_Walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 142c3ff39bc345fc0800000000000000
+      internalID: -3507111443475217855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_ArmoredJuggernaut_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5133559666dccce0800000000000000
+      internalID: -1383495249429319333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_ArmoredJuggernaut_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 835dca3ea83df5e50800000000000000
+      internalID: 6800386555831440696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_ArmoredJuggernaut_Attack_0
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2349a0ac1c562f60800000000000000
+      internalID: 8009190265349292847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_ArmoredJuggernaut_Attack_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4de53c61450513e40800000000000000
+      internalID: 5634372930906578644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zombie_ArmoredJuggernaut_Death_0
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67be2f083df835fa0800000000000000
+      internalID: -5813144555440903306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Zombie_AcidSpitter_Attack_0: -4501608528531104716
+      Zombie_AcidSpitter_Attack_1: -6191300051799541489
+      Zombie_AcidSpitter_Death_0: -7168900807275331569
+      Zombie_AcidSpitter_Walk_0: 8926931740617709473
+      Zombie_AcidSpitter_Walk_1: -6940682083071584011
+      Zombie_AcidSpitter_Walk_2: -109729952516577535
+      Zombie_ArmoredJuggernaut_Attack_0: 8009190265349292847
+      Zombie_ArmoredJuggernaut_Attack_1: 5634372930906578644
+      Zombie_ArmoredJuggernaut_Death_0: -5813144555440903306
+      Zombie_ArmoredJuggernaut_Walk_0: -3507111443475217855
+      Zombie_ArmoredJuggernaut_Walk_1: -1383495249429319333
+      Zombie_ArmoredJuggernaut_Walk_2: 6800386555831440696
+      phase4_mutated_zombies_spritesheet_0: -7397169504080205217
+      phase4_mutated_zombies_spritesheet_1: -2478841199512603886
+      phase4_mutated_zombies_spritesheet_10: 6755840633317932668
+      phase4_mutated_zombies_spritesheet_11: -3042668184808494455
+      phase4_mutated_zombies_spritesheet_2: -877211132056941307
+      phase4_mutated_zombies_spritesheet_3: 5954924849404687800
+      phase4_mutated_zombies_spritesheet_4: -6552504543598661302
+      phase4_mutated_zombies_spritesheet_5: 7294856469982056586
+      phase4_mutated_zombies_spritesheet_6: 4238571150259994486
+      phase4_mutated_zombies_spritesheet_7: 849254095691494880
+      phase4_mutated_zombies_spritesheet_8: -3387807539720229872
+      phase4_mutated_zombies_spritesheet_9: 2066298108910131236
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

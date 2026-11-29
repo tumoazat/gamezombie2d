@@ -1,0 +1,112 @@
+{
+  "texture": "boss_telegraph_hud_spritesheet.png",
+  "ppu": 16,
+  "cellWidth": 96,
+  "cellHeight": 96,
+  "sprites": [
+    {
+      "name": "Telegraph_Circle_GroundSlam",
+      "col": 0,
+      "row": 0,
+      "x": 0,
+      "y": 96,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Boss_Telegraph_HUD",
+      "loop": false
+    },
+    {
+      "name": "Telegraph_Cone_ArmSweep",
+      "col": 1,
+      "row": 0,
+      "x": 96,
+      "y": 96,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Boss_Telegraph_HUD",
+      "loop": false
+    },
+    {
+      "name": "Telegraph_WeakPoint_Marker",
+      "col": 2,
+      "row": 0,
+      "x": 192,
+      "y": 96,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Boss_Telegraph_HUD",
+      "loop": false
+    },
+    {
+      "name": "Telegraph_Shockwave_Ring",
+      "col": 3,
+      "row": 0,
+      "x": 288,
+      "y": 96,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Boss_Telegraph_HUD",
+      "loop": false
+    },
+    {
+      "name": "Boss_HUD_Frame",
+      "col": 0,
+      "row": 1,
+      "x": 0,
+      "y": 0,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Boss_Telegraph_HUD",
+      "loop": false
+    },
+    {
+      "name": "Boss_HUD_Fill",
+      "col": 1,
+      "row": 1,
+      "x": 96,
+      "y": 0,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Boss_Telegraph_HUD",
+      "loop": false
+    },
+    {
+      "name": "Boss_HUD_Phase2_Badge",
+      "col": 2,
+      "row": 1,
+      "x": 192,
+      "y": 0,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Boss_Telegraph_HUD",
+      "loop": false
+    },
+    {
+      "name": "Boss_HUD_WeakPoint_Icon",
+      "col": 3,
+      "row": 1,
+      "x": 288,
+      "y": 0,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Boss_Telegraph_HUD",
+      "loop": false
+    }
+  ]
+}

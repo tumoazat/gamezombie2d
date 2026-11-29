@@ -1,0 +1,168 @@
+{
+  "cell_w": 64,
+  "cell_h": 64,
+  "cols": 4,
+  "rows": 3,
+  "sprites": [
+    {
+      "name": "soldier_walk_0",
+      "rect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.09375
+      ],
+      "row": 0,
+      "col": 0,
+      "anim": "Soldier_Walk"
+    },
+    {
+      "name": "soldier_walk_1",
+      "rect": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.09375
+      ],
+      "row": 0,
+      "col": 1,
+      "anim": "Soldier_Walk"
+    },
+    {
+      "name": "soldier_walk_2",
+      "rect": [
+        128,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.09375
+      ],
+      "row": 0,
+      "col": 2,
+      "anim": "Soldier_Walk"
+    },
+    {
+      "name": "soldier_walk_3",
+      "rect": [
+        192,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.09375
+      ],
+      "row": 0,
+      "col": 3,
+      "anim": "Soldier_Walk"
+    },
+    {
+      "name": "soldier_fire_0",
+      "rect": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.09375
+      ],
+      "row": 1,
+      "col": 0,
+      "anim": "Soldier_Fire"
+    },
+    {
+      "name": "soldier_fire_1",
+      "rect": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.09375
+      ],
+      "row": 1,
+      "col": 1,
+      "anim": "Soldier_Fire"
+    },
+    {
+      "name": "soldier_fire_2",
+      "rect": [
+        128,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.09375
+      ],
+      "row": 1,
+      "col": 2,
+      "anim": "Soldier_Fire"
+    },
+    {
+      "name": "soldier_fire_3",
+      "rect": [
+        192,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.09375
+      ],
+      "row": 1,
+      "col": 3,
+      "anim": "Soldier_Fire"
+    },
+    {
+      "name": "soldier_death_0",
+      "rect": [
+        0,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.09375
+      ],
+      "row": 2,
+      "col": 0,
+      "anim": "Soldier_Death"
+    },
+    {
+      "name": "soldier_death_1",
+      "rect": [
+        64,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.09375
+      ],
+      "row": 2,
+      "col": 1,
+      "anim": "Soldier_Death"
+    }
+  ]
+}

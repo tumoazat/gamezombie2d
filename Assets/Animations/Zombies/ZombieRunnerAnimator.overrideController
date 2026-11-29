@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ZombieRunnerAnimator
+  m_Controller: {fileID: 9100000, guid: e67884c160016cc419c7d251d25fe68f, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 5ca943b106c47474f949fe68ba4f101b, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 97cd910f63bf51a4f95dccf69e63dcf9, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 581cca957b943ff4e94a07c270c4cd1e, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 7a9c40c1d6dbf714e9eba2a38662d10f, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 862633885dd2bf541bb7fa146a8ceef0, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 043e4453c4f58fc47be2630a4cdc4862, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 06379976829c0f046a0db099eae5a367, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 61ac25efcd428c7479d4978f10043a0c, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: b80b258456c9cd14897afa3980658a34, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: ad2d15f514ef65c43ad82a5edf104d82, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 73665cb07736b7348812128837cdd046, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 39bf528bd8e75ef47ac1c9a11f5ea38f, type: 2}

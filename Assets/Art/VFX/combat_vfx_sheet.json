@@ -1,0 +1,264 @@
+{
+  "cell_w": 64,
+  "cell_h": 64,
+  "cols": 4,
+  "rows": 4,
+  "sprites": [
+    {
+      "name": "vfx_0",
+      "rect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "row": 0,
+      "col": 0,
+      "anim": "VFX_Effect"
+    },
+    {
+      "name": "vfx_1",
+      "rect": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "row": 0,
+      "col": 1,
+      "anim": "VFX_Effect"
+    },
+    {
+      "name": "vfx_2",
+      "rect": [
+        128,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "row": 0,
+      "col": 2,
+      "anim": "VFX_Effect"
+    },
+    {
+      "name": "vfx_3",
+      "rect": [
+        192,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "row": 0,
+      "col": 3,
+      "anim": "VFX_Effect"
+    },
+    {
+      "name": "vfx_4",
+      "rect": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "row": 1,
+      "col": 0,
+      "anim": "VFX_Effect"
+    },
+    {
+      "name": "vfx_5",
+      "rect": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "row": 1,
+      "col": 1,
+      "anim": "VFX_Effect"
+    },
+    {
+      "name": "vfx_6",
+      "rect": [
+        128,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "row": 1,
+      "col": 2,
+      "anim": "VFX_Effect"
+    },
+    {
+      "name": "vfx_7",
+      "rect": [
+        192,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "row": 1,
+      "col": 3,
+      "anim": "VFX_Effect"
+    },
+    {
+      "name": "vfx_8",
+      "rect": [
+        0,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "row": 2,
+      "col": 0,
+      "anim": "VFX_Effect"
+    },
+    {
+      "name": "vfx_9",
+      "rect": [
+        64,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "row": 2,
+      "col": 1,
+      "anim": "VFX_Effect"
+    },
+    {
+      "name": "vfx_10",
+      "rect": [
+        128,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "row": 2,
+      "col": 2,
+      "anim": "VFX_Effect"
+    },
+    {
+      "name": "vfx_11",
+      "rect": [
+        192,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "row": 2,
+      "col": 3,
+      "anim": "VFX_Effect"
+    },
+    {
+      "name": "vfx_12",
+      "rect": [
+        0,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "row": 3,
+      "col": 0,
+      "anim": "VFX_Effect"
+    },
+    {
+      "name": "vfx_13",
+      "rect": [
+        64,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "row": 3,
+      "col": 1,
+      "anim": "VFX_Effect"
+    },
+    {
+      "name": "vfx_14",
+      "rect": [
+        128,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "row": 3,
+      "col": 2,
+      "anim": "VFX_Effect"
+    },
+    {
+      "name": "vfx_15",
+      "rect": [
+        192,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "row": 3,
+      "col": 3,
+      "anim": "VFX_Effect"
+    }
+  ]
+}
