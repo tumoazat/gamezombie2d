@@ -1,0 +1,112 @@
+{
+  "texture": "final_escape_gate_ui_spritesheet.png",
+  "ppu": 16,
+  "cellWidth": 96,
+  "cellHeight": 96,
+  "sprites": [
+    {
+      "name": "Extraction_Gate_Locked",
+      "col": 0,
+      "row": 0,
+      "x": 0,
+      "y": 96,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Final_Escape_Gate_UI",
+      "loop": false
+    },
+    {
+      "name": "Extraction_Gate_Unlocked",
+      "col": 1,
+      "row": 0,
+      "x": 96,
+      "y": 96,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Final_Escape_Gate_UI",
+      "loop": false
+    },
+    {
+      "name": "Keycard_Zone_Escape",
+      "col": 2,
+      "row": 0,
+      "x": 192,
+      "y": 96,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Final_Escape_Gate_UI",
+      "loop": false
+    },
+    {
+      "name": "Objective_Banner_Frame",
+      "col": 3,
+      "row": 0,
+      "x": 288,
+      "y": 96,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Final_Escape_Gate_UI",
+      "loop": false
+    },
+    {
+      "name": "Icon_Lock_Closed",
+      "col": 0,
+      "row": 1,
+      "x": 0,
+      "y": 0,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Final_Escape_Gate_UI",
+      "loop": false
+    },
+    {
+      "name": "Icon_Lock_Open",
+      "col": 1,
+      "row": 1,
+      "x": 96,
+      "y": 0,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Final_Escape_Gate_UI",
+      "loop": false
+    },
+    {
+      "name": "Badge_Victory_Extraction",
+      "col": 2,
+      "row": 1,
+      "x": 192,
+      "y": 0,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Final_Escape_Gate_UI",
+      "loop": false
+    },
+    {
+      "name": "Badge_Defeat_Skull",
+      "col": 3,
+      "row": 1,
+      "x": 288,
+      "y": 0,
+      "width": 96,
+      "height": 96,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "animTag": "Final_Escape_Gate_UI",
+      "loop": false
+    }
+  ]
+}

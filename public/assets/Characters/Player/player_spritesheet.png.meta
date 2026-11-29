@@ -1,0 +1,880 @@
+fileFormatVersion: 2
+guid: e97e5efddf0cb5c4aa933e65042f9a44
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1768599190028779529
+    second: player_spritesheet_0
+  - first:
+      213: 307022013455192112
+    second: player_spritesheet_1
+  - first:
+      213: 4154667061567573633
+    second: player_spritesheet_2
+  - first:
+      213: 8303614701356616397
+    second: player_spritesheet_3
+  - first:
+      213: 846995674658977086
+    second: player_spritesheet_4
+  - first:
+      213: 3983628370140805306
+    second: player_spritesheet_5
+  - first:
+      213: 4662575081284223561
+    second: player_spritesheet_6
+  - first:
+      213: -1821490018188876489
+    second: player_spritesheet_7
+  - first:
+      213: 8878104818096140380
+    second: player_spritesheet_8
+  - first:
+      213: 2069299784110562224
+    second: player_spritesheet_9
+  - first:
+      213: 7379056272744279750
+    second: player_spritesheet_10
+  - first:
+      213: -4733107876001714546
+    second: player_spritesheet_11
+  - first:
+      213: 6357987398303972172
+    second: player_spritesheet_12
+  - first:
+      213: -5744367496703862250
+    second: player_spritesheet_13
+  - first:
+      213: -5099409022197164988
+    second: player_spritesheet_14
+  - first:
+      213: 1732394558219980742
+    second: player_spritesheet_15
+  - first:
+      213: -618497343692062617
+    second: player_spritesheet_16
+  - first:
+      213: -7479712701442903340
+    second: player_spritesheet_17
+  - first:
+      213: -552275036297810904
+    second: player_spritesheet_18
+  - first:
+      213: 8513470002250630101
+    second: player_spritesheet_19
+  - first:
+      213: -8527270959738819744
+    second: player_spritesheet_20
+  - first:
+      213: 2302571707625195621
+    second: player_spritesheet_21
+  - first:
+      213: -7694685484330206293
+    second: player_spritesheet_22
+  - first:
+      213: 5804641417511472054
+    second: player_spritesheet_23
+  - first:
+      213: 2526729963560337831
+    second: player_spritesheet_24
+  - first:
+      213: 8257138941739370133
+    second: Player_Idle_Down
+  - first:
+      213: -3976691987943548399
+    second: Player_Idle_Side
+  - first:
+      213: -1451087389986581011
+    second: Player_Idle_Up
+  - first:
+      213: 368031256833630474
+    second: Player_Idle_ThreeQuarter
+  - first:
+      213: 4072316820047151005
+    second: Player_Run_Down_0
+  - first:
+      213: 538623648607307154
+    second: Player_Run_Down_1
+  - first:
+      213: -6645235303297118539
+    second: Player_Run_Down_2
+  - first:
+      213: -435302074638185268
+    second: Player_Run_Down_3
+  - first:
+      213: -7034866074554011420
+    second: Player_Run_Side_0
+  - first:
+      213: -3350691528942144389
+    second: Player_Run_Side_1
+  - first:
+      213: 9211847872990009316
+    second: Player_Run_Side_2
+  - first:
+      213: -6840243242409866941
+    second: Player_Run_Side_3
+  - first:
+      213: 6599293137188545424
+    second: Player_Run_Up_0
+  - first:
+      213: 3148963181417336112
+    second: Player_Run_Up_1
+  - first:
+      213: -510214354708770941
+    second: Player_Run_Up_2
+  - first:
+      213: 7247060781195683176
+    second: Player_Run_Up_3
+  - first:
+      213: 6967585908957449421
+    second: Player_Shoot_Side_0
+  - first:
+      213: -2282308492190460878
+    second: Player_Shoot_Side_1
+  - first:
+      213: -8676766001890535960
+    second: Player_Shoot_Side_2
+  - first:
+      213: -3932494661688726187
+    second: Player_Shoot_Side_3
+  - first:
+      213: 3611682936500537232
+    second: Player_Dodge_0
+  - first:
+      213: 251623392735547943
+    second: Player_Dodge_1
+  - first:
+      213: 3656380257326402257
+    second: Player_Dodge_2
+  - first:
+      213: -3965777161845477969
+    second: Player_Dodge_3
+  - first:
+      213: -4802804912074169348
+    second: Player_Dodge_4
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Player_Idle_Down
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 480
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5968b6b8e10479270800000000000000
+      internalID: 8257138941739370133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Idle_Side
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 480
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11a9b75d4b3ffc8c0800000000000000
+      internalID: -3976691987943548399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Idle_Up
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 480
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de51dcdf4b3bcdbe0800000000000000
+      internalID: -1451087389986581011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Idle_ThreeQuarter
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 480
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a012fc96a728b1500800000000000000
+      internalID: 368031256833630474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Run_Down_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9f32cf5296c38830800000000000000
+      internalID: 4072316820047151005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Run_Down_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 384
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2950ddaca53997700800000000000000
+      internalID: 538623648607307154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Run_Down_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5be071a13b167c3a0800000000000000
+      internalID: -6645235303297118539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Run_Down_3
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 384
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccc4337c11f75f9f0800000000000000
+      internalID: -435302074638185268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Run_Side_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e0f2c7d3922f5e90800000000000000
+      internalID: -7034866074554011420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Run_Side_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 288
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b743e71aec3ff71d0800000000000000
+      internalID: -3350691528942144389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Run_Side_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 288
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e7d18285de07df70800000000000000
+      internalID: 9211847872990009316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Run_Side_3
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 288
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 349c4ee13039211a0800000000000000
+      internalID: -6840243242409866941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Run_Up_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 093ebcac426659b50800000000000000
+      internalID: 6599293137188545424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Run_Up_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03d0a2f545d53bb20800000000000000
+      internalID: 3148963181417336112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Run_Up_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38f47446fba5be8f0800000000000000
+      internalID: -510214354708770941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Run_Up_3
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86565d8426bb29460800000000000000
+      internalID: 7247060781195683176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Shoot_Side_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcc0d65e776d1b060800000000000000
+      internalID: 6967585908957449421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Shoot_Side_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 234512fb48c9350e0800000000000000
+      internalID: -2282308492190460878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Shoot_Side_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e5d022fa4fe59780800000000000000
+      internalID: -8676766001890535960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Shoot_Side_3
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55d6ce0c0f8fc69c0800000000000000
+      internalID: -3932494661688726187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Dodge_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0974477ce764f1230800000000000000
+      internalID: 3611682936500537232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Dodge_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7225e2d7422fd7300800000000000000
+      internalID: 251623392735547943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Dodge_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1da01b1c8721eb230800000000000000
+      internalID: 3656380257326402257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Dodge_3
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fade7d1deaab6f8c0800000000000000
+      internalID: -3965777161845477969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Dodge_4
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf3615af062095db0800000000000000
+      internalID: -4802804912074169348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Player_Dodge_0: 3611682936500537232
+      Player_Dodge_1: 251623392735547943
+      Player_Dodge_2: 3656380257326402257
+      Player_Dodge_3: -3965777161845477969
+      Player_Dodge_4: -4802804912074169348
+      Player_Idle_Down: 8257138941739370133
+      Player_Idle_Side: -3976691987943548399
+      Player_Idle_ThreeQuarter: 368031256833630474
+      Player_Idle_Up: -1451087389986581011
+      Player_Run_Down_0: 4072316820047151005
+      Player_Run_Down_1: 538623648607307154
+      Player_Run_Down_2: -6645235303297118539
+      Player_Run_Down_3: -435302074638185268
+      Player_Run_Side_0: -7034866074554011420
+      Player_Run_Side_1: -3350691528942144389
+      Player_Run_Side_2: 9211847872990009316
+      Player_Run_Side_3: -6840243242409866941
+      Player_Run_Up_0: 6599293137188545424
+      Player_Run_Up_1: 3148963181417336112
+      Player_Run_Up_2: -510214354708770941
+      Player_Run_Up_3: 7247060781195683176
+      Player_Shoot_Side_0: 6967585908957449421
+      Player_Shoot_Side_1: -2282308492190460878
+      Player_Shoot_Side_2: -8676766001890535960
+      Player_Shoot_Side_3: -3932494661688726187
+      player_spritesheet_0: 1768599190028779529
+      player_spritesheet_1: 307022013455192112
+      player_spritesheet_10: 7379056272744279750
+      player_spritesheet_11: -4733107876001714546
+      player_spritesheet_12: 6357987398303972172
+      player_spritesheet_13: -5744367496703862250
+      player_spritesheet_14: -5099409022197164988
+      player_spritesheet_15: 1732394558219980742
+      player_spritesheet_16: -618497343692062617
+      player_spritesheet_17: -7479712701442903340
+      player_spritesheet_18: -552275036297810904
+      player_spritesheet_19: 8513470002250630101
+      player_spritesheet_2: 4154667061567573633
+      player_spritesheet_20: -8527270959738819744
+      player_spritesheet_21: 2302571707625195621
+      player_spritesheet_22: -7694685484330206293
+      player_spritesheet_23: 5804641417511472054
+      player_spritesheet_24: 2526729963560337831
+      player_spritesheet_3: 8303614701356616397
+      player_spritesheet_4: 846995674658977086
+      player_spritesheet_5: 3983628370140805306
+      player_spritesheet_6: 4662575081284223561
+      player_spritesheet_7: -1821490018188876489
+      player_spritesheet_8: 8878104818096140380
+      player_spritesheet_9: 2069299784110562224
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

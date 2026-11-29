@@ -1,0 +1,152 @@
+{
+  "cell_w": 160,
+  "cell_h": 160,
+  "cols": 9,
+  "rows": 1,
+  "sprites": [
+    {
+      "name": "boss_portrait",
+      "rect": [
+        0,
+        0,
+        160,
+        160
+      ],
+      "pivot": [
+        0.5,
+        0.075
+      ],
+      "row": 0,
+      "col": 0,
+      "anim": "Portrait"
+    },
+    {
+      "name": "boss_idle_0",
+      "rect": [
+        160,
+        0,
+        160,
+        160
+      ],
+      "pivot": [
+        0.5,
+        0.075
+      ],
+      "row": 0,
+      "col": 1,
+      "anim": "Boss_Idle"
+    },
+    {
+      "name": "boss_idle_1",
+      "rect": [
+        320,
+        0,
+        160,
+        160
+      ],
+      "pivot": [
+        0.5,
+        0.075
+      ],
+      "row": 0,
+      "col": 2,
+      "anim": "Boss_Idle"
+    },
+    {
+      "name": "boss_slam_attack",
+      "rect": [
+        480,
+        0,
+        160,
+        160
+      ],
+      "pivot": [
+        0.5,
+        0.075
+      ],
+      "row": 0,
+      "col": 3,
+      "anim": "Boss_Slam"
+    },
+    {
+      "name": "boss_sweep_attack",
+      "rect": [
+        640,
+        0,
+        160,
+        160
+      ],
+      "pivot": [
+        0.5,
+        0.075
+      ],
+      "row": 0,
+      "col": 4,
+      "anim": "Boss_Sweep"
+    },
+    {
+      "name": "boss_hurt_0",
+      "rect": [
+        800,
+        0,
+        160,
+        160
+      ],
+      "pivot": [
+        0.5,
+        0.075
+      ],
+      "row": 0,
+      "col": 5,
+      "anim": "Boss_Hurt"
+    },
+    {
+      "name": "boss_hurt_1",
+      "rect": [
+        960,
+        0,
+        160,
+        160
+      ],
+      "pivot": [
+        0.5,
+        0.075
+      ],
+      "row": 0,
+      "col": 6,
+      "anim": "Boss_Hurt"
+    },
+    {
+      "name": "boss_enraged",
+      "rect": [
+        1120,
+        0,
+        160,
+        160
+      ],
+      "pivot": [
+        0.5,
+        0.075
+      ],
+      "row": 0,
+      "col": 7,
+      "anim": "Boss_Enraged"
+    },
+    {
+      "name": "boss_downed",
+      "rect": [
+        1280,
+        0,
+        160,
+        160
+      ],
+      "pivot": [
+        0.5,
+        0.075
+      ],
+      "row": 0,
+      "col": 8,
+      "anim": "Boss_Downed"
+    }
+  ]
+}

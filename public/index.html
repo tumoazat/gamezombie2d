@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Game Zombie 2D: Dark Anime Tactical Survival (Boss Movesets & Survival Crafting)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+    body {
+      background: #07080d;
+      color: #e2e8f0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    #top-bar {
+      width: 960px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding: 6px 12px;
+      background: linear-gradient(90deg, #111522 0%, #191d2e 100%);
+      border: 1px solid #2e364f;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 13px;
+      color: #fb7185;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-fps {
+      background: #1e293b;
+      color: #38bdf8;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #334155;
+      font-family: monospace;
+    }
+    .stage-buttons {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .floor-group {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      background: #0d111c;
+      padding: 2px 5px;
+      border-radius: 4px;
+      border: 1px solid #242c40;
+    }
+    .floor-label {
+      font-size: 10.5px;
+      color: #94a3b8;
+      font-weight: 700;
+      margin-right: 2px;
+    }
+    .stage-btn {
+      background: #1e2436;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 3px 7px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: monospace;
+    }
+    .stage-btn:hover {
+      background: #334155;
+      color: #ffffff;
+    }
+    .stage-btn.active {
+      background: #e11d48;
+      border-color: #fb7185;
+      color: #ffffff;
+      box-shadow: 0 0 8px rgba(225, 29, 72, 0.5);
+    }
+    #game-container {
+      position: relative;
+      width: 960px;
+      height: 540px;
+      background: #0d0f17;
+      border: 2px solid #2e364f;
+      box-shadow: 0 0 35px rgba(0, 0, 0, 0.85), 0 0 18px rgba(225, 29, 72, 0.18);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    canvas#gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: -moz-crisp-edges;
+      image-rendering: -webkit-crisp-edges;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      background: #11141e;
+      cursor: none;
+    }
+    #controls-hint {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #8b98b8;
+      text-align: center;
+      line-height: 1.5;
+    }
+    #controls-hint span {
+      display: inline-block;
+      background: #171c29;
+      color: #38bdf8;
+      padding: 1px 6px;
+      border-radius: 3px;
+      border: 1px solid #2d374e;
+      font-family: monospace;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="top-bar">
+    <div class="brand">
+      <span>DARK ANIME SURVIVAL: 3 FLOORS</span>
+      <span class="badge-fps" id="assetStatus">Đang tải...</span>
+    </div>
+    <div class="stage-buttons">
+      <div class="floor-group">
+        <span class="floor-label">Tầng 1:</span>
+        <button class="stage-btn active" data-stage="0" onclick="window.selectStageFromUI(0)">1-1</button>
+        <button class="stage-btn" data-stage="1" onclick="window.selectStageFromUI(1)">1-2</button>
+        <button class="stage-btn" data-stage="2" onclick="window.selectStageFromUI(2)">1-3</button>
+      </div>
+      <div class="floor-group">
+        <span class="floor-label">Tầng 2:</span>
+        <button class="stage-btn" data-stage="3" onclick="window.selectStageFromUI(3)">2-1</button>
+        <button class="stage-btn" data-stage="4" onclick="window.selectStageFromUI(4)">2-2</button>
+        <button class="stage-btn" data-stage="5" onclick="window.selectStageFromUI(5)">2-3</button>
+      </div>
+      <div class="floor-group">
+        <span class="floor-label">Tầng 3:</span>
+        <button class="stage-btn" data-stage="6" onclick="window.selectStageFromUI(6)">3-1</button>
+        <button class="stage-btn" data-stage="7" onclick="window.selectStageFromUI(7)">3-2</button>
+        <button class="stage-btn" data-stage="8" onclick="window.selectStageFromUI(8)">3-3 BOSS</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="game-container">
+    <canvas id="gameCanvas" width="480" height="270"></canvas>
+  </div>
+
+  <div id="controls-hint">
+    <span>W/A/S/D</span> Di chuyển &nbsp;|&nbsp;
+    <span>Chuột Trái</span> Bắn &nbsp;|&nbsp;
+    <span>Space</span> Lăn né &nbsp;|&nbsp;
+    <span>Q</span> ĐẨY CẬN CHIẾN (Dí sát đẩy văng & choáng) &nbsp;|&nbsp;
+    <span>1 / 2 / 3</span> Đổi súng &nbsp;|&nbsp;
+    <span>C</span> Chế đạn (3 lần/màn) &nbsp;|&nbsp;
+    <span>H</span> Medkit &nbsp;|&nbsp;
+    <span>E</span> Nâng cấp / Thoát
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,490 @@
+fileFormatVersion: 2
+guid: 0fd6eb5d4cd138b4f9923f0989d11126
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6059616205816490655
+    second: environment_props_spritesheet_0
+  - first:
+      213: 1430421572639335271
+    second: environment_props_spritesheet_1
+  - first:
+      213: -3618331246620855980
+    second: environment_props_spritesheet_2
+  - first:
+      213: -3926872844593890004
+    second: environment_props_spritesheet_3
+  - first:
+      213: 2286242132165252761
+    second: environment_props_spritesheet_4
+  - first:
+      213: -1178699818599434549
+    second: environment_props_spritesheet_5
+  - first:
+      213: -633300665312109121
+    second: environment_props_spritesheet_6
+  - first:
+      213: 5440854543489095673
+    second: environment_props_spritesheet_7
+  - first:
+      213: 7110717131291399623
+    second: environment_props_spritesheet_8
+  - first:
+      213: 6433211815983263396
+    second: environment_props_spritesheet_9
+  - first:
+      213: 231879211865086855
+    second: environment_props_spritesheet_10
+  - first:
+      213: 1782148848376308702
+    second: environment_props_spritesheet_11
+  - first:
+      213: 5484044873382447278
+    second: Prop_Rubble_Concrete
+  - first:
+      213: -5819743452486591954
+    second: Prop_Crate_Wood
+  - first:
+      213: -2062519583674280818
+    second: Prop_Barricade_Wood
+  - first:
+      213: -8784038997132927959
+    second: Prop_Barrel_Hazard
+  - first:
+      213: -2593088192461027668
+    second: Prop_Barricade_Sandbag
+  - first:
+      213: 4181484672147772602
+    second: Prop_Crate_Military
+  - first:
+      213: -7477103319281804567
+    second: Prop_AmmoCache
+  - first:
+      213: 8230850874680342372
+    second: Prop_Barrel_Fuel
+  - first:
+      213: -8551612357766240282
+    second: Prop_Generator
+  - first:
+      213: 7384691851375759248
+    second: Prop_Fence_Wire
+  - first:
+      213: 1889189156229307209
+    second: Prop_Barricade_Concrete
+  - first:
+      213: 4616621702697585057
+    second: Prop_Rubble_Debris
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Prop_Rubble_Concrete
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea84342b1cd3b1c40800000000000000
+      internalID: 5484044873382447278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Prop_Crate_Wood
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2a91ae0a2e1c3fa0800000000000000
+      internalID: -5819743452486591954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Prop_Barricade_Wood
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e84dec8cd557063e0800000000000000
+      internalID: -2062519583674280818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Prop_Barrel_Hazard
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92c96ba6213d81680800000000000000
+      internalID: -8784038997132927959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Prop_Barricade_Sandbag
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca6c9191700830cd0800000000000000
+      internalID: -2593088192461027668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Prop_Crate_Military
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab4db15a72e970a30800000000000000
+      internalID: 4181484672147772602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Prop_AmmoCache
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ea5051852efb3890800000000000000
+      internalID: -7477103319281804567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Prop_Barrel_Fuel
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 467f888f24bd93270800000000000000
+      internalID: 8230850874680342372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Prop_Generator
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e7a0867ed1925980800000000000000
+      internalID: -8551612357766240282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Prop_Fence_Wire
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09f49f0fc12bb7660800000000000000
+      internalID: 7384691851375759248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Prop_Barricade_Concrete
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94b519a378fb73a10800000000000000
+      internalID: 1889189156229307209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Prop_Rubble_Debris
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a906ab8af8811040800000000000000
+      internalID: 4616621702697585057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Prop_AmmoCache: -7477103319281804567
+      Prop_Barrel_Fuel: 8230850874680342372
+      Prop_Barrel_Hazard: -8784038997132927959
+      Prop_Barricade_Concrete: 1889189156229307209
+      Prop_Barricade_Sandbag: -2593088192461027668
+      Prop_Barricade_Wood: -2062519583674280818
+      Prop_Crate_Military: 4181484672147772602
+      Prop_Crate_Wood: -5819743452486591954
+      Prop_Fence_Wire: 7384691851375759248
+      Prop_Generator: -8551612357766240282
+      Prop_Rubble_Concrete: 5484044873382447278
+      Prop_Rubble_Debris: 4616621702697585057
+      environment_props_spritesheet_0: -6059616205816490655
+      environment_props_spritesheet_1: 1430421572639335271
+      environment_props_spritesheet_10: 231879211865086855
+      environment_props_spritesheet_11: 1782148848376308702
+      environment_props_spritesheet_2: -3618331246620855980
+      environment_props_spritesheet_3: -3926872844593890004
+      environment_props_spritesheet_4: 2286242132165252761
+      environment_props_spritesheet_5: -1178699818599434549
+      environment_props_spritesheet_6: -633300665312109121
+      environment_props_spritesheet_7: 5440854543489095673
+      environment_props_spritesheet_8: 7110717131291399623
+      environment_props_spritesheet_9: 6433211815983263396
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

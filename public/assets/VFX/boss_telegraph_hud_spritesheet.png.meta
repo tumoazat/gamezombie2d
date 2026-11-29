@@ -1,0 +1,386 @@
+fileFormatVersion: 2
+guid: c236819992269e64c86d0259c998b0aa
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9081499780659963361
+    second: boss_telegraph_hud_spritesheet_0
+  - first:
+      213: 5728679627046299344
+    second: boss_telegraph_hud_spritesheet_1
+  - first:
+      213: 8948881394148375455
+    second: boss_telegraph_hud_spritesheet_2
+  - first:
+      213: -5921295298367574376
+    second: boss_telegraph_hud_spritesheet_3
+  - first:
+      213: 6124136909483228502
+    second: boss_telegraph_hud_spritesheet_4
+  - first:
+      213: -2480948868577496655
+    second: boss_telegraph_hud_spritesheet_5
+  - first:
+      213: 9075789420471138153
+    second: boss_telegraph_hud_spritesheet_6
+  - first:
+      213: -8851643874557350510
+    second: boss_telegraph_hud_spritesheet_7
+  - first:
+      213: -4488384938817934877
+    second: boss_telegraph_hud_spritesheet_8
+  - first:
+      213: -8963918778235458150
+    second: boss_telegraph_hud_spritesheet_9
+  - first:
+      213: 4119794572392826235
+    second: boss_telegraph_hud_spritesheet_10
+  - first:
+      213: -2394568335329292575
+    second: boss_telegraph_hud_spritesheet_11
+  - first:
+      213: 8342336788365981870
+    second: Telegraph_Circle_GroundSlam
+  - first:
+      213: 158093532539447270
+    second: Telegraph_Cone_ArmSweep
+  - first:
+      213: 8200312679394782776
+    second: Telegraph_WeakPoint_Marker
+  - first:
+      213: -9206099787387497867
+    second: Telegraph_Shockwave_Ring
+  - first:
+      213: -61587927890905283
+    second: Boss_HUD_Frame
+  - first:
+      213: 5679125567309786986
+    second: Boss_HUD_Fill
+  - first:
+      213: 1233295243621157784
+    second: Boss_HUD_Phase2_Badge
+  - first:
+      213: -2298645876477255603
+    second: Boss_HUD_WeakPoint_Icon
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Telegraph_Circle_GroundSlam
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea83a330c1fe5c370800000000000000
+      internalID: 8342336788365981870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Telegraph_Cone_ArmSweep
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e7ec40fa39a13200800000000000000
+      internalID: 158093532539447270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Telegraph_WeakPoint_Marker
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83e257e4fec5dc170800000000000000
+      internalID: 8200312679394782776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Telegraph_Shockwave_Ring
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57218f5f40d5d3080800000000000000
+      internalID: -9206099787387497867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_HUD_Frame
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d373c9b1b12352ff0800000000000000
+      internalID: -61587927890905283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_HUD_Fill
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6fa65a3d9e40de40800000000000000
+      internalID: 5679125567309786986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_HUD_Phase2_Badge
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89bc7336d7b8d1110800000000000000
+      internalID: 1233295243621157784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_HUD_WeakPoint_Icon
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d40282c01c19910e0800000000000000
+      internalID: -2298645876477255603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Boss_HUD_Fill: 5679125567309786986
+      Boss_HUD_Frame: -61587927890905283
+      Boss_HUD_Phase2_Badge: 1233295243621157784
+      Boss_HUD_WeakPoint_Icon: -2298645876477255603
+      Telegraph_Circle_GroundSlam: 8342336788365981870
+      Telegraph_Cone_ArmSweep: 158093532539447270
+      Telegraph_Shockwave_Ring: -9206099787387497867
+      Telegraph_WeakPoint_Marker: 8200312679394782776
+      boss_telegraph_hud_spritesheet_0: 9081499780659963361
+      boss_telegraph_hud_spritesheet_1: 5728679627046299344
+      boss_telegraph_hud_spritesheet_10: 4119794572392826235
+      boss_telegraph_hud_spritesheet_11: -2394568335329292575
+      boss_telegraph_hud_spritesheet_2: 8948881394148375455
+      boss_telegraph_hud_spritesheet_3: -5921295298367574376
+      boss_telegraph_hud_spritesheet_4: 6124136909483228502
+      boss_telegraph_hud_spritesheet_5: -2480948868577496655
+      boss_telegraph_hud_spritesheet_6: 9075789420471138153
+      boss_telegraph_hud_spritesheet_7: -8851643874557350510
+      boss_telegraph_hud_spritesheet_8: -4488384938817934877
+      boss_telegraph_hud_spritesheet_9: -8963918778235458150
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

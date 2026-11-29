@@ -1,0 +1,112 @@
+{
+  "texture": "boss_giant_spritesheet.png",
+  "ppu": 16,
+  "cellWidth": 160,
+  "cellHeight": 160,
+  "sprites": [
+    {
+      "name": "Boss_Idle_0",
+      "col": 0,
+      "row": 0,
+      "x": 0,
+      "y": 0,
+      "width": 160,
+      "height": 160,
+      "pivotX": 0.5,
+      "pivotY": 0.075,
+      "animTag": "Boss_Idle",
+      "loop": true
+    },
+    {
+      "name": "Boss_Idle_1",
+      "col": 1,
+      "row": 0,
+      "x": 160,
+      "y": 0,
+      "width": 160,
+      "height": 160,
+      "pivotX": 0.5,
+      "pivotY": 0.075,
+      "animTag": "Boss_Idle",
+      "loop": true
+    },
+    {
+      "name": "Boss_Slam_0",
+      "col": 2,
+      "row": 0,
+      "x": 320,
+      "y": 0,
+      "width": 160,
+      "height": 160,
+      "pivotX": 0.5,
+      "pivotY": 0.075,
+      "animTag": "Boss_Slam",
+      "loop": false
+    },
+    {
+      "name": "Boss_Slam_1",
+      "col": 3,
+      "row": 0,
+      "x": 480,
+      "y": 0,
+      "width": 160,
+      "height": 160,
+      "pivotX": 0.5,
+      "pivotY": 0.075,
+      "animTag": "Boss_Slam",
+      "loop": false
+    },
+    {
+      "name": "Boss_Sweep_0",
+      "col": 4,
+      "row": 0,
+      "x": 640,
+      "y": 0,
+      "width": 160,
+      "height": 160,
+      "pivotX": 0.5,
+      "pivotY": 0.075,
+      "animTag": "Boss_Sweep",
+      "loop": false
+    },
+    {
+      "name": "Boss_Sweep_1",
+      "col": 5,
+      "row": 0,
+      "x": 800,
+      "y": 0,
+      "width": 160,
+      "height": 160,
+      "pivotX": 0.5,
+      "pivotY": 0.075,
+      "animTag": "Boss_Sweep",
+      "loop": false
+    },
+    {
+      "name": "Boss_Enraged",
+      "col": 6,
+      "row": 0,
+      "x": 960,
+      "y": 0,
+      "width": 160,
+      "height": 160,
+      "pivotX": 0.5,
+      "pivotY": 0.075,
+      "animTag": "Boss_Enraged",
+      "loop": true
+    },
+    {
+      "name": "Boss_Death",
+      "col": 7,
+      "row": 0,
+      "x": 1120,
+      "y": 0,
+      "width": 160,
+      "height": 160,
+      "pivotX": 0.5,
+      "pivotY": 0.075,
+      "animTag": "Boss_Death",
+      "loop": false
+    }
+  ]
+}
