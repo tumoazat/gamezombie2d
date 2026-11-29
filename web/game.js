@@ -674,7 +674,7 @@
     enemiesKilled: 0,
     shotsFired: 0,
     hasEscapeKey: false,
-    bannerTimer: 3.2,
+    bannerTimer: 1.0,
     globalTime: 0,
     craftsLeftThisStage: 3,
     maxCraftsThisStage: 3,
@@ -843,7 +843,7 @@
     if (!st) return;
 
     gameState.stageIndex = idx;
-    gameState.bannerTimer = 3.2;
+    gameState.bannerTimer = 1.0;
     gameState.hasEscapeKey = false;
     gameState.maxCraftsThisStage = 3 + playerMods.extraCraftsPerStage;
     gameState.craftsLeftThisStage = gameState.maxCraftsThisStage;
@@ -2393,17 +2393,21 @@
     ctx.fillStyle = '#fb7185';
     ctx.fillText(`HP Quái x${(stageInfo.mutator.enemyHpMult * (1 + playerMods.enemyHpBonus)).toFixed(2)} | Thẻ: ${gameState.chosenCards.length}`, V_WIDTH - 10, 32);
 
-    // Stage Banner
+    // Stage Banner (Tự mờ dần và biến mất trong 1.0 giây để không cản trở tầm nhìn)
     if (gameState.bannerTimer > 0 && gameState.status === 'playing') {
-      ctx.fillStyle = 'rgba(7, 10, 18, 0.82)';
-      ctx.fillRect(0, V_HEIGHT / 2 - 28, V_WIDTH, 54);
+      const alpha = Math.min(1.0, gameState.bannerTimer / 0.3);
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, alpha);
+      ctx.fillStyle = 'rgba(7, 10, 18, 0.72)';
+      ctx.fillRect(0, 52, V_WIDTH, 34);
       ctx.fillStyle = '#facc15';
-      ctx.font = 'bold 12px monospace';
+      ctx.font = 'bold 11px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(stageInfo.name, V_WIDTH / 2, V_HEIGHT / 2 - 7);
+      ctx.fillText(stageInfo.name, V_WIDTH / 2, 66);
       ctx.fillStyle = '#fb7185';
-      ctx.font = 'bold 8.5px monospace';
-      ctx.fillText(stageInfo.mutatorDesc, V_WIDTH / 2, V_HEIGHT / 2 + 12);
+      ctx.font = 'bold 7.5px monospace';
+      ctx.fillText(stageInfo.mutatorDesc, V_WIDTH / 2, 79);
+      ctx.restore();
     }
 
     // BUFF / DEBUFF TACTICAL DRAFT MODAL

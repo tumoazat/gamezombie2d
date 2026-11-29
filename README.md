@@ -1,151 +1,110 @@
 # ☣️ OUTPOST: EXTINCTION (Game Zombie 2D)
 
-> **Dark Anime Pixel Art - Tactical Survival Roguelite (Top-Down Shooter)**  
-> Phát triển song song trên nền tảng **Unity 6 (URP 2D)** và phiên bản **HTML5 Canvas Web Edition (60 FPS mượt mà)**.
+> **Dark Anime Pixel Art — Tactical Survival Roguelite (Top-Down Shooter)**  
+> Trải nghiệm sinh tồn chiến thuật nghẹt thở với kho vũ khí nâng cấp, thanh thể lực Stamina, cơ chế đẩy quái cận chiến và Boss khổng lồ 5 tuyệt chiêu.
 
 ---
 
-## 🎮 1. Tổng Quan Trò Chơi (Game Overview)
+## 🌐 1. Chơi Trực Tiếp Trên Web (Chơi Ngay Không Cần Cài Đặt)
 
-- **Thể loại:** 2D Top-Down Shooter, Survival Roguelite, Resource Management.
-- **Phong cách đồ họa:** Dark Anime Pixel Art (độ phân giải sprite sắc nét, palette màu u tối, hiệu ứng máu me mờ ảo và ánh sáng volumetric phong cách hậu tận thế).
-- **Góc nhìn:** Top-Down 2D cố định, chuột điều hướng hồng tâm (Crosshair Aiming) và bàn phím điều khiển di chuyển chiến thuật.
-- **Trải nghiệm cốt lõi (Core Hook):** Nhịp độ sinh tồn căng thẳng cao độ — đạn dược cực kỳ khan hiếm, quái vật đông đúc có hành vi phối hợp, nhân vật có giới hạn thể lực (Stamina), yêu cầu người chơi tính toán từng viên đạn, lùa góc bắn và ra quyết định đánh đổi Buff/Debuff sinh tử giữa các màn.
+Game đã được tối ưu hóa hoàn chỉnh chạy mượt mà **60 FPS** trực tiếp trên trình duyệt máy tính:
+
+👉 **Link chơi trực tiếp:** [https://gamezombie2d.vercel.app](https://gamezombie2d.vercel.app)
+
+*(Hỗ trợ tốt nhất trên Chrome, Edge, Firefox, Brave, Safari trên máy tính PC / Laptop).*
 
 ---
 
-## 🕹️ 2. Hệ Thống Điều Khiển (Controls)
+## 🎮 2. Tổng Quan Trò Chơi (Game Overview)
 
-| Phím / Thao Tác | Hành Động | Ghi Chú Chiến Thuật |
+- **Thể loại:** 2D Top-Down Shooter, Roguelite Sinh Tồn, Quản Lý Tài Nguyên Chiến Thuật.
+- **Phong cách đồ họa:** Dark Anime Pixel Art (Palette màu u tối hậu tận thế, ánh sáng đổ bóng động, hiệu ứng chấn động màn hình và máu me chân thực).
+- **Trải nghiệm cốt lõi:** Sinh tồn áp lực cao — đạn dược cực kỳ khan hiếm, quái vật đông đúc và hung hãn, nhân vật có giới hạn thể lực (Stamina) và đòn đẩy văng cận chiến sinh tử khi bị áp sát.
+
+---
+
+## 🕹️ 3. Hệ Thống Điều Khiển & Phím Tắt
+
+| Phím / Thao Tác | Hành Động | Tác Dụng Chiến Thuật |
 | :--- | :--- | :--- |
-| `W`, `A`, `S`, `D` | Di chuyển nhân vật | Tốc độ chiến thuật (3.2 m/s). Di chuyển lùi/ngang khi ngắm bắn bị giảm còn 72%. |
-| `Chuột (Mouse)` | Ngắm bắn & Xoay góc nhìn | Tâm ngắm động theo vị trí con trỏ chuột. |
-| `Chuột trái (LMB)` | Bắn súng | Tiêu hao đạn trong băng và tiêu tốn một lượng nhỏ Stamina. |
-| `Space` | Lăn né (Dodge Roll) | **I-Frames (Bất tử 0.35s)**. Tiêu tốn **35 Stamina**. Không thể lăn khi kiệt sức. |
-| `R` | Nạp đạn (Reload) | Có thời gian chờ nạp theo từng loại vũ khí. |
-| `1`, `2`, `3` | Đổi vũ khí | `[1]` Handgun M1911, `[2]` Shotgun M870, `[3]` Tiểu liên Vector SMG. |
-| `C` | Chế tạo đạn nhanh | **Giới hạn 3 lần mỗi màn**. Tiêu hao Scrap & Thuốc súng nhặt được. |
-| `Q` | Dùng Medkit | Bơm máu khẩn cấp khi thấp máu (tối đa 100 HP). |
-| `E` | Tương tác | Lục lọi hòm tiếp tế, bàn chế tạo, mở cổng thoát hiểm. |
+| `W`, `A`, `S`, `D` | Di chuyển nhân vật | Tốc độ cơ bản 3.2 m/s. Khi ngắm bắn giảm còn 72% để tăng độ chính xác. |
+| `Chuột (Mouse)` | Ngắm bắn hồng tâm | Điều hướng góc nhìn và đường đạn 360 độ. |
+| `Chuột Trái (LMB)` | Bắn súng | Xả đạn theo chế độ bắn của súng, tiêu hao thể lực theo độ giật. |
+| `Space` | Lăn né (Dodge Roll) | **Bất tử (I-Frames 0.35s)**, tốn **35 Stamina**. Cực kỳ quan trọng để né Boss giậm đè hoặc húc! |
+| `Q` | **Đẩy Văng Cận Chiến** | **Khi bị quái áp sát:** Tung đòn cận chiến **đẩy lùi cực mạnh (92px) và làm choáng 0.45s** bầy quái phía trước! |
+| `R` | Nạp đạn (Reload) | Nạp lại băng đạn của vũ khí đang cầm. |
+| `1`, `2`, `3` | Đổi vũ khí | `[1]` Súng lục M1911, `[2]` Shotgun tầm gần, `[3]` Tiểu liên Vector SMG. |
+| `C` | **Chế tạo đạn dã chiến** | **Giới hạn 3 lần mỗi màn**. Dùng Phế liệu (Scrap) & Thuốc súng nhặt từ quái/thùng. |
+| `H` | Dùng Medkit | Bơm máu khẩn cấp khi cạn HP (máu tối đa 100 HP). |
+| `E` | Tương tác | Nâng cấp súng tại Bàn Chế Tạo (Workbench) hoặc mở Cổng Thoát Hiểm (Exit Gate). |
 
 ---
 
-## ⚔️ 3. Cơ Chế Lối Chơi Cốt Lõi (Core Gameplay Loops)
+## ⚔️ 4. Cơ Chế Lối Chơi Chiến Thuật Nổi Bật
 
-### 3.1. Thể Lực (Stamina) & Sinh Tồn Chiến Thuật
-- **Máu tối đa:** Cố định ở mức **`100 HP`** chuẩn mực sinh tồn. Chỉ 3–4 đòn cào của quái hoặc một cú giậm của Boss là có thể kết liễu nhân vật.
-- **Hệ thống Stamina (100 Điểm):**
-  - **Lăn né (Dodge):** Tốn **35 Stamina**.
-  - **Bắn súng:** Tốn thể lực do độ giật và sự tập trung (`Pistol: 3.5`, `Shotgun: 11`, `SMG: 2.2`).
-  - **Trạng thái Kiệt sức (Exhaustion):** Khi Stamina chạm đáy, nhân vật bị chậm đi **20%** tốc độ chạy và không thể thực hiện lăn né.
-  - **Hồi phục:** Bắt đầu tự hồi phục sau **0.45s** ngừng thao tác tiêu tốn.
+### 4.1. Thể Lực (Stamina) & Phòng Thủ Cận Chiến [Q]
+- **Máu sinh tồn:** Cố định ở mức **`100 HP`**. Chỉ vài cú cào của quái hoặc một đòn dậm của Boss là người chơi có thể ngã xuống.
+- **Thanh Stamina (100 điểm):**
+  - **Lăn né (Space):** Tiêu tốn **35 Stamina**. Khi kiệt sức sẽ không thể lăn né và tốc độ chạy bị giảm **20%**.
+  - **Đẩy lùi cận chiến (Q):** Tiêu tốn **20 Stamina**. Giải cứu người chơi trong gang tấc khi bị bầy zombie bao vây dồn vào góc tường.
+  - **Hồi phục:** Tự động hồi phục nhanh sau 0.45s ngừng tiêu tốn.
 
-### 3.2. Kinh Tế Đạn Dược & Cơ Chế Craft Hạn Chế
-- Quái vật và hòm gỗ sẽ rơi ra **Phế liệu kim loại (Scrap Metal)** và **Thuốc súng (Gunpowder)**.
-- Người chơi có thể tự chế tạo đạn ngay trên chiến trường (`Phím C`), nhưng **bị giới hạn nghiêm ngặt tối đa 3 lần mỗi màn** (`CRAFT: x/3`).
-- Đòi hỏi người chơi phải:
-  - Tận dụng bẫy nổ (Thùng phuy đỏ).
-  - Bắn xuyên nhiều mục tiêu bằng Shotgun.
-  - Sử dụng Handgun để tỉa lẻ và giữ SMG cho các tình huống bị bao vây.
+### 4.2. Kinh Tế Đạn Dược & Chế Tạo Giới Hạn
+- Đạn dược không tự nạp đầy giữa các màn. Người chơi phải tự lục lọi phế liệu và thuốc súng rơi ra từ xác quái và hòm tiếp tế.
+- **Giới hạn chế tạo đạn:** Mỗi màn chỉ được phép craft nhanh tối đa **3 lần** (`CRAFT: x/3`), buộc người chơi phải tiết kiệm đạn súng lục, dùng Shotgun dọn cụm quái đông và dụ quái lại gần các thùng phuy đỏ để kích nổ.
 
-### 3.3. Vật Cản Cứng & Môi Trường Tương Tác
-- Nhân vật và Zombie chịu ảnh hưởng của hệ thống vật lý **Solid Collider**. Không thể đi xuyên qua thùng gỗ, barricade bao cát, bàn chế tạo hay cửa sắt phong tỏa.
-- **Thùng phuy thuốc súng:** Bắn trúng sẽ phát nổ sau tích tắc, gây sát thương diện rộng dọn dẹp bầy quái nhưng cũng có thể thổi bay người chơi nếu đứng quá gần.
+### 4.3. Cổng Sẵn Sàng (Ready-Gate) Giữa Các Màn
+- Sau khi chọn Thẻ Đột Biến nâng cấp giữa các màn, **toàn bộ nhân vật và bầy quái vật đều tạm thời đóng băng đứng im**, banner thông báo chỉ xuất hiện ngắn gọn và mờ đi nhanh chóng để không che khuất màn hình.
+- Người chơi có thời gian quan sát thế trận, định vị kẻ địch và chủ động bấm phím hoặc click chuột để bắt đầu cuộc chiến khi đã sẵn sàng!
 
 ---
 
-## 🗺️ 4. Chiến Dịch 3 Tầng × 3 Màn & Thẻ Đổi Đời (Roguelite Draft)
+## 🗺️ 5. Chiến Dịch 3 Tầng × 3 Màn & Thẻ Biến Dị Nâng Cấp
 
-Chiến dịch gồm **9 màn chơi** leo thang độ khó qua 3 phân khu căn cứ quân sự:
+Chiến dịch gồm **9 màn chơi (1-1 đến 3-3)** leo thang độ khó qua 3 phân khu căn cứ quân sự:
 
 ```
-[Floor 1: Vành Đai Ngoại Vi] ---> [Floor 2: Khu Cách Ly Bị Vỡ] ---> [Floor 3: Lõi Phòng Thí Nghiệm Bio-Titan]
-    (1-1, 1-2, 1-3)                       (2-1, 2-2, 2-3)                            (3-1, 3-2, 3-3: Boss)
+[TẦNG 1: Vành Đai Ngoại Vi]  --->  [TẦNG 2: Khu Cách Ly Bị Vỡ]  --->  [TẦNG 3: Lõi Sinh Học Bio-Titan]
+      (1-1, 1-2, 1-3)                     (2-1, 2-2, 2-3)                          (3-1, 3-2, 3-3: Trùm Cuối)
 ```
 
-### Hệ thống Thẻ Buff / Debuff giữa các màn:
-Mỗi khi dọn sạch một màn và bước qua cổng thoát hiểm, người chơi được lựa chọn 1 trong 3 thẻ biến dị nâng cấp. Mỗi thẻ mang lại **lợi thế cực lớn kèm theo tác dụng phụ (Trade-off)**:
-
-1. **Huyết Thanh Adrenaline (Adrenaline Overdrive):**  
-   `+30% Tốc độ di chuyển` | *Đánh đổi: Nhận thêm +25% sát thương khi dính đòn.*
-2. **Kỹ Sư Đạn Dược (Field Engineer):**  
-   `+2 Lượt chế tạo đạn mỗi màn & +50% sản lượng đạn` | *Đánh đổi: Tốn thêm +20% thể lực khi xả súng.*
-3. **Giáp Hợp Kim Gia Cường (Reinforced Kevlar):**  
-   `+50 Máu tối đa & Kháng 20% sát thương` | *Đánh đổi: Giảm 15% tốc độ di chuyển cơ bản.*
-4. **Xạ Thủ Bất Tử (Glass Cannon Hollow-Point):**  
-   `+40% Sát thương súng & Đạn xuyên phá` | *Đánh đổi: Giảm 30 HP tối đa.*
-5. **Tiêu Hao Sinh Học (Vampiric Leech):**  
-   `Hồi 2 HP mỗi khi hạ gục 1 zombie` | *Đánh đổi: Stamina hồi chậm đi 25%.*
+### Hệ thống Thẻ Biến Dị Nâng Cấp (Buff & Debuff):
+Sau mỗi màn chơi, bạn được chọn 1 trong 3 thẻ biến dị với lợi thế mạnh mẽ kèm theo đánh đổi:
+1. **Huyết Thanh Cuồng Nộ:** Tăng mạnh sát thương vũ khí nhưng giảm máu tối đa và tốn thêm thể lực khi bắn.
+2. **Giáp Titan Gia Cường:** Tăng thêm máu và kháng sát thương, đổi lại chạy chậm hơn đôi chút.
+3. **Kỹ Sư Quân Nhu:** Tăng thêm lượt chế tạo đạn mỗi màn và tăng lượng đạn chế tạo, đổi lại tốn thêm thể lực khi xả súng.
+4. **Ký Sinh Hút Máu:** Hồi máu và thể lực mỗi khi hạ quái, đổi lại máu của quái vật màn sau sẽ trâu hơn.
+5. **Đạn Siêu Thanh Xuyên Phá:** Bắn xuyên qua nhiều mục tiêu và đẩy lùi mạnh, đổi lại thời gian nạp đạn lâu hơn.
 
 ---
 
-## 🧟 5. Hệ Thống Kẻ Địch & Boss Khổng Lồ
+## 👹 6. Hệ Thống Quái Vật & Boss Khổng Lồ Bio-Titan
 
-| Kẻ Địch | Đặc Điểm Nhận Diện | Hành Vi & Lối Khắc Chế |
-| :--- | :--- | :--- |
-| **Shambler** | Xác sống cơ bản | Di chuyển chậm, số lượng cực đông. Ưu tiên headshot bằng súng lục để tiết kiệm đạn. |
-| **Runner** | Thể đột biến tốc độ | Lao tới chớp nhoáng khi phát hiện mục tiêu. Cần giữ khoảng cách hoặc bắn gãy chân. |
-| **Tank Zombie** | Xác sống cơ bắp | Lượng máu dày, đòn đánh gây choáng. Cần bắn thả diều (kite) và dụ vào thùng nổ. |
-| **Acid Spitter** | Zombie phun độc tầm xa | Bắn cầu axit tạo vùng ô nhiễm sát thương theo thời gian. Cần ưu tiên tiêu diệt trước. |
-| **Armored Juggernaut** | Lính biến dị mặc giáp chống bạo động | Giáp trước mặt giảm 70% sát thương đạn. Bắt buộc phải lăn vòng ra sau lưng hoặc dùng Shotgun cự ly gần. |
-| **Cleanup Soldier** | Đội đặc nhiệm dọn dẹp | Trang bị súng trường tự động, biết núp góc và bắn xả đạn tầm trung. |
-| **BIO-TITAN (BOSS)** | Siêu quái vật khổng lồ (Khu Lõi 3-3) | Kích thước khổng lồ, sở hữu **5 bộ chiêu thức nguy hiểm**: |
-
-### 5 Tuyệt Chiêu của Boss Bio-Titan:
-1. **Ground Slam (Đập Đất Sấm Sét):** Vùng cảnh báo tròn đỏ dưới chân Boss -> Dộng 2 nắm đấm tạo sóng xung kích diện rộng.
-2. **Arm Sweep (Quét Tay Hình Quạt):** Vùng cảnh báo nón đỏ phía trước -> Vung cánh tay biến dị quét sạch mục tiêu trong phạm vi 180 độ.
-3. **Leap Slam (Bật Nhảy Đè Bẹp):** Khóa vị trí của người chơi bằng **vòng tròn mục tiêu đỏ dưới chân bạn**, Boss nhảy vọt lên không trung theo quỹ đạo parabol và giậm cực mạnh xuống vùng chỉ định. Bắt buộc người chơi phải căn đúng nhịp để lăn né (`Dodge Roll`) thoát khỏi tâm nổ!
-4. **Bulldozer Charge (Húc Ủi Tốc Độ):** Kẻ một đường băng đỏ dài xuyên qua bản đồ -> Lao thẳng như xe ủi hất văng mọi vật cản.
-5. **Toxic Mortar (Mưa Cầu Axit):** Bắn nhiều bọc mủ độc lên không trung, rải thảm các bãi axit nhớp nháp phong tỏa lối di chuyển của người chơi.
+- **Shambler:** Xác sống lê bước, số lượng đông đảo.
+- **Runner:** Zombie đột biến tốc độ cao, lao bổ tới mục tiêu.
+- **Tank:** Thể xác sống khổng lồ, máu dày, đòn đánh gây chấn động.
+- **Acid Spitter:** Bắn cầu độc tầm xa tạo bãi axit sát thương theo thời gian.
+- **Armored Juggernaut:** Zombie bọc giáp chống bạo động, giảm 65% sát thương mặt trước.
+- **Cleanup Soldier:** Lính đặc nhiệm chính phủ phản trắc trang bị súng trường tự động xả đạn tầm trung.
+- **THE BIO-TITAN (TRÙM CUỐI TẦNG 3-3):** Thể biến dị tối thượng với **5 bộ chiêu thức có vùng cảnh báo (Telegraph)**:
+  1. `Leap Slam (Bật Nhảy Đè Bẹp)`: Khóa vị trí người chơi bằng vòng tròn đỏ dưới chân, nhảy vọt lên không trung và giậm nổ kinh hoàng tại điểm đáp. Bắt buộc phải bấm Space lăn né đúng thời điểm!
+  2. `Bulldozer Charge (Húc Ủi Tốc Độ)`: Kẻ đường băng cảnh báo đỏ và lao thẳng xuyên qua bản đồ.
+  3. `Toxic Mortar (Mưa Cầu Axit)`: Phun mưa bọc độc rải thảm các bãi axit nhớp nháp.
+  4. `Seismic Slam (Chấn Động Tỏa Đạn)`: Giậm đất tạo sóng xung kích và bắn ra vòng đạn gai độc 360 độ.
+  5. `Arm Sweep (Quét Tay Càn Quét)`: Vung cánh tay biến dị quét góc rộng 180 độ phía trước gây hất văng người chơi.
 
 ---
 
-## 🚀 6. Hướng Dẫn Trải Nghiệm & Chạy Game
+## 🛠️ 7. Hướng Dẫn Mở & Chạy Dự Án trong Unity Editor
 
-### Cách 1: Chơi Ngay Trên Web (HTML5 Canvas 60 FPS)
-Game đã được tối ưu hóa toàn bộ sprite sheet, animations và logic sang phiên bản web độc lập:
-- Mở file `web/index.html` trực tiếp bằng trình duyệt hiện đại (Chrome, Edge, Firefox, Brave) hoặc chạy qua bất kỳ static server nào:
-```bash
-cd web
-python -m http.server 8088
-# Mở trình duyệt truy cập: http://localhost:8088
-```
-- Khi đã deploy lên Vercel, game có thể chơi trực tiếp trên mọi thiết bị máy tính thông qua đường link Vercel Production.
+Dành cho nhà phát triển muốn can thiệp trực tiếp vào mã nguồn C# và Unity Editor:
 
-### Cách 2: Mở và Chạy trong Unity Editor
-- Khởi động **Unity Hub** và mở thư mục dự án `gamezombie2d` (phiên bản Unity `6000.5.1f1` hoặc Unity 6 bất kỳ).
-- Trên thanh công cụ Unity, chọn:
-  👉 **`Tools -> Build Combat Prototype Scene`**
-- Scene hoàn chỉnh với đầy đủ ánh sáng URP 2D, HUD hiển thị thanh Stamina, hệ thống thẻ Buff/Debuff và Boss khổng lồ sẽ được tự động thiết lập.
-- Bấm **Play** để bắt đầu chiến đấu!
+1. Khởi động **Unity Hub**, chọn **Add project from disk** và trỏ đến thư mục `gamezombie2d`.
+2. Khuyến nghị sử dụng **Unity 6 (6000.5.1f1)** hoặc phiên bản Unity 6 bất kỳ.
+3. Khi mở xong dự án, trên thanh menu trên cùng của Unity, click chọn:  
+   👉 **`Tools -> Build Combat Prototype Scene`**
+4. Scene chiến đấu hoàn chỉnh với đầy đủ ánh sáng URP 2D, Camera Follow, Canvas HUD và Boss Prefabs sẽ được thiết lập tự động.
+5. Nhấn nút **Play** trên thanh công cụ Unity để chạy game trực tiếp!
 
 ---
-
-## 📁 7. Cấu Trúc Dự Án (Architecture & Codebase)
-
-```
-gamezombie2d/
-├── Assets/
-│   ├── Scripts/
-│   │   ├── Domain/              # Kiến trúc phân tầng thuần C# (Không phụ thuộc Unity API)
-│   │   │   ├── AI/              # Logic FSM Zombie, Escalation Director, Boss Moveset, Campaign & Buff Catalog
-│   │   │   ├── Combat/          # Tính toán sát thương, độ giật, đạn đạo, kho vũ khí
-│   │   │   ├── Player/          # Động cơ di chuyển PlayerMotor, tính toán Stamina & Exhaustion
-│   │   │   └── Inventory/       # Logic kho đồ, công thức đạn và giới hạn chế tạo
-│   │   └── Presentation/        # Adapter liên kết với Unity GameObject & URP 2D
-│   │       ├── PlayerPresenter.cs
-│   │       ├── BossPresenter.cs
-│   │       ├── TacticalBuffDraftPresenter.cs
-│   │       └── HudPresenter.cs
-│   ├── Prefabs/                 # Player, Zombie các loại, Boss Bio-Titan, Props, VFX
-│   └── Tests/                   # 133 EditMode & PlayMode Unit/Integration Tests
-├── web/                         # Phiên bản Web HTML5 độc lập (Không cần server build nặng)
-│   ├── index.html               # Giao diện canvas chuẩn pixel, CRT scanline & start overlay
-│   ├── game.js                  # Toàn bộ engine game 2D thuần JavaScript Canvas API
-│   └── assets/                  # 14 bộ Spritesheets trích xuất nguyên bản từ Unity
-├── vercel.json                  # Cấu hình tối ưu deploy Vercel
-└── README.md                    # Tài liệu Game Design Document
-```
-
----
-*Game được thiết kế và phát triển với mục tiêu mang lại trải nghiệm bắn súng sinh tồn nghẹt thở, đòi hỏi kỹ năng xử lý tình huống và tư duy chiến thuật cao.*
+*Game được thiết kế và xây dựng hoàn chỉnh cả phiên bản Unity Engine và Web HTML5 Canvas.*
