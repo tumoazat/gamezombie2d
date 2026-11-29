@@ -15,7 +15,16 @@ Game đã được tối ưu hóa hoàn chỉnh chạy mượt mà **60 FPS** tr
 
 ---
 
-## 🎮 2. Tổng Quan Trò Chơi (Game Overview)
+## 📸 2. Hình Ảnh Trải Nghiệm Thực Tế (Screenshots)
+
+| Giao Diện Màn Hình Chờ Sẵn Sàng (Start Menu) | Giao Diện Chiến Đấu Sinh Tồn & HUD Chiến Thuật |
+| :---: | :---: |
+| ![Start Menu](docs/images/start_menu_ready.jpg) | ![In-game Combat](docs/images/in_game_combat.jpg) |
+| *Hình 1: Màn hình khởi đầu sau khi nạp đủ 14/14 tài nguyên (100%), hiển thị nhân vật nữ Anime và Boss The Bio-Titan kèm nút bắt đầu chiến dịch.* | *Hình 2: Trận địa sinh tồn thực tế với thanh máu (HP: 140), thanh thể lực Stamina (100/100), tài nguyên chế tạo đạn [C], kho súng và góc nhìn Top-Down 2D.* |
+
+---
+
+## 🎮 3. Tổng Quan Trò Chơi (Game Overview)
 
 - **Thể loại:** 2D Top-Down Shooter, Roguelite Sinh Tồn, Quản Lý Tài Nguyên Chiến Thuật.
 - **Phong cách đồ họa:** Dark Anime Pixel Art (Palette màu u tối hậu tận thế, ánh sáng đổ bóng động, hiệu ứng chấn động màn hình và máu me chân thực).
