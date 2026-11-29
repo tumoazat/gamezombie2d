@@ -1,0 +1,17 @@
+.git
+.github
+.claude
+Library
+Temp
+Obj
+Build
+Builds
+Logs
+UserSettings
+ProjectSettings
+Assets
+Packages
+tests
+scratch
+test-results.xml
+*.log
