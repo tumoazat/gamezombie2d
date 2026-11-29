@@ -182,16 +182,21 @@
 
   let readyCount = 0;
   const totalSheets = Object.keys(SHEET_MANIFEST).length;
+  let allAssetsReady = false;
 
   function checkReady() {
     readyCount++;
+    const percent = Math.min(100, Math.floor((readyCount / (totalSheets * 2)) * 100));
     if (assetStatusEl) {
       if (readyCount >= totalSheets * 2) {
+        allAssetsReady = true;
         assetStatusEl.textContent = '14/14 Sprites Ready • 60 FPS';
         assetStatusEl.style.color = '#4ade80';
       } else {
-        assetStatusEl.textContent = `Loading (${Math.floor((readyCount / (totalSheets * 2)) * 100)}%)...`;
+        assetStatusEl.textContent = `Loading (${percent}%)...`;
       }
+    } else if (readyCount >= totalSheets * 2) {
+      allAssetsReady = true;
     }
   }
 
@@ -554,7 +559,9 @@
     if (gameState.status === 'start_menu') {
       if (e.code === 'Enter' || e.code === 'Space') {
         e.preventDefault();
-        openBuffDraft();
+        if (allAssetsReady) {
+          openBuffDraft();
+        }
       }
       return;
     }
@@ -610,7 +617,9 @@
     initAudio();
     if (e.button === 0) {
       if (gameState.status === 'start_menu') {
-        openBuffDraft();
+        if (allAssetsReady) {
+          openBuffDraft();
+        }
         return;
       }
       if (gameState.status === 'buff_draft') {
@@ -2378,13 +2387,33 @@
       ctx.fillText('Đạn Khan Hiếm • Nhặt Scrap & Thuốc Súng Bấm [C] Chế Đạn (Tối đa 3 lần/màn)', V_WIDTH / 2, 138);
       ctx.fillText('WASD: Di chuyển | Space: Lăn né (35 Stamina) | Chuột Trái: Bắn | 1/2/3: Đổi súng', V_WIDTH / 2, 156);
 
-      ctx.fillStyle = '#e11d48';
-      ctx.fillRect(V_WIDTH / 2 - 98, 182, 196, 34);
-      ctx.strokeStyle = '#fda4af';
-      ctx.strokeRect(V_WIDTH / 2 - 98, 182, 196, 34);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 11px monospace';
-      ctx.fillText('BẮT ĐẦU CHIẾN DỊCH [ENTER]', V_WIDTH / 2, 203);
+      const percent = Math.min(100, Math.floor((readyCount / (totalSheets * 2)) * 100));
+      if (!allAssetsReady) {
+        ctx.fillStyle = '#64748b';
+        ctx.fillRect(V_WIDTH / 2 - 120, 180, 240, 38);
+        ctx.strokeStyle = '#475569';
+        ctx.strokeRect(V_WIDTH / 2 - 120, 180, 240, 38);
+        
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(V_WIDTH / 2 - 116, 210, (232 * percent) / 100, 4);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 9.5px monospace';
+        ctx.fillText(`ĐANG TẢI DỮ LIỆU GAME (${percent}%)...`, V_WIDTH / 2, 198);
+        ctx.font = '7.5px monospace';
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText('Vui lòng đợi vài giây để nạp xong hình ảnh...', V_WIDTH / 2, 226);
+      } else {
+        ctx.fillStyle = '#e11d48';
+        ctx.fillRect(V_WIDTH / 2 - 110, 182, 220, 36);
+        ctx.strokeStyle = '#fda4af';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(V_WIDTH / 2 - 110, 182, 220, 36);
+        ctx.lineWidth = 1;
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 11px monospace';
+        ctx.fillText('BẮT ĐẦU CHIẾN DỊCH [ENTER]', V_WIDTH / 2, 204);
+      }
     } else if (gameState.status === 'stage_clear') {
       ctx.fillStyle = 'rgba(6, 8, 15, 0.84)';
       ctx.fillRect(0, 0, V_WIDTH, V_HEIGHT);
