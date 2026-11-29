@@ -41,6 +41,7 @@
   let bgmPulseTimer = null;
   let isBgmRunning = false;
   let sharedNoiseBuffer = null;
+  const rawAudio = {};
   const loadedAudioBuffers = {};
   const loadingAudioKeys = new Set();
   const activeVoices = {};
@@ -61,11 +62,12 @@
   function preloadAudioClip(key, url) {
     if (!audioCtx || loadingAudioKeys.has(key) || loadedAudioBuffers[key]) return;
     loadingAudioKeys.add(key);
-    fetch(url)
-      .then(res => {
-        if (!res.ok) throw new Error('Audio not found: ' + url);
-        return res.arrayBuffer();
-      })
+    (rawAudio[key]
+      ? Promise.resolve(rawAudio[key].slice(0))
+      : fetch(url).then(res => {
+          if (!res.ok) throw new Error('Audio not found: ' + url);
+          return res.arrayBuffer();
+        }))
       .then(buf => audioCtx.decodeAudioData(buf))
       .then(decoded => {
         loadedAudioBuffers[key] = {
@@ -1110,65 +1112,99 @@
     hud: 'assets/UI/hud_ui_spritesheet.png?' + ASSET_VER
   };
 
+  const AUDIO_MANIFEST = {
+    pistol_matilda: 'audio/matilda-gun-sound-effect.mp3',
+    gun_m19: 'audio/m19-gun-sound-effect.mp3',
+    ui_select: 'audio/residentevil2-select.mp3',
+    pistol_tactical: 'audio/gunshot_pistol.wav',
+    shotgun_heavy: 'audio/gunshot_shotgun.wav',
+    rifle_punchy: 'audio/gunshot_rifle.wav',
+    zombie_growl_feral: 'audio/zombie_growl.wav',
+    zombie_snarl_attack: 'audio/zombie_attack.wav'
+  };
   const sheets = {};
-  let loadedImagesCount = 0;
   const totalImages = Object.keys(IMAGE_MANIFEST).length;
+  const totalAssets = totalImages + Object.keys(AUDIO_MANIFEST).length;
+  let loadedAssetsCount = 0;
+  let failedAssetsCount = 0;
+  let lastLoadedLabel = 'kh?i d?ng...';
   let allAssetsReady = false;
 
-  function onImageLoaded() {
-    loadedImagesCount++;
-    const percent = Math.min(100, Math.floor((loadedImagesCount / totalImages) * 100));
-    if (assetStatusEl) {
-      if (loadedImagesCount >= totalImages || allAssetsReady) {
-        allAssetsReady = true;
-        assetStatusEl.textContent = 'SYSTEM: ONLINE • 60 FPS';
-        assetStatusEl.style.color = '#34d399';
-        assetStatusEl.style.borderColor = 'rgba(52, 211, 153, 0.4)';
-      } else {
-        assetStatusEl.textContent = 'SYNCING SENSORS (' + percent + '%)...';
-        assetStatusEl.style.color = '#fbbf24';
-      }
-    } else if (loadedImagesCount >= totalImages) {
+  // Real progress: advances only when a file has genuinely finished downloading
+  // (or permanently failed after all retries). The start button unlocks only at 100%.
+  function onAssetSettled(label, ok) {
+    loadedAssetsCount++;
+    if (!ok) failedAssetsCount++;
+    lastLoadedLabel = label;
+    const percent = Math.min(100, Math.floor((loadedAssetsCount / totalAssets) * 100));
+    if (loadedAssetsCount >= totalAssets) {
       allAssetsReady = true;
+      if (assetStatusEl) {
+        if (failedAssetsCount > 0) {
+          assetStatusEl.textContent = 'SYSTEM: ONLINE � ' + failedAssetsCount + ' FILE L?I (F5)';
+          assetStatusEl.style.color = '#fbbf24';
+        } else {
+          assetStatusEl.textContent = 'SYSTEM: ONLINE � 60 FPS';
+          assetStatusEl.style.color = '#34d399';
+          assetStatusEl.style.borderColor = 'rgba(52, 211, 153, 0.4)';
+        }
+      }
+    } else if (assetStatusEl) {
+      assetStatusEl.textContent = '�ANG T?I ' + loadedAssetsCount + '/' + totalAssets + ' (' + percent + '%)';
+      assetStatusEl.style.color = '#fbbf24';
     }
   }
+  if (assetStatusEl) assetStatusEl.textContent = '�ANG T?I 0/' + totalAssets + ' (0%)';
 
-  // Safety fallback timeout: unlock button after 1.2s regardless of network speed
-  setTimeout(() => {
-    allAssetsReady = true;
-    if (assetStatusEl) {
-      assetStatusEl.textContent = 'SYSTEM: ONLINE • 60 FPS';
-      assetStatusEl.style.color = '#34d399';
-      assetStatusEl.style.borderColor = 'rgba(52, 211, 153, 0.4)';
-    }
-  }, 1200);
+  const MAX_RETRIES = 6;
+  for (const key of Object.keys(AUDIO_MANIFEST)) {
+    let attempt = 0;
+    const url = AUDIO_MANIFEST[key];
+    const tryFetch = () => {
+      fetch(attempt === 0 ? url : url + '?r=' + attempt + '_' + Date.now(), { cache: 'no-cache' })
+        .then(res => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.arrayBuffer();
+        })
+        .then(buf => {
+          rawAudio[key] = buf;
+          onAssetSettled(url.split('/').pop(), true);
+        })
+        .catch(err => {
+          attempt++;
+          console.warn('[Audio] ' + key + ' failed (attempt ' + attempt + '):', err);
+          if (attempt <= MAX_RETRIES) setTimeout(tryFetch, 400 * attempt);
+          else onAssetSettled(url.split('/').pop(), false);
+        });
+    };
+    tryFetch();
+  }
 
-  const MAX_IMG_RETRIES = 6;
   for (const key of Object.keys(IMAGE_MANIFEST)) {
     let done = false;
     let attempt = 0;
     const sheet = { img: null, sprites: EMBEDDED_SPRITES[key] || {} };
     sheets[key] = sheet;
-    const finish = () => {
+    const label = IMAGE_MANIFEST[key].split('?')[0].split('/').pop();
+    const finish = (ok) => {
       if (done) return;
       done = true;
-      onImageLoaded();
+      onAssetSettled(label, ok);
     };
     const load = () => {
       const img = new Image();
       img.decoding = 'sync';
       img.onload = () => {
         sheet.img = img; // only swap in a fully loaded image
-        finish();
+        finish(true);
       };
       img.onerror = () => {
         attempt++;
         console.warn('[Assets] ' + key + ' failed (attempt ' + attempt + ')');
-        if (attempt <= MAX_IMG_RETRIES) {
-          // Retry with a unique URL so a cached/reset response is never reused
+        if (attempt <= MAX_RETRIES) {
           setTimeout(load, 400 * attempt);
         } else {
-          finish();
+          finish(false);
         }
       };
       const sep = IMAGE_MANIFEST[key].indexOf('?') >= 0 ? '&' : '?';
@@ -1530,7 +1566,7 @@
     if (gameState.status === 'start_menu') {
       if (e.code === 'Enter' || e.code === 'Space') {
         e.preventDefault();
-        allAssetsReady = true;
+        if (!allAssetsReady) return;
         playSound('ui_select');
         openBuffDraft();
       }
@@ -1602,7 +1638,7 @@
     initAudio();
     if (e.button === 0) {
       if (gameState.status === 'start_menu') {
-        allAssetsReady = true;
+        if (!allAssetsReady) return;
         playSound('ui_select');
         openBuffDraft();
         return;
@@ -3560,22 +3596,23 @@
       ctx.fillText('Đạn Khan Hiếm • Nhặt Scrap & Thuốc Súng Bấm [C] Chế Đạn (Tối đa 3 lần/màn)', V_WIDTH / 2, 138);
       ctx.fillText('WASD: Di chuyển | Space: Lăn né (35 Stamina) | Chuột Trái: Bắn | 1/2/3: Đổi súng', V_WIDTH / 2, 156);
 
-      const percent = Math.min(100, Math.floor((loadedImagesCount / totalImages) * 100));
-      if (!allAssetsReady && percent < 100) {
-        ctx.fillStyle = '#64748b';
+      const percent = Math.min(100, Math.floor((loadedAssetsCount / totalAssets) * 100));
+      if (!allAssetsReady) {
+        ctx.fillStyle = '#0f172a';
         ctx.fillRect(V_WIDTH / 2 - 120, 180, 240, 38);
         ctx.strokeStyle = '#475569';
         ctx.strokeRect(V_WIDTH / 2 - 120, 180, 240, 38);
-        
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(V_WIDTH / 2 - 116, 208, 232, 6);
         ctx.fillStyle = '#38bdf8';
-        ctx.fillRect(V_WIDTH / 2 - 116, 210, (232 * percent) / 100, 4);
+        ctx.fillRect(V_WIDTH / 2 - 116, 208, (232 * percent) / 100, 6);
 
         ctx.fillStyle = '#f8fafc';
         ctx.font = 'bold 9.5px monospace';
-        ctx.fillText(`ĐANG TẢI DỮ LIỆU GAME (${percent}%)...`, V_WIDTH / 2, 198);
+        ctx.fillText(`ĐANG TẢI DỮ LIỆU GAME (${percent}%)`, V_WIDTH / 2, 198);
         ctx.font = '7.5px monospace';
         ctx.fillStyle = '#94a3b8';
-        ctx.fillText('Bấm [ENTER] hoặc Click để bắt đầu ngay', V_WIDTH / 2, 226);
+        ctx.fillText(`${loadedAssetsCount}/${totalAssets} tài nguyên • ${lastLoadedLabel}`, V_WIDTH / 2, 228);
       } else {
         ctx.fillStyle = '#e11d48';
         ctx.fillRect(V_WIDTH / 2 - 110, 182, 220, 36);
