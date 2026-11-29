@@ -257,7 +257,7 @@ namespace GameZombie.Presentation
                         _id,
                         newMax - targetHp,
                         0f,
-                        DamageCause.Environmental,
+                        DamageCause.Scripted,
                         false));
                 }
             }
@@ -279,7 +279,6 @@ namespace GameZombie.Presentation
             if (_tacticalModifiers.HealOnKill > 0 && bootstrap?.HealthService != null)
             {
                 bootstrap.HealthService.TryHeal(new HealRequest(
-                    HitResolver.GenerateHitId("vampiric").Value,
                     _id,
                     _id,
                     _tacticalModifiers.HealOnKill));
@@ -393,6 +392,11 @@ namespace GameZombie.Presentation
 
                 if (_motor.CurrentState != PlayerActionState.Dodging && _motor.CurrentState != PlayerActionState.Dead)
                 {
+                    if (frame.MeleePushPressed)
+                    {
+                        TryPerformMeleePush();
+                    }
+
                     if (frame.HealPressed)
                     {
                         TryUseMedkit();
@@ -565,6 +569,125 @@ namespace GameZombie.Presentation
             }
 
             return result;
+        }
+
+        public bool TryPerformMeleePush()
+        {
+            if (_motor == null || !_motor.TryStartMeleePush())
+            {
+                return false;
+            }
+
+            Vector2 playerPos = transform.position;
+            Vector2 pushDir = new Vector2(_motor.FacingDirection.X, _motor.FacingDirection.Y).normalized;
+            if (pushDir.sqrMagnitude < 0.001f)
+            {
+                pushDir = Vector2.right;
+            }
+
+            // Camera shake & Audio feedback
+            CameraFeedbackPresenter cameraFeedback = FindAnyObjectByType<CameraFeedbackPresenter>();
+            cameraFeedback?.TriggerHeavyImpactShake();
+
+            ProceduralAudioPresenter audioPresenter = FindAnyObjectByType<ProceduralAudioPresenter>();
+            audioPresenter?.PlayCue(CombatSoundCue.MeleePush);
+
+            // Cone check: radius 2.6f, half angle ~75 deg (dot > 0.25)
+            float pushRadius = 2.6f;
+            float minDot = 0.25f;
+            int pushDamage = 12;
+
+            Collider2D[] colliders = Physics2D.OverlapCircleAll(playerPos, pushRadius);
+            HashSet<DomainEntityId> pushedEntities = new HashSet<DomainEntityId>();
+            IHealthService healthService = GameBootstrap.Instance?.HealthService;
+
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                Collider2D col = colliders[i];
+                if (col == null || col.gameObject == gameObject) continue;
+
+                Vector2 toTarget = (Vector2)col.transform.position - playerPos;
+                float dist = toTarget.magnitude;
+                if (dist > pushRadius) continue;
+
+                Vector2 dirToTarget = dist > 0.001f ? toTarget / dist : pushDir;
+                float dot = Vector2.Dot(pushDir, dirToTarget);
+                if (dot < minDot && dist > 0.8f) continue; // Allow very close enemies even slightly to the side
+
+                // Check ZombiePresenter
+                ZombiePresenter zombie = col.GetComponentInParent<ZombiePresenter>();
+                if (zombie != null && zombie.EntityId.IsValid && !pushedEntities.Contains(zombie.EntityId))
+                {
+                    pushedEntities.Add(zombie.EntityId);
+                    Rigidbody2D enemyRb = zombie.GetComponent<Rigidbody2D>();
+                    if (enemyRb != null)
+                    {
+                        enemyRb.linearVelocity = dirToTarget * 6.5f;
+                    }
+                    if (healthService != null)
+                    {
+                        healthService.ApplyDamage(new DamageRequest(
+                            HitResolver.GenerateHitId("push"),
+                            _id,
+                            zombie.EntityId,
+                            pushDamage,
+                            0f,
+                            DamageCause.Melee,
+                            false));
+                    }
+                    continue;
+                }
+
+                // Check CleanupSoldierPresenter
+                CleanupSoldierPresenter soldier = col.GetComponentInParent<CleanupSoldierPresenter>();
+                if (soldier != null && soldier.EntityId.IsValid && !pushedEntities.Contains(soldier.EntityId))
+                {
+                    pushedEntities.Add(soldier.EntityId);
+                    Rigidbody2D enemyRb = soldier.GetComponent<Rigidbody2D>();
+                    if (enemyRb != null)
+                    {
+                        enemyRb.linearVelocity = dirToTarget * 6.0f;
+                    }
+                    if (healthService != null)
+                    {
+                        healthService.ApplyDamage(new DamageRequest(
+                            HitResolver.GenerateHitId("push"),
+                            _id,
+                            soldier.EntityId,
+                            pushDamage,
+                            0f,
+                            DamageCause.Melee,
+                            false));
+                    }
+                    continue;
+                }
+
+                // Check BossPresenter
+                BossPresenter boss = col.GetComponentInParent<BossPresenter>();
+                if (boss != null && boss.EntityId.IsValid && !pushedEntities.Contains(boss.EntityId))
+                {
+                    pushedEntities.Add(boss.EntityId);
+                    Rigidbody2D enemyRb = boss.GetComponent<Rigidbody2D>();
+                    if (enemyRb != null)
+                    {
+                        enemyRb.linearVelocity = dirToTarget * 2.5f;
+                    }
+                    if (healthService != null)
+                    {
+                        healthService.ApplyDamage(new DamageRequest(
+                            HitResolver.GenerateHitId("push"),
+                            _id,
+                            boss.EntityId,
+                            pushDamage,
+                            0f,
+                            DamageCause.Melee,
+                            false));
+                    }
+                    continue;
+                }
+            }
+
+            return true;
         }
 
         public MedkitUseResult TryUseMedkit()

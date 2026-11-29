@@ -21,6 +21,11 @@ namespace GameZombie.Presentation
         [Header("Audio Configuration")]
         [SerializeField] private float _masterVolume = 0.85f;
 
+        [Header("Optional External Audio Overrides (e.g. Resident Evil SFX)")]
+        [SerializeField] private AudioClip _handgunAudioClip;
+        [SerializeField] private AudioClip _shotgunAudioClip;
+        [SerializeField] private AudioClip _menuSelectAudioClip;
+
         private AudioSource _audioSource;
         private readonly Dictionary<CombatSoundCue, AudioClip> _clips = new Dictionary<CombatSoundCue, AudioClip>();
         private readonly List<IDisposable> _subscriptions = new List<IDisposable>();
@@ -48,6 +53,12 @@ namespace GameZombie.Presentation
         private void OnDestroy()
         {
             UnsubscribeAll();
+            PlayerPresenter player = FindAnyObjectByType<PlayerPresenter>();
+            if (player?.Motor != null)
+            {
+                player.Motor.OnDodgeStarted -= HandlePlayerDodge;
+                player.Motor.OnMeleePushStarted -= HandlePlayerMeleePush;
+            }
             foreach (var kvp in _clips)
             {
                 if (kvp.Value != null)
@@ -74,6 +85,16 @@ namespace GameZombie.Presentation
                 _subscriptions.Add(eventBus.Subscribe<WeaponAttachmentInstalledEvent>(HandleWeaponAttachmentInstalled));
                 _subscriptions.Add(eventBus.Subscribe<ExtractionGateUnlockedEvent>(HandleExtractionGateUnlocked));
                 _subscriptions.Add(eventBus.Subscribe<GameSessionEndedEvent>(HandleGameSessionEnded));
+                _subscriptions.Add(eventBus.Subscribe<LootCollectedEvent>(HandleLootCollected));
+            }
+
+            PlayerPresenter player = FindAnyObjectByType<PlayerPresenter>();
+            if (player?.Motor != null)
+            {
+                player.Motor.OnDodgeStarted -= HandlePlayerDodge;
+                player.Motor.OnDodgeStarted += HandlePlayerDodge;
+                player.Motor.OnMeleePushStarted -= HandlePlayerMeleePush;
+                player.Motor.OnMeleePushStarted += HandlePlayerMeleePush;
             }
 
             _isInitialized = true;
@@ -81,6 +102,10 @@ namespace GameZombie.Presentation
 
         public AudioClip GetClip(CombatSoundCue cue)
         {
+            if (cue == CombatSoundCue.PistolShot && _handgunAudioClip != null) return _handgunAudioClip;
+            if (cue == CombatSoundCue.ShotgunBlast && _shotgunAudioClip != null) return _shotgunAudioClip;
+            if (cue == CombatSoundCue.CraftAndUpgrade && _menuSelectAudioClip != null) return _menuSelectAudioClip;
+
             if (!_clips.TryGetValue(cue, out AudioClip clip) || clip == null)
             {
                 clip = SynthesizeClip(cue);
@@ -146,6 +171,21 @@ namespace GameZombie.Presentation
                 ? CombatSoundCue.ExtractionVictory
                 : CombatSoundCue.PlayerDefeat;
             PlayCue(cue);
+        }
+
+        private void HandleLootCollected(LootCollectedEvent evt)
+        {
+            PlayCue(CombatSoundCue.ItemPickup);
+        }
+
+        private void HandlePlayerDodge()
+        {
+            PlayCue(CombatSoundCue.DodgeRoll);
+        }
+
+        private void HandlePlayerMeleePush()
+        {
+            PlayCue(CombatSoundCue.MeleePush);
         }
 
         private void EnsureAudioSource()

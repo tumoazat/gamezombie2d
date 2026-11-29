@@ -60,7 +60,8 @@ namespace GameZombie.Domain.Input
             int quickSlotSelect,
             InputDeviceType activeDevice,
             bool healPressed = false,
-            bool craftPressed = false)
+            bool craftPressed = false,
+            bool meleePushPressed = false)
         {
             MoveDirection = moveDirection.Magnitude > 1f ? moveDirection.Normalized : moveDirection;
             AimDirection = aimDirection.Magnitude > 1f ? aimDirection.Normalized : aimDirection;
@@ -73,6 +74,7 @@ namespace GameZombie.Domain.Input
             ActiveDevice = activeDevice;
             HealPressed = healPressed;
             CraftPressed = craftPressed;
+            MeleePushPressed = meleePushPressed;
         }
 
         public Vector2D MoveDirection { get; }
@@ -86,6 +88,7 @@ namespace GameZombie.Domain.Input
         public InputDeviceType ActiveDevice { get; }
         public bool HealPressed { get; }
         public bool CraftPressed { get; }
+        public bool MeleePushPressed { get; }
 
         public static readonly GameplayInputFrame Empty = new GameplayInputFrame(
             Vector2D.Zero,

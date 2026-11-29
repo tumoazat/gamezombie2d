@@ -23,6 +23,8 @@ namespace GameZombie.Domain.Player
         public float DodgeCooldown { get; set; } = 0.75f;
         public float MaxStamina { get; set; } = 100f;
         public float DodgeStaminaCost { get; set; } = 35f;
+        public float MeleePushStaminaCost { get; set; } = 20f;
+        public float MeleePushCooldown { get; set; } = 0.75f;
         public float StaminaRegenPerSecond { get; set; } = 26f;
         public float StaminaRegenDelay { get; set; } = 0.45f;
         public float ExhaustedMoveSpeedMultiplier { get; set; } = 0.80f;
@@ -51,9 +53,17 @@ namespace GameZombie.Domain.Player
         public float StaminaRegenMultiplier { get; set; } = 1.0f;
         public bool IsExhausted => CurrentStamina < 5f;
         public float EffectiveDodgeStaminaCost => Math.Max(1f, _config.DodgeStaminaCost * DodgeStaminaCostMultiplier);
+        public float EffectiveMeleePushStaminaCost => Math.Max(1f, _config.MeleePushStaminaCost * DodgeStaminaCostMultiplier);
+
+        public bool CanMeleePush => CurrentState != PlayerActionState.Dead &&
+                                    CurrentState != PlayerActionState.Hurt &&
+                                    CurrentState != PlayerActionState.Dodging &&
+                                    CurrentStamina >= EffectiveMeleePushStaminaCost &&
+                                    (_clock.Now - _lastMeleePushTime >= _config.MeleePushCooldown);
 
         private float _dodgeTimer;
         private float _lastDodgeEndTime = -100f;
+        private float _lastMeleePushTime = -100f;
         private Vector2D _dodgeDirection;
         private float _hurtTimer = 0f;
         private float _staminaRegenDelayTimer = 0f;
@@ -61,6 +71,7 @@ namespace GameZombie.Domain.Player
 
         public event Action OnDodgeStarted;
         public event Action OnDodgeCompleted;
+        public event Action OnMeleePushStarted;
         public event Action<PlayerActionState> OnStateChanged;
 
         public PlayerMotor(PlayerMotorConfig config, IPlayerClock clock, Vector2D startPosition)
@@ -89,6 +100,17 @@ namespace GameZombie.Domain.Player
             Velocity = new Vector2D(_dodgeDirection.X * _config.DodgeSpeed, _dodgeDirection.Y * _config.DodgeSpeed);
             SetState(PlayerActionState.Dodging);
             OnDodgeStarted?.Invoke();
+            return true;
+        }
+
+        public bool TryStartMeleePush()
+        {
+            if (!CanMeleePush) return false;
+
+            CurrentStamina = Math.Max(0f, CurrentStamina - EffectiveMeleePushStaminaCost);
+            _staminaRegenDelayTimer = _config.StaminaRegenDelay;
+            _lastMeleePushTime = _clock.Now;
+            OnMeleePushStarted?.Invoke();
             return true;
         }
 

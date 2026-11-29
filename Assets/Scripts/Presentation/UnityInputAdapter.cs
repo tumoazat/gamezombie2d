@@ -82,6 +82,7 @@ namespace GameZombie.Presentation
             bool interactPressed = false;
             bool healPressed = false;
             bool craftPressed = false;
+            bool meleePushPressed = false;
             int quickSlot = 0;
 
             Keyboard keyboard = Keyboard.current;
@@ -113,6 +114,7 @@ namespace GameZombie.Presentation
                     dodgePressed = gamepad.buttonSouth.wasPressedThisFrame;
                     reloadPressed = gamepad.buttonNorth.wasPressedThisFrame;
                     interactPressed = gamepad.buttonEast.wasPressedThisFrame;
+                    meleePushPressed = gamepad.rightShoulder.wasPressedThisFrame || gamepad.leftShoulder.wasPressedThisFrame;
 
                     if (gamepad.dpad.left.wasPressedThisFrame) quickSlot = 1;
                     else if (gamepad.dpad.right.wasPressedThisFrame) quickSlot = 2;
@@ -139,12 +141,13 @@ namespace GameZombie.Presentation
                     if (keyboard.eKey.wasPressedThisFrame) interactPressed = true;
                     if (keyboard.hKey.wasPressedThisFrame) healPressed = true;
                     if (keyboard.cKey.wasPressedThisFrame) craftPressed = true;
+                    if (keyboard.qKey.wasPressedThisFrame) meleePushPressed = true;
 
                     if (keyboard.digit1Key.wasPressedThisFrame || keyboard.numpad1Key.wasPressedThisFrame) quickSlot = 1;
                     else if (keyboard.digit2Key.wasPressedThisFrame || keyboard.numpad2Key.wasPressedThisFrame) quickSlot = 2;
                     else if (keyboard.digit3Key.wasPressedThisFrame || keyboard.numpad3Key.wasPressedThisFrame) quickSlot = 3;
 
-                    if (moveX != 0f || moveY != 0f || dodgePressed || reloadPressed || interactPressed || healPressed || craftPressed || quickSlot != 0)
+                    if (moveX != 0f || moveY != 0f || dodgePressed || reloadPressed || interactPressed || healPressed || craftPressed || meleePushPressed || quickSlot != 0)
                     {
                         _activeDevice = InputDeviceType.KeyboardMouse;
                     }
@@ -166,6 +169,7 @@ namespace GameZombie.Presentation
                     if (!interactPressed && UnityEngine.Input.GetKeyDown(KeyCode.E)) interactPressed = true;
                     if (!healPressed && UnityEngine.Input.GetKeyDown(KeyCode.H)) healPressed = true;
                     if (!craftPressed && UnityEngine.Input.GetKeyDown(KeyCode.C)) craftPressed = true;
+                    if (!meleePushPressed && UnityEngine.Input.GetKeyDown(KeyCode.Q)) meleePushPressed = true;
 
                     if (quickSlot == 0)
                     {
@@ -174,7 +178,7 @@ namespace GameZombie.Presentation
                         else if (UnityEngine.Input.GetKeyDown(KeyCode.Alpha3) || UnityEngine.Input.GetKeyDown(KeyCode.Keypad3)) quickSlot = 3;
                     }
 
-                    if (moveX != 0f || moveY != 0f || dodgePressed || reloadPressed || interactPressed || healPressed || craftPressed || quickSlot != 0)
+                    if (moveX != 0f || moveY != 0f || dodgePressed || reloadPressed || interactPressed || healPressed || craftPressed || meleePushPressed || quickSlot != 0)
                     {
                         _activeDevice = InputDeviceType.KeyboardMouse;
                     }
@@ -248,7 +252,8 @@ namespace GameZombie.Presentation
                 quickSlot,
                 _activeDevice,
                 healPressed,
-                craftPressed);
+                craftPressed,
+                meleePushPressed);
         }
 
         private Vector2D CalculateMouseAimDirection(Vector2 mouseScreenPosition)

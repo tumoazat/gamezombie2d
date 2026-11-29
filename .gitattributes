@@ -177,3 +177,4 @@ web/**/*.mp3           -filter -diff -merge binary
 public/**/*.png        -filter -diff -merge binary
 public/**/*.jpg        -filter -diff -merge binary
 public/**/*.mp3        -filter -diff -merge binary
+Assets/Audio/*.mp3      -filter -diff -merge binary

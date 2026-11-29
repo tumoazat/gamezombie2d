@@ -61,7 +61,7 @@ namespace GameZombie.Presentation
             _allSoldiers.Clear();
             _allBosses.Clear();
 
-            ZombiePresenter[] zombies = FindObjectsByType<ZombiePresenter>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            ZombiePresenter[] zombies = FindObjectsByType<ZombiePresenter>(FindObjectsInactive.Include);
             for (int i = 0; i < zombies.Length; i++)
             {
                 if (zombies[i] != null && zombies[i].EntityId.IsValid)
@@ -70,7 +70,7 @@ namespace GameZombie.Presentation
                 }
             }
 
-            CleanupSoldierPresenter[] soldiers = FindObjectsByType<CleanupSoldierPresenter>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            CleanupSoldierPresenter[] soldiers = FindObjectsByType<CleanupSoldierPresenter>(FindObjectsInactive.Include);
             for (int i = 0; i < soldiers.Length; i++)
             {
                 if (soldiers[i] != null && soldiers[i].EntityId.IsValid)
@@ -79,7 +79,7 @@ namespace GameZombie.Presentation
                 }
             }
 
-            BossPresenter[] bosses = FindObjectsByType<BossPresenter>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            BossPresenter[] bosses = FindObjectsByType<BossPresenter>(FindObjectsInactive.Include);
             for (int i = 0; i < bosses.Length; i++)
             {
                 if (bosses[i] != null && bosses[i].EntityId.IsValid)

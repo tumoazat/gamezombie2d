@@ -14,7 +14,11 @@ namespace GameZombie.Domain.Combat
         MedkitHeal = 6,
         CraftAndUpgrade = 7,
         ExtractionVictory = 8,
-        PlayerDefeat = 9
+        PlayerDefeat = 9,
+        MeleePush = 10,
+        ZombieGrowl = 11,
+        ItemPickup = 12,
+        DodgeRoll = 13
     }
 
     /// <summary>
@@ -240,6 +244,10 @@ namespace GameZombie.Domain.Combat
                 CombatSoundCue.CraftAndUpgrade => SynthesizeCraftAndUpgrade(rate),
                 CombatSoundCue.ExtractionVictory => SynthesizeExtractionVictory(rate),
                 CombatSoundCue.PlayerDefeat => SynthesizePlayerDefeat(rate),
+                CombatSoundCue.MeleePush => SynthesizeMeleePush(rate),
+                CombatSoundCue.ZombieGrowl => SynthesizeZombieGrowl(rate),
+                CombatSoundCue.ItemPickup => SynthesizeItemPickup(rate),
+                CombatSoundCue.DodgeRoll => SynthesizeDodgeRoll(rate),
                 _ => SynthesizePistolShot(rate)
             };
         }
@@ -554,6 +562,117 @@ namespace GameZombie.Domain.Combat
                 float envelope = MathF.Exp(-progress * 3.8f);
 
                 float sample = (wave1 + wave2) * envelope * 0.65f;
+                buffer[i] = Math.Clamp(sample, -1f, 1f);
+            }
+
+            EnsurePeakAmplitude(buffer, 0.5f);
+            return buffer;
+        }
+
+        private static float[] SynthesizeMeleePush(int sampleRate)
+        {
+            float duration = 0.22f;
+            int totalSamples = (int)(duration * sampleRate);
+            float[] buffer = new float[totalSamples];
+            uint seed = 314159265u;
+
+            for (int i = 0; i < totalSamples; i++)
+            {
+                float t = i / (float)sampleRate;
+                float progress = t / duration;
+
+                // Heavy blunt impact sweep (140 Hz -> 45 Hz)
+                float freq = 140f - (95f * MathF.Pow(progress, 0.4f));
+                float impact = MathF.Sin(2f * MathF.PI * freq * t);
+
+                // Punchy whoosh transient in first 0.08s
+                float noise = NextPseudoNoise(ref seed) * MathF.Exp(-progress * 14f) * 0.45f;
+                float envelope = MathF.Exp(-progress * 8.5f);
+
+                float sample = (impact * 0.65f + noise) * envelope;
+                buffer[i] = Math.Clamp(sample, -1f, 1f);
+            }
+
+            EnsurePeakAmplitude(buffer, 0.6f);
+            return buffer;
+        }
+
+        private static float[] SynthesizeZombieGrowl(int sampleRate)
+        {
+            float duration = 0.42f;
+            int totalSamples = (int)(duration * sampleRate);
+            float[] buffer = new float[totalSamples];
+            uint seed = 271828182u;
+
+            for (int i = 0; i < totalSamples; i++)
+            {
+                float t = i / (float)sampleRate;
+                float progress = t / duration;
+
+                // Guttural low-pitch modulation (85 Hz -> 55 Hz with 12 Hz tremor)
+                float tremor = 1f + (0.25f * MathF.Sin(2f * MathF.PI * 12f * t));
+                float freq = (85f - (30f * progress)) * tremor;
+                float sub = MathF.Sin(2f * MathF.PI * freq * t);
+                float sub2 = MathF.Sin(2f * MathF.PI * (freq * 0.5f) * t) * 0.5f;
+
+                // Raspy throat noise
+                float noise = NextPseudoNoise(ref seed) * 0.4f;
+                float envelope = MathF.Sin(MathF.PI * MathF.Pow(progress, 0.5f)) * MathF.Exp(-progress * 2.2f);
+
+                float sample = (sub + sub2 + noise) * envelope * 0.7f;
+                buffer[i] = Math.Clamp(sample, -1f, 1f);
+            }
+
+            EnsurePeakAmplitude(buffer, 0.5f);
+            return buffer;
+        }
+
+        private static float[] SynthesizeItemPickup(int sampleRate)
+        {
+            float duration = 0.18f;
+            int totalSamples = (int)(duration * sampleRate);
+            float[] buffer = new float[totalSamples];
+
+            for (int i = 0; i < totalSamples; i++)
+            {
+                float t = i / (float)sampleRate;
+                // Bright two-tone chime: A5 (880 Hz) for first 0.08s -> E6 (1318.5 Hz)
+                float freq = t < 0.08f ? 880f : 1318.5f;
+                float stepT = t < 0.08f ? (t / 0.08f) : ((t - 0.08f) / 0.10f);
+
+                float tone = MathF.Sin(2f * MathF.PI * freq * t);
+                float harmonic = MathF.Sin(4f * MathF.PI * freq * t) * 0.25f;
+                float envelope = MathF.Exp(-stepT * 6.5f);
+
+                float sample = (tone + harmonic) * envelope * 0.6f;
+                buffer[i] = Math.Clamp(sample, -1f, 1f);
+            }
+
+            EnsurePeakAmplitude(buffer, 0.45f);
+            return buffer;
+        }
+
+        private static float[] SynthesizeDodgeRoll(int sampleRate)
+        {
+            float duration = 0.26f;
+            int totalSamples = (int)(duration * sampleRate);
+            float[] buffer = new float[totalSamples];
+            uint seed = 161803398u;
+
+            for (int i = 0; i < totalSamples; i++)
+            {
+                float t = i / (float)sampleRate;
+                float progress = t / duration;
+
+                // Air swoosh (320 Hz -> 90 Hz pitch drop)
+                float freq = 320f - (230f * MathF.Pow(progress, 0.5f));
+                float swoosh = MathF.Sin(2f * MathF.PI * freq * t) * 0.4f;
+
+                // Concrete friction noise sweep
+                float noise = NextPseudoNoise(ref seed) * 0.55f;
+                float envelope = MathF.Sin(MathF.PI * progress) * MathF.Exp(-progress * 2.5f);
+
+                float sample = (swoosh + noise) * envelope * 0.7f;
                 buffer[i] = Math.Clamp(sample, -1f, 1f);
             }
 

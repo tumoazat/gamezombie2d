@@ -103,10 +103,10 @@ namespace GameZombie.Tests.Unit
         }
 
         [Test]
-        public void ProceduralSfxSynthesizer_SynthesizesValidNormalizedWaveforms_ForAllTenCombatCues()
+        public void ProceduralSfxSynthesizer_SynthesizesValidNormalizedWaveforms_ForAllFourteenCombatCues()
         {
             Array cues = Enum.GetValues(typeof(CombatSoundCue));
-            Assert.That(cues.Length, Is.EqualTo(10));
+            Assert.That(cues.Length, Is.EqualTo(14));
 
             foreach (CombatSoundCue cue in cues)
             {
