@@ -110,3 +110,11 @@ InitTestScene*.unity*
 /scratch/
 test-results.xml
 
+
+.vercel
+
+# AI assistant configs, guidelines and internal prompts
+.claude/
+CLAUDE.md
+AI_*.md
+production/session-state/
