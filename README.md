@@ -46,6 +46,7 @@ Game đã được tối ưu hóa hoàn chỉnh chạy mượt mà **60 FPS** tr
 | `C` | **Chế tạo đạn dã chiến** | **Giới hạn 3 lần mỗi màn**. Dùng Phế liệu (Scrap) & Thuốc súng nhặt từ quái/thùng. |
 | `H` | Dùng Medkit | Bơm máu khẩn cấp khi cạn HP (máu tối đa 100 HP). |
 | `E` | Tương tác | Nâng cấp súng tại Bàn Chế Tạo (Workbench) hoặc mở Cổng Thoát Hiểm (Exit Gate). |
+| `M` | Bật / Tắt Âm Thanh | Chuyển đổi nhanh Mute / Unmute toàn bộ âm thanh và nhạc nền ngầm. |
 
 ---
 
@@ -65,6 +66,15 @@ Game đã được tối ưu hóa hoàn chỉnh chạy mượt mà **60 FPS** tr
 ### 4.3. Cổng Sẵn Sàng (Ready-Gate) Giữa Các Màn
 - Sau khi chọn Thẻ Đột Biến nâng cấp giữa các màn, **toàn bộ nhân vật và bầy quái vật đều tạm thời đóng băng đứng im**, banner thông báo chỉ xuất hiện ngắn gọn và mờ đi nhanh chóng để không che khuất màn hình.
 - Người chơi có thời gian quan sát thế trận, định vị kẻ địch và chủ động bấm phím hoặc click chuột để bắt đầu cuộc chiến khi đã sẵn sàng!
+
+### 4.4. Hệ Thống Âm Thanh Đa Tầng & Không Gian (2D Spatial Audio)
+- **Tổng hợp âm thanh thủ tục (Procedural Web Audio):** Tải trang tức thì 0 giây, không tốn băng thông tải file MP3 nặng.
+- **Tiếng súng phân tầng chân thực:**
+  - Súng lục: Crack đanh gọn + sweep nén đạn.
+  - Shotgun: Dải trầm Sub-bass rung màng loa + quầng nổ rộng + tiếng lên đạn cơ khí giòn giã.
+  - Vector SMG: Nhịp đạn xả tốc độ cao dồn dập.
+- **Âm thanh định vị không gian 2D (Stereo Panning):** Tiếng zombie gầm gừ, tiếng khạc axit hay tiếng nổ tự động căn chỉnh tai nghe (trái / phải) theo tọa độ quái vật trên màn hình, giúp người chơi phán đoán hướng hiểm họa.
+- **Nhạc nền Dark Ambient Drone & Heartbeat Pulse:** Sóng âm ma mị kết hợp nhịp đập tim căng thẳng, có thể bật/tắt tức thì bằng phím `[M]`.
 
 ---
 
