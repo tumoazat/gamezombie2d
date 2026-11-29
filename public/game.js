@@ -41,9 +41,25 @@
   let bgmPulseTimer = null;
   let isBgmRunning = false;
   const loadedAudioBuffers = {};
+  const loadingAudioKeys = new Set();
+  const activeVoices = {};
+
+  function findAudioOnsetSeconds(audioBuffer, threshold = 0.035) {
+    try {
+      const data = audioBuffer.getChannelData(0);
+      const sr = audioBuffer.sampleRate;
+      for (let i = 0; i < data.length; i++) {
+        if (Math.abs(data[i]) >= threshold) {
+          return Math.max(0, (i / sr) - 0.004);
+        }
+      }
+    } catch (_) {}
+    return 0;
+  }
 
   function preloadAudioClip(key, url) {
-    if (!audioCtx) return;
+    if (!audioCtx || loadingAudioKeys.has(key) || loadedAudioBuffers[key]) return;
+    loadingAudioKeys.add(key);
     fetch(url)
       .then(res => {
         if (!res.ok) throw new Error('Audio not found');
@@ -51,9 +67,58 @@
       })
       .then(buf => audioCtx.decodeAudioData(buf))
       .then(decoded => {
-        loadedAudioBuffers[key] = decoded;
+        loadedAudioBuffers[key] = {
+          buffer: decoded,
+          onset: findAudioOnsetSeconds(decoded)
+        };
       })
-      .catch(() => {});
+      .catch(() => {
+        loadingAudioKeys.delete(key);
+      });
+  }
+
+  function playTrimmedBuffer(key, volume, maxDuration, fadeOutSec, voiceChannel, sourceX) {
+    const entry = loadedAudioBuffers[key];
+    if (!entry || !entry.buffer || !audioCtx) return false;
+    const now = audioCtx.currentTime;
+
+    // Choke previous voice on the same channel with a fast 20ms crossfade to prevent muddy overlap
+    if (voiceChannel && activeVoices[voiceChannel]) {
+      const prev = activeVoices[voiceChannel];
+      try {
+        prev.gain.gain.cancelScheduledValues(now);
+        prev.gain.gain.setValueAtTime(Math.max(0.0001, prev.gain.gain.value), now);
+        prev.gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.02);
+        prev.src.stop(now + 0.025);
+      } catch (_) {}
+      activeVoices[voiceChannel] = null;
+    }
+
+    const availableDur = Math.max(0.05, entry.buffer.duration - entry.onset);
+    const playDur = Math.min(maxDuration, availableDur);
+    const fadeStart = now + Math.max(0.02, playDur - fadeOutSec);
+
+    const src = audioCtx.createBufferSource();
+    src.buffer = entry.buffer;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(volume, now);
+    g.gain.setValueAtTime(volume, fadeStart);
+    g.gain.exponentialRampToValueAtTime(0.001, now + playDur);
+
+    src.connect(g);
+    routeNode(g, sourceX);
+    src.start(now, entry.onset, playDur);
+
+    if (voiceChannel) {
+      const voiceObj = { src, gain: g };
+      activeVoices[voiceChannel] = voiceObj;
+      src.onended = () => {
+        if (activeVoices[voiceChannel] === voiceObj) {
+          activeVoices[voiceChannel] = null;
+        }
+      };
+    }
+    return true;
   }
 
   function initAudio() {
@@ -71,9 +136,9 @@
       }
     }
     if (audioCtx) {
-      if (!loadedAudioBuffers['pistol_matilda']) preloadAudioClip('pistol_matilda', 'audio/matilda-gun-sound-effect.mp3');
-      if (!loadedAudioBuffers['gun_m19']) preloadAudioClip('gun_m19', 'audio/m19-gun-sound-effect.mp3');
-      if (!loadedAudioBuffers['ui_select']) preloadAudioClip('ui_select', 'audio/residentevil2-select.mp3');
+      preloadAudioClip('pistol_matilda', 'audio/matilda-gun-sound-effect.mp3');
+      preloadAudioClip('gun_m19', 'audio/m19-gun-sound-effect.mp3');
+      preloadAudioClip('ui_select', 'audio/residentevil2-select.mp3');
     }
     if (audioCtx && audioCtx.state === 'suspended') {
       audioCtx.resume();
@@ -204,14 +269,7 @@
     const now = audioCtx.currentTime;
     try {
       if (type === 'ui_select') {
-        if (loadedAudioBuffers['ui_select']) {
-          const src = audioCtx.createBufferSource();
-          src.buffer = loadedAudioBuffers['ui_select'];
-          const g = audioCtx.createGain();
-          g.gain.setValueAtTime(0.55, now);
-          src.connect(g);
-          routeNode(g, sourceX);
-          src.start(now);
+        if (playTrimmedBuffer('ui_select', 0.55, 0.35, 0.08, 'ui', sourceX)) {
           return;
         }
         const osc = audioCtx.createOscillator();
@@ -227,14 +285,8 @@
         osc.stop(now + 0.12);
         return;
       } else if (type === 'pistol') {
-        if (loadedAudioBuffers['pistol_matilda']) {
-          const src = audioCtx.createBufferSource();
-          src.buffer = loadedAudioBuffers['pistol_matilda'];
-          const g = audioCtx.createGain();
-          g.gain.setValueAtTime(0.68, now);
-          src.connect(g);
-          routeNode(g, sourceX);
-          src.start(now);
+        const isEnemyShot = sourceX !== null && sourceX !== undefined;
+        if (playTrimmedBuffer('pistol_matilda', isEnemyShot ? 0.45 : 0.68, 0.24, 0.08, isEnemyShot ? 'enemy_gun' : 'player_gun', sourceX)) {
           return;
         }
         const osc = audioCtx.createOscillator();
@@ -262,22 +314,14 @@
         routeNode(nGain, sourceX);
         noise.start(now);
       } else if (type === 'shotgun') {
-        if (loadedAudioBuffers['gun_m19']) {
-          const src = audioCtx.createBufferSource();
-          src.buffer = loadedAudioBuffers['gun_m19'];
-          const g = audioCtx.createGain();
-          g.gain.setValueAtTime(0.75, now);
-          src.connect(g);
-          routeNode(g, sourceX);
-          src.start(now);
-
+        if (playTrimmedBuffer('gun_m19', 0.72, 0.42, 0.12, 'player_gun', sourceX)) {
           // Add heavy sub-bass foundation
           const sub = audioCtx.createOscillator();
           const subG = audioCtx.createGain();
           sub.type = 'sine';
           sub.frequency.setValueAtTime(130, now);
           sub.frequency.exponentialRampToValueAtTime(30, now + 0.28);
-          subG.gain.setValueAtTime(0.58, now);
+          subG.gain.setValueAtTime(0.55, now);
           subG.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
           sub.connect(subG);
           routeNode(subG, sourceX);
@@ -2331,7 +2375,7 @@
             damage: e.attackDamage, range: 330, distTravelled: 0, isPlayer: false
           });
           spawnVfx('VFX_Muzzle_Small', e.x + (dx / dist) * 10, e.y + (dy / dist) * 10, 0.28, 0.08);
-          playSound('pistol');
+          playSound('pistol', e.x);
         }
         continue;
       }
