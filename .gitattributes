@@ -169,3 +169,11 @@ Packages/packages-lock.json linguist-generated
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+
+# Web & Vercel static assets MUST NOT use Git LFS (Vercel Git auto-deploy does not pull LFS by default)
+web/**/*.png           -filter -diff -merge binary
+web/**/*.jpg           -filter -diff -merge binary
+web/**/*.mp3           -filter -diff -merge binary
+public/**/*.png        -filter -diff -merge binary
+public/**/*.jpg        -filter -diff -merge binary
+public/**/*.mp3        -filter -diff -merge binary
