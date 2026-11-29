@@ -40,6 +40,7 @@
   let bgmFilter = null;
   let bgmPulseTimer = null;
   let isBgmRunning = false;
+  let sharedNoiseBuffer = null;
   const loadedAudioBuffers = {};
   const loadingAudioKeys = new Set();
   const activeVoices = {};
@@ -62,7 +63,7 @@
     loadingAudioKeys.add(key);
     fetch(url)
       .then(res => {
-        if (!res.ok) throw new Error('Audio not found');
+        if (!res.ok) throw new Error('Audio not found: ' + url);
         return res.arrayBuffer();
       })
       .then(buf => audioCtx.decodeAudioData(buf))
@@ -72,9 +73,23 @@
           onset: findAudioOnsetSeconds(decoded)
         };
       })
-      .catch(() => {
+      .catch((err) => {
+        console.warn('[Audio] Failed to load clip ' + key + ':', err);
         loadingAudioKeys.delete(key);
       });
+  }
+
+  function stopVoiceChannel(voiceChannel) {
+    if (!audioCtx || !voiceChannel || !activeVoices[voiceChannel]) return;
+    const now = audioCtx.currentTime;
+    const v = activeVoices[voiceChannel];
+    try {
+      v.gain.gain.cancelScheduledValues(now);
+      v.gain.gain.setValueAtTime(Math.max(0.0001, v.gain.gain.value), now);
+      v.gain.gain.linearRampToValueAtTime(0.0001, now + 0.015);
+      v.src.stop(now + 0.02);
+    } catch (_) {}
+    activeVoices[voiceChannel] = null;
   }
 
   function playTrimmedBuffer(key, volume, maxDuration, fadeOutSec, voiceChannel, sourceX) {
@@ -82,21 +97,21 @@
     if (!entry || !entry.buffer || !audioCtx) return false;
     const now = audioCtx.currentTime;
 
-    // Choke previous voice on the same channel with a fast 20ms crossfade to prevent muddy overlap
+    // Choke previous voice on the same channel with a snappy 15ms crossfade to eliminate muddy overlap
     if (voiceChannel && activeVoices[voiceChannel]) {
       const prev = activeVoices[voiceChannel];
       try {
         prev.gain.gain.cancelScheduledValues(now);
         prev.gain.gain.setValueAtTime(Math.max(0.0001, prev.gain.gain.value), now);
-        prev.gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.02);
-        prev.src.stop(now + 0.025);
+        prev.gain.gain.linearRampToValueAtTime(0.0001, now + 0.015);
+        prev.src.stop(now + 0.02);
       } catch (_) {}
       activeVoices[voiceChannel] = null;
     }
 
     const availableDur = Math.max(0.05, entry.buffer.duration - entry.onset);
     const playDur = Math.min(maxDuration, availableDur);
-    const fadeStart = now + Math.max(0.02, playDur - fadeOutSec);
+    const fadeStart = now + Math.max(0.01, playDur - fadeOutSec);
 
     const src = audioCtx.createBufferSource();
     src.buffer = entry.buffer;
@@ -108,6 +123,8 @@
     src.connect(g);
     routeNode(g, sourceX);
     src.start(now, entry.onset, playDur);
+    // Explicit hard stop guarantee so sound NEVER bleeds or hangs
+    src.stop(now + playDur + 0.02);
 
     if (voiceChannel) {
       const voiceObj = { src, gain: g };
@@ -133,12 +150,26 @@
         bgmMasterGain = audioCtx.createGain();
         bgmMasterGain.gain.setValueAtTime(isAudioMuted ? 0 : 0.12, audioCtx.currentTime);
         bgmMasterGain.connect(audioCtx.destination);
+
+        // Pre-allocate shared white noise buffer for crisp procedural transients
+        const noiseLen = Math.floor(audioCtx.sampleRate * 0.8);
+        sharedNoiseBuffer = audioCtx.createBuffer(1, noiseLen, audioCtx.sampleRate);
+        const nd = sharedNoiseBuffer.getChannelData(0);
+        for (let i = 0; i < noiseLen; i++) {
+          nd[i] = Math.random() * 2 - 1;
+        }
       }
     }
     if (audioCtx) {
+      // Resident Evil & Authentic Tactical Audio Suite Preload
       preloadAudioClip('pistol_matilda', 'audio/matilda-gun-sound-effect.mp3');
       preloadAudioClip('gun_m19', 'audio/m19-gun-sound-effect.mp3');
       preloadAudioClip('ui_select', 'audio/residentevil2-select.mp3');
+      preloadAudioClip('pistol_tactical', 'audio/gunshot_pistol.wav');
+      preloadAudioClip('shotgun_heavy', 'audio/gunshot_shotgun.wav');
+      preloadAudioClip('rifle_punchy', 'audio/gunshot_rifle.wav');
+      preloadAudioClip('zombie_growl_feral', 'audio/zombie_growl.wav');
+      preloadAudioClip('zombie_snarl_attack', 'audio/zombie_attack.wav');
     }
     if (audioCtx && audioCtx.state === 'suspended') {
       audioCtx.resume();
@@ -288,7 +319,10 @@
         return;
       } else if (type === 'pistol') {
         const isEnemyShot = sourceX !== null && sourceX !== undefined;
-        if (playTrimmedBuffer('pistol_matilda', isEnemyShot ? 0.45 : 0.68, 0.24, 0.08, isEnemyShot ? 'enemy_gun' : 'player_gun', sourceX)) {
+        if (playTrimmedBuffer('pistol_matilda', isEnemyShot ? 0.45 : 0.72, 0.22, 0.05, isEnemyShot ? 'enemy_gun' : 'player_gun', sourceX)) {
+          return;
+        }
+        if (playTrimmedBuffer('pistol_tactical', isEnemyShot ? 0.45 : 0.70, 0.20, 0.05, isEnemyShot ? 'enemy_gun' : 'player_gun', sourceX)) {
           return;
         }
         const osc = audioCtx.createOscillator();
@@ -303,32 +337,22 @@
         osc.start(now);
         osc.stop(now + 0.12);
 
-        // Crack transient
-        const len = Math.floor(audioCtx.sampleRate * 0.025);
-        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-        const d = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.008));
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buf;
-        const nGain = audioCtx.createGain();
-        nGain.gain.setValueAtTime(0.24, now);
-        noise.connect(nGain);
-        routeNode(nGain, sourceX);
-        noise.start(now);
+        if (sharedNoiseBuffer) {
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = sharedNoiseBuffer;
+          const nGain = audioCtx.createGain();
+          nGain.gain.setValueAtTime(0.24, now);
+          nGain.gain.exponentialRampToValueAtTime(0.01, now + 0.03);
+          noise.connect(nGain);
+          routeNode(nGain, sourceX);
+          noise.start(now);
+          noise.stop(now + 0.03);
+        }
       } else if (type === 'shotgun') {
-        if (playTrimmedBuffer('gun_m19', 0.72, 0.42, 0.12, 'player_gun', sourceX)) {
-          // Add heavy sub-bass foundation
-          const sub = audioCtx.createOscillator();
-          const subG = audioCtx.createGain();
-          sub.type = 'sine';
-          sub.frequency.setValueAtTime(130, now);
-          sub.frequency.exponentialRampToValueAtTime(30, now + 0.28);
-          subG.gain.setValueAtTime(0.55, now);
-          subG.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
-          sub.connect(subG);
-          routeNode(subG, sourceX);
-          sub.start(now);
-          sub.stop(now + 0.28);
+        if (playTrimmedBuffer('shotgun_heavy', 0.88, 0.46, 0.10, 'player_gun', sourceX)) {
+          return;
+        }
+        if (playTrimmedBuffer('gun_m19', 0.80, 0.42, 0.10, 'player_gun', sourceX)) {
           return;
         }
         // Sub-bass heavy boom
@@ -344,38 +368,21 @@
         osc.start(now);
         osc.stop(now + 0.28);
 
-        // Wide explosive blast
-        const len = Math.floor(audioCtx.sampleRate * 0.25);
-        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-        const d = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.065));
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buf;
-        const nGain = audioCtx.createGain();
-        nGain.gain.setValueAtTime(0.68, now);
-        noise.connect(nGain);
-        routeNode(nGain, sourceX);
-        noise.start(now);
-
-        // Slide racking clack at 0.16s
-        setTimeout(() => {
-          if (!audioCtx || isAudioMuted) return;
-          try {
-            const t = audioCtx.currentTime;
-            const clack = audioCtx.createOscillator();
-            const cGain = audioCtx.createGain();
-            clack.type = 'square';
-            clack.frequency.setValueAtTime(1200, t);
-            clack.frequency.setValueAtTime(800, t + 0.02);
-            cGain.gain.setValueAtTime(0.18, t);
-            cGain.gain.exponentialRampToValueAtTime(0.01, t + 0.05);
-            clack.connect(cGain);
-            routeNode(cGain, sourceX);
-            clack.start(t);
-            clack.stop(t + 0.05);
-          } catch (_) {}
-        }, 160);
+        if (sharedNoiseBuffer) {
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = sharedNoiseBuffer;
+          const nGain = audioCtx.createGain();
+          nGain.gain.setValueAtTime(0.60, now);
+          nGain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+          noise.connect(nGain);
+          routeNode(nGain, sourceX);
+          noise.start(now);
+          noise.stop(now + 0.22);
+        }
       } else if (type === 'smg') {
+        if (playTrimmedBuffer('rifle_punchy', 0.68, 0.11, 0.025, 'player_gun', sourceX)) {
+          return;
+        }
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'triangle';
@@ -388,17 +395,17 @@
         osc.start(now);
         osc.stop(now + 0.075);
 
-        const len = Math.floor(audioCtx.sampleRate * 0.035);
-        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-        const d = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.01));
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buf;
-        const nGain = audioCtx.createGain();
-        nGain.gain.setValueAtTime(0.18, now);
-        noise.connect(nGain);
-        routeNode(nGain, sourceX);
-        noise.start(now);
+        if (sharedNoiseBuffer) {
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = sharedNoiseBuffer;
+          const nGain = audioCtx.createGain();
+          nGain.gain.setValueAtTime(0.20, now);
+          nGain.gain.exponentialRampToValueAtTime(0.01, now + 0.04);
+          noise.connect(nGain);
+          routeNode(nGain, sourceX);
+          noise.start(now);
+          noise.stop(now + 0.04);
+        }
       } else if (type === 'melee_push') {
         // Heavy low-end impact whoosh
         const osc = audioCtx.createOscillator();
@@ -503,6 +510,9 @@
         osc.start(now);
         osc.stop(now + 0.14);
       } else if (type === 'player_bite') {
+        if (playTrimmedBuffer('zombie_snarl_attack', 0.85, 0.45, 0.10, 'creature_bite', sourceX)) {
+          return;
+        }
         // Sharp zombie bite chomp + flesh tear + female pain gasp
         const len = Math.floor(audioCtx.sampleRate * 0.16);
         const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
@@ -582,6 +592,9 @@
         osc.start(now);
         osc.stop(now + 0.75);
       } else if (type === 'zombie_growl' || type === 'growl_shambler') {
+        if (playTrimmedBuffer('zombie_growl_feral', 0.65, 0.85, 0.20, 'zombie_growl', sourceX)) {
+          return;
+        }
         // Classic slow guttural shambler groan
         const carrier = audioCtx.createOscillator();
         const mod = audioCtx.createOscillator();
@@ -1097,13 +1110,14 @@
 
   let readyCount = 0;
   const totalSheets = Object.keys(SHEET_MANIFEST).length;
+  const targetTotal = totalSheets * 2;
   let allAssetsReady = false;
 
-  function checkReady() {
+  function markReady(source) {
     readyCount++;
-    const percent = Math.min(100, Math.floor((readyCount / (totalSheets * 2)) * 100));
+    const percent = Math.min(100, Math.floor((readyCount / targetTotal) * 100));
     if (assetStatusEl) {
-      if (readyCount >= totalSheets * 2) {
+      if (readyCount >= targetTotal || allAssetsReady) {
         allAssetsReady = true;
         assetStatusEl.textContent = 'SYSTEM: ONLINE • 60 FPS';
         assetStatusEl.style.color = '#34d399';
@@ -1112,26 +1126,71 @@
         assetStatusEl.textContent = `SYNCING SENSORS (${percent}%)...`;
         assetStatusEl.style.color = '#fbbf24';
       }
-    } else if (readyCount >= totalSheets * 2) {
+    } else if (readyCount >= targetTotal) {
       allAssetsReady = true;
     }
   }
 
+  // Safety fallback timeout: if any network hiccup occurs, NEVER leave the player stuck at 50%
+  setTimeout(() => {
+    if (!allAssetsReady) {
+      console.warn('[Assets] Safety fallback timeout reached (2.0s). Forcing SYSTEM: ONLINE.');
+      allAssetsReady = true;
+      for (const k in sheets) {
+        if (!sheets[k].imgReady && sheets[k].img && sheets[k].img.naturalWidth > 0) {
+          sheets[k].imgReady = true;
+        }
+      }
+      if (assetStatusEl) {
+        assetStatusEl.textContent = 'SYSTEM: ONLINE • 60 FPS';
+        assetStatusEl.style.color = '#34d399';
+        assetStatusEl.style.borderColor = 'rgba(52, 211, 153, 0.4)';
+      }
+    }
+  }, 2000);
+
   for (const key of Object.keys(SHEET_MANIFEST)) {
-    const entry = { img: new Image(), sprites: {}, imgReady: false, jsonReady: false };
-    entry.img.onload = () => { entry.imgReady = true; checkReady(); };
+    const entry = { img: new Image(), sprites: {}, imgReady: false, jsonReady: false, _imgDone: false, _jsonDone: false };
+
+    const handleImgDone = (success) => {
+      if (entry._imgDone) return;
+      entry._imgDone = true;
+      entry.imgReady = success;
+      markReady('img:' + key);
+    };
+
+    entry.img.onload = () => handleImgDone(true);
+    entry.img.onerror = () => {
+      console.warn('[Assets] Image failed to load, continuing:', SHEET_MANIFEST[key].img);
+      handleImgDone(false);
+    };
     entry.img.src = SHEET_MANIFEST[key].img;
+    if (entry.img.complete && entry.img.naturalWidth > 0) {
+      handleImgDone(true);
+    }
 
     fetch(SHEET_MANIFEST[key].json)
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
       .then((data) => {
         if (data && Array.isArray(data.sprites)) {
           for (const s of data.sprites) entry.sprites[s.name] = s;
         }
         entry.jsonReady = true;
-        checkReady();
+        if (!entry._jsonDone) {
+          entry._jsonDone = true;
+          markReady('json:' + key);
+        }
       })
-      .catch(() => checkReady());
+      .catch((err) => {
+        console.warn('[Assets] JSON failed to load, continuing:', SHEET_MANIFEST[key].json, err);
+        if (!entry._jsonDone) {
+          entry._jsonDone = true;
+          markReady('json:' + key);
+        }
+      });
 
     sheets[key] = entry;
   }
@@ -1476,10 +1535,9 @@
     if (gameState.status === 'start_menu') {
       if (e.code === 'Enter' || e.code === 'Space') {
         e.preventDefault();
-        if (allAssetsReady) {
-          playSound('ui_select');
-          openBuffDraft();
-        }
+        allAssetsReady = true;
+        playSound('ui_select');
+        openBuffDraft();
       }
       return;
     }
@@ -1491,11 +1549,12 @@
       return;
     }
 
-    if (e.code === 'Digit1') switchWeapon(1);
-    if (e.code === 'Digit2') switchWeapon(2);
-    if (e.code === 'Digit3') switchWeapon(3);
+    if (e.code === 'Digit1') { stopVoiceChannel('player_gun'); switchWeapon(1); }
+    if (e.code === 'Digit2') { stopVoiceChannel('player_gun'); switchWeapon(2); }
+    if (e.code === 'Digit3') { stopVoiceChannel('player_gun'); switchWeapon(3); }
 
     if (e.code === 'KeyR') {
+      stopVoiceChannel('player_gun');
       if (gameState.status === 'game_over' || gameState.status === 'won') {
         resetCampaign();
         openBuffDraft();
@@ -1548,10 +1607,9 @@
     initAudio();
     if (e.button === 0) {
       if (gameState.status === 'start_menu') {
-        if (allAssetsReady) {
-          playSound('ui_select');
-          openBuffDraft();
-        }
+        allAssetsReady = true;
+        playSound('ui_select');
+        openBuffDraft();
         return;
       }
       if (gameState.status === 'buff_draft') {
@@ -1581,7 +1639,10 @@
   });
 
   window.addEventListener('mouseup', (e) => {
-    if (e.button === 0) mouse.isDown = false;
+    if (e.button === 0) {
+      mouse.isDown = false;
+      stopVoiceChannel('player_gun');
+    }
   });
 
   // ==========================================
@@ -3496,8 +3557,8 @@
       ctx.fillText('Đạn Khan Hiếm • Nhặt Scrap & Thuốc Súng Bấm [C] Chế Đạn (Tối đa 3 lần/màn)', V_WIDTH / 2, 138);
       ctx.fillText('WASD: Di chuyển | Space: Lăn né (35 Stamina) | Chuột Trái: Bắn | 1/2/3: Đổi súng', V_WIDTH / 2, 156);
 
-      const percent = Math.min(100, Math.floor((readyCount / (totalSheets * 2)) * 100));
-      if (!allAssetsReady) {
+      const percent = Math.min(100, Math.floor((readyCount / targetTotal) * 100));
+      if (!allAssetsReady && percent < 100) {
         ctx.fillStyle = '#64748b';
         ctx.fillRect(V_WIDTH / 2 - 120, 180, 240, 38);
         ctx.strokeStyle = '#475569';
@@ -3511,7 +3572,7 @@
         ctx.fillText(`ĐANG TẢI DỮ LIỆU GAME (${percent}%)...`, V_WIDTH / 2, 198);
         ctx.font = '7.5px monospace';
         ctx.fillStyle = '#94a3b8';
-        ctx.fillText('Vui lòng đợi vài giây để nạp xong hình ảnh...', V_WIDTH / 2, 226);
+        ctx.fillText('Bấm [ENTER] hoặc Click để bắt đầu ngay', V_WIDTH / 2, 226);
       } else {
         ctx.fillStyle = '#e11d48';
         ctx.fillRect(V_WIDTH / 2 - 110, 182, 220, 36);

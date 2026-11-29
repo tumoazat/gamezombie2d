@@ -174,7 +174,9 @@ LightingData.asset     binary
 web/**/*.png           -filter -diff -merge binary
 web/**/*.jpg           -filter -diff -merge binary
 web/**/*.mp3           -filter -diff -merge binary
+web/**/*.wav           -filter -diff -merge binary
 public/**/*.png        -filter -diff -merge binary
 public/**/*.jpg        -filter -diff -merge binary
 public/**/*.mp3        -filter -diff -merge binary
+public/**/*.wav        -filter -diff -merge binary
 Assets/Audio/*.mp3      -filter -diff -merge binary
