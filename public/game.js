@@ -40,6 +40,7 @@
   let bgmFilter = null;
   let bgmPulseTimer = null;
   let isBgmRunning = false;
+  let sharedNoiseBuffer = null;
   const loadedAudioBuffers = {};
   const loadingAudioKeys = new Set();
   const activeVoices = {};
@@ -62,7 +63,7 @@
     loadingAudioKeys.add(key);
     fetch(url)
       .then(res => {
-        if (!res.ok) throw new Error('Audio not found');
+        if (!res.ok) throw new Error('Audio not found: ' + url);
         return res.arrayBuffer();
       })
       .then(buf => audioCtx.decodeAudioData(buf))
@@ -72,9 +73,23 @@
           onset: findAudioOnsetSeconds(decoded)
         };
       })
-      .catch(() => {
+      .catch((err) => {
+        console.warn('[Audio] Failed to load clip ' + key + ':', err);
         loadingAudioKeys.delete(key);
       });
+  }
+
+  function stopVoiceChannel(voiceChannel) {
+    if (!audioCtx || !voiceChannel || !activeVoices[voiceChannel]) return;
+    const now = audioCtx.currentTime;
+    const v = activeVoices[voiceChannel];
+    try {
+      v.gain.gain.cancelScheduledValues(now);
+      v.gain.gain.setValueAtTime(Math.max(0.0001, v.gain.gain.value), now);
+      v.gain.gain.linearRampToValueAtTime(0.0001, now + 0.015);
+      v.src.stop(now + 0.02);
+    } catch (_) {}
+    activeVoices[voiceChannel] = null;
   }
 
   function playTrimmedBuffer(key, volume, maxDuration, fadeOutSec, voiceChannel, sourceX) {
@@ -82,21 +97,21 @@
     if (!entry || !entry.buffer || !audioCtx) return false;
     const now = audioCtx.currentTime;
 
-    // Choke previous voice on the same channel with a fast 20ms crossfade to prevent muddy overlap
+    // Choke previous voice on the same channel with a snappy 15ms crossfade to eliminate muddy overlap
     if (voiceChannel && activeVoices[voiceChannel]) {
       const prev = activeVoices[voiceChannel];
       try {
         prev.gain.gain.cancelScheduledValues(now);
         prev.gain.gain.setValueAtTime(Math.max(0.0001, prev.gain.gain.value), now);
-        prev.gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.02);
-        prev.src.stop(now + 0.025);
+        prev.gain.gain.linearRampToValueAtTime(0.0001, now + 0.015);
+        prev.src.stop(now + 0.02);
       } catch (_) {}
       activeVoices[voiceChannel] = null;
     }
 
     const availableDur = Math.max(0.05, entry.buffer.duration - entry.onset);
     const playDur = Math.min(maxDuration, availableDur);
-    const fadeStart = now + Math.max(0.02, playDur - fadeOutSec);
+    const fadeStart = now + Math.max(0.01, playDur - fadeOutSec);
 
     const src = audioCtx.createBufferSource();
     src.buffer = entry.buffer;
@@ -108,6 +123,8 @@
     src.connect(g);
     routeNode(g, sourceX);
     src.start(now, entry.onset, playDur);
+    // Explicit hard stop guarantee so sound NEVER bleeds or hangs
+    src.stop(now + playDur + 0.02);
 
     if (voiceChannel) {
       const voiceObj = { src, gain: g };
@@ -133,12 +150,26 @@
         bgmMasterGain = audioCtx.createGain();
         bgmMasterGain.gain.setValueAtTime(isAudioMuted ? 0 : 0.12, audioCtx.currentTime);
         bgmMasterGain.connect(audioCtx.destination);
+
+        // Pre-allocate shared white noise buffer for crisp procedural transients
+        const noiseLen = Math.floor(audioCtx.sampleRate * 0.8);
+        sharedNoiseBuffer = audioCtx.createBuffer(1, noiseLen, audioCtx.sampleRate);
+        const nd = sharedNoiseBuffer.getChannelData(0);
+        for (let i = 0; i < noiseLen; i++) {
+          nd[i] = Math.random() * 2 - 1;
+        }
       }
     }
     if (audioCtx) {
+      // Resident Evil & Authentic Tactical Audio Suite Preload
       preloadAudioClip('pistol_matilda', 'audio/matilda-gun-sound-effect.mp3');
       preloadAudioClip('gun_m19', 'audio/m19-gun-sound-effect.mp3');
       preloadAudioClip('ui_select', 'audio/residentevil2-select.mp3');
+      preloadAudioClip('pistol_tactical', 'audio/gunshot_pistol.wav');
+      preloadAudioClip('shotgun_heavy', 'audio/gunshot_shotgun.wav');
+      preloadAudioClip('rifle_punchy', 'audio/gunshot_rifle.wav');
+      preloadAudioClip('zombie_growl_feral', 'audio/zombie_growl.wav');
+      preloadAudioClip('zombie_snarl_attack', 'audio/zombie_attack.wav');
     }
     if (audioCtx && audioCtx.state === 'suspended') {
       audioCtx.resume();
@@ -168,10 +199,12 @@
   function updateAudioToggleButton() {
     const btn = document.getElementById('btn-audio-toggle');
     if (btn) {
-      btn.textContent = isAudioMuted ? '🔇 Âm Thanh: TẮT' : '🔊 Âm Thanh: BẬT';
-      btn.style.background = isAudioMuted ? '#451a1a' : '#1e293b';
-      btn.style.color = isAudioMuted ? '#f87171' : '#38bdf8';
-      btn.style.borderColor = isAudioMuted ? '#ef4444' : '#334155';
+      btn.innerHTML = isAudioMuted
+        ? '<span>🔇</span> <span>ÂM THANH: TẮT</span>'
+        : '<span>🔊</span> <span>ÂM THANH: BẬT</span>';
+      btn.style.background = isAudioMuted ? 'rgba(239, 68, 68, 0.15)' : 'var(--bg-panel-elevated)';
+      btn.style.color = isAudioMuted ? '#f87171' : 'var(--text-sub)';
+      btn.style.borderColor = isAudioMuted ? 'rgba(239, 68, 68, 0.5)' : 'var(--border-subtle)';
     }
   }
   window.toggleAudioFromUI = function() {
@@ -286,7 +319,10 @@
         return;
       } else if (type === 'pistol') {
         const isEnemyShot = sourceX !== null && sourceX !== undefined;
-        if (playTrimmedBuffer('pistol_matilda', isEnemyShot ? 0.45 : 0.68, 0.24, 0.08, isEnemyShot ? 'enemy_gun' : 'player_gun', sourceX)) {
+        if (playTrimmedBuffer('pistol_matilda', isEnemyShot ? 0.45 : 0.72, 0.22, 0.05, isEnemyShot ? 'enemy_gun' : 'player_gun', sourceX)) {
+          return;
+        }
+        if (playTrimmedBuffer('pistol_tactical', isEnemyShot ? 0.45 : 0.70, 0.20, 0.05, isEnemyShot ? 'enemy_gun' : 'player_gun', sourceX)) {
           return;
         }
         const osc = audioCtx.createOscillator();
@@ -301,32 +337,22 @@
         osc.start(now);
         osc.stop(now + 0.12);
 
-        // Crack transient
-        const len = Math.floor(audioCtx.sampleRate * 0.025);
-        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-        const d = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.008));
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buf;
-        const nGain = audioCtx.createGain();
-        nGain.gain.setValueAtTime(0.24, now);
-        noise.connect(nGain);
-        routeNode(nGain, sourceX);
-        noise.start(now);
+        if (sharedNoiseBuffer) {
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = sharedNoiseBuffer;
+          const nGain = audioCtx.createGain();
+          nGain.gain.setValueAtTime(0.24, now);
+          nGain.gain.exponentialRampToValueAtTime(0.01, now + 0.03);
+          noise.connect(nGain);
+          routeNode(nGain, sourceX);
+          noise.start(now);
+          noise.stop(now + 0.03);
+        }
       } else if (type === 'shotgun') {
-        if (playTrimmedBuffer('gun_m19', 0.72, 0.42, 0.12, 'player_gun', sourceX)) {
-          // Add heavy sub-bass foundation
-          const sub = audioCtx.createOscillator();
-          const subG = audioCtx.createGain();
-          sub.type = 'sine';
-          sub.frequency.setValueAtTime(130, now);
-          sub.frequency.exponentialRampToValueAtTime(30, now + 0.28);
-          subG.gain.setValueAtTime(0.55, now);
-          subG.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
-          sub.connect(subG);
-          routeNode(subG, sourceX);
-          sub.start(now);
-          sub.stop(now + 0.28);
+        if (playTrimmedBuffer('shotgun_heavy', 0.88, 0.46, 0.10, 'player_gun', sourceX)) {
+          return;
+        }
+        if (playTrimmedBuffer('gun_m19', 0.80, 0.42, 0.10, 'player_gun', sourceX)) {
           return;
         }
         // Sub-bass heavy boom
@@ -342,38 +368,21 @@
         osc.start(now);
         osc.stop(now + 0.28);
 
-        // Wide explosive blast
-        const len = Math.floor(audioCtx.sampleRate * 0.25);
-        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-        const d = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.065));
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buf;
-        const nGain = audioCtx.createGain();
-        nGain.gain.setValueAtTime(0.68, now);
-        noise.connect(nGain);
-        routeNode(nGain, sourceX);
-        noise.start(now);
-
-        // Slide racking clack at 0.16s
-        setTimeout(() => {
-          if (!audioCtx || isAudioMuted) return;
-          try {
-            const t = audioCtx.currentTime;
-            const clack = audioCtx.createOscillator();
-            const cGain = audioCtx.createGain();
-            clack.type = 'square';
-            clack.frequency.setValueAtTime(1200, t);
-            clack.frequency.setValueAtTime(800, t + 0.02);
-            cGain.gain.setValueAtTime(0.18, t);
-            cGain.gain.exponentialRampToValueAtTime(0.01, t + 0.05);
-            clack.connect(cGain);
-            routeNode(cGain, sourceX);
-            clack.start(t);
-            clack.stop(t + 0.05);
-          } catch (_) {}
-        }, 160);
+        if (sharedNoiseBuffer) {
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = sharedNoiseBuffer;
+          const nGain = audioCtx.createGain();
+          nGain.gain.setValueAtTime(0.60, now);
+          nGain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+          noise.connect(nGain);
+          routeNode(nGain, sourceX);
+          noise.start(now);
+          noise.stop(now + 0.22);
+        }
       } else if (type === 'smg') {
+        if (playTrimmedBuffer('rifle_punchy', 0.68, 0.11, 0.025, 'player_gun', sourceX)) {
+          return;
+        }
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'triangle';
@@ -386,17 +395,17 @@
         osc.start(now);
         osc.stop(now + 0.075);
 
-        const len = Math.floor(audioCtx.sampleRate * 0.035);
-        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-        const d = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.01));
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buf;
-        const nGain = audioCtx.createGain();
-        nGain.gain.setValueAtTime(0.18, now);
-        noise.connect(nGain);
-        routeNode(nGain, sourceX);
-        noise.start(now);
+        if (sharedNoiseBuffer) {
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = sharedNoiseBuffer;
+          const nGain = audioCtx.createGain();
+          nGain.gain.setValueAtTime(0.20, now);
+          nGain.gain.exponentialRampToValueAtTime(0.01, now + 0.04);
+          noise.connect(nGain);
+          routeNode(nGain, sourceX);
+          noise.start(now);
+          noise.stop(now + 0.04);
+        }
       } else if (type === 'melee_push') {
         // Heavy low-end impact whoosh
         const osc = audioCtx.createOscillator();
@@ -501,6 +510,9 @@
         osc.start(now);
         osc.stop(now + 0.14);
       } else if (type === 'player_bite') {
+        if (playTrimmedBuffer('zombie_snarl_attack', 0.85, 0.45, 0.10, 'creature_bite', sourceX)) {
+          return;
+        }
         // Sharp zombie bite chomp + flesh tear + female pain gasp
         const len = Math.floor(audioCtx.sampleRate * 0.16);
         const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
@@ -580,6 +592,9 @@
         osc.start(now);
         osc.stop(now + 0.75);
       } else if (type === 'zombie_growl' || type === 'growl_shambler') {
+        if (playTrimmedBuffer('zombie_growl_feral', 0.65, 0.85, 0.20, 'zombie_growl', sourceX)) {
+          return;
+        }
         // Classic slow guttural shambler groan
         const carrier = audioCtx.createOscillator();
         const mod = audioCtx.createOscillator();
@@ -1073,76 +1088,94 @@
   }
 
   // ==========================================
-  // 2. SPRITESHEET & METADATA LOADER
+  // 2. EMBEDDED SPRITE ATLAS & INSTANT IMAGE LOADER
   // ==========================================
-  const sheets = {};
-  const SHEET_MANIFEST = {
-    player: { img: 'assets/Characters/Player/player_spritesheet.png', json: 'assets/Characters/Player/player_spritesheet.json' },
-    zombies: { img: 'assets/Characters/Zombies/zombies_spritesheet.png', json: 'assets/Characters/Zombies/zombies_spritesheet.json' },
-    mutants: { img: 'assets/Characters/Zombies/phase4_mutated_zombies_spritesheet.png', json: 'assets/Characters/Zombies/phase4_mutated_zombies_spritesheet.json' },
-    soldier: { img: 'assets/Characters/CleanupForce/cleanup_soldier_spritesheet.png', json: 'assets/Characters/CleanupForce/cleanup_soldier_spritesheet.json' },
-    boss: { img: 'assets/Characters/Boss/boss_giant_spritesheet.png', json: 'assets/Characters/Boss/boss_giant_spritesheet.json' },
-    bossHud: { img: 'assets/VFX/boss_telegraph_hud_spritesheet.png', json: 'assets/VFX/boss_telegraph_hud_spritesheet.json' },
-    vfx: { img: 'assets/VFX/combat_vfx_spritesheet.png', json: 'assets/VFX/combat_vfx_spritesheet.json' },
-    hazards: { img: 'assets/VFX/phase4_hazards_spritesheet.png', json: 'assets/VFX/phase4_hazards_spritesheet.json' },
-    tiles: { img: 'assets/Environment/Tiles/environment_tiles_sheet.png', json: 'assets/Environment/Tiles/environment_tiles_sheet.json' },
-    props: { img: 'assets/Environment/Props/environment_props_sheet.png', json: 'assets/Environment/Props/environment_props_sheet.json' },
-    outpost: { img: 'assets/Outpost/phase4_outpost_loot_spritesheet.png', json: 'assets/Outpost/phase4_outpost_loot_spritesheet.json' },
-    gate: { img: 'assets/Environment/final_escape_gate_ui_spritesheet.png', json: 'assets/Environment/final_escape_gate_ui_spritesheet.json' },
-    weapons: { img: 'assets/Weapons/weapons_spritesheet.png', json: 'assets/Weapons/weapons_spritesheet.json' },
-    hud: { img: 'assets/UI/hud_ui_spritesheet.png', json: 'assets/UI/hud_ui_spritesheet.json' }
+  const EMBEDDED_SPRITES = {"player":{"Player_Idle_Down":{"x":0,"y":480,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Idle_Side":{"x":96,"y":480,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Idle_Up":{"x":192,"y":480,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Idle_ThreeQuarter":{"x":288,"y":480,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Empty_0":{"x":384,"y":480,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Run_Down_0":{"x":0,"y":384,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Run_Down_1":{"x":96,"y":384,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Run_Down_2":{"x":192,"y":384,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Run_Down_3":{"x":288,"y":384,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Empty_1":{"x":384,"y":384,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Run_Side_0":{"x":0,"y":288,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Run_Side_1":{"x":96,"y":288,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Run_Side_2":{"x":192,"y":288,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Run_Side_3":{"x":288,"y":288,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Empty_2":{"x":384,"y":288,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Run_Up_0":{"x":0,"y":192,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Run_Up_1":{"x":96,"y":192,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Run_Up_2":{"x":192,"y":192,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Run_Up_3":{"x":288,"y":192,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Empty_3":{"x":384,"y":192,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Shoot_Side_0":{"x":0,"y":96,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Shoot_Side_1":{"x":96,"y":96,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Shoot_Side_2":{"x":192,"y":96,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Shoot_Side_3":{"x":288,"y":96,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Empty_4":{"x":384,"y":96,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Dodge_0":{"x":0,"y":0,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Dodge_1":{"x":96,"y":0,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Dodge_2":{"x":192,"y":0,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Dodge_3":{"x":288,"y":0,"w":96,"h":96,"px":0.5,"py":0.08},"Player_Dodge_4":{"x":384,"y":0,"w":96,"h":96,"px":0.5,"py":0.08}},"zombies":{"Zombie_Shambler_Walk_0":{"x":0,"y":224,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Shambler_Walk_1":{"x":112,"y":224,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Shambler_Walk_2":{"x":224,"y":224,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Shambler_Walk_3":{"x":336,"y":224,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Shambler_Walk_4":{"x":448,"y":224,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Shambler_Walk_5":{"x":560,"y":224,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Shambler_Hurt_0":{"x":672,"y":224,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Shambler_Hurt_1":{"x":784,"y":224,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Shambler_Death_0":{"x":896,"y":224,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Shambler_Death_1":{"x":1008,"y":224,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Runner_Walk_0":{"x":0,"y":112,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Runner_Walk_1":{"x":112,"y":112,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Runner_Walk_2":{"x":224,"y":112,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Runner_Walk_3":{"x":336,"y":112,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Runner_Walk_4":{"x":448,"y":112,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Runner_Walk_5":{"x":560,"y":112,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Runner_Attack_0":{"x":672,"y":112,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Runner_Attack_1":{"x":784,"y":112,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Runner_Death_0":{"x":896,"y":112,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Runner_Death_1":{"x":1008,"y":112,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Tank_Walk_0":{"x":0,"y":0,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Tank_Walk_1":{"x":112,"y":0,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Tank_Walk_2":{"x":224,"y":0,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Tank_Walk_3":{"x":336,"y":0,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Tank_Walk_4":{"x":448,"y":0,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Tank_Walk_5":{"x":560,"y":0,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Tank_Attack_0":{"x":672,"y":0,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Tank_Attack_1":{"x":784,"y":0,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Tank_Death_0":{"x":896,"y":0,"w":112,"h":112,"px":0.5,"py":0.07},"Zombie_Tank_Death_1":{"x":1008,"y":0,"w":112,"h":112,"px":0.5,"py":0.07}},"mutants":{"Zombie_AcidSpitter_Walk_0":{"x":0,"y":112,"w":112,"h":112,"px":0.5,"py":0.08},"Zombie_AcidSpitter_Walk_1":{"x":112,"y":112,"w":112,"h":112,"px":0.5,"py":0.08},"Zombie_AcidSpitter_Walk_2":{"x":224,"y":112,"w":112,"h":112,"px":0.5,"py":0.08},"Zombie_AcidSpitter_Attack_0":{"x":336,"y":112,"w":112,"h":112,"px":0.5,"py":0.08},"Zombie_AcidSpitter_Attack_1":{"x":448,"y":112,"w":112,"h":112,"px":0.5,"py":0.08},"Zombie_AcidSpitter_Death_0":{"x":560,"y":112,"w":112,"h":112,"px":0.5,"py":0.08},"Zombie_ArmoredJuggernaut_Walk_0":{"x":0,"y":0,"w":112,"h":112,"px":0.5,"py":0.08},"Zombie_ArmoredJuggernaut_Walk_1":{"x":112,"y":0,"w":112,"h":112,"px":0.5,"py":0.08},"Zombie_ArmoredJuggernaut_Walk_2":{"x":224,"y":0,"w":112,"h":112,"px":0.5,"py":0.08},"Zombie_ArmoredJuggernaut_Attack_0":{"x":336,"y":0,"w":112,"h":112,"px":0.5,"py":0.08},"Zombie_ArmoredJuggernaut_Attack_1":{"x":448,"y":0,"w":112,"h":112,"px":0.5,"py":0.08},"Zombie_ArmoredJuggernaut_Death_0":{"x":560,"y":0,"w":112,"h":112,"px":0.5,"py":0.08}},"soldier":{"Soldier_Walk_0":{"x":0,"y":128,"w":64,"h":64,"px":0.5,"py":0.09},"Soldier_Walk_1":{"x":64,"y":128,"w":64,"h":64,"px":0.5,"py":0.09},"Soldier_Walk_2":{"x":128,"y":128,"w":64,"h":64,"px":0.5,"py":0.09},"Soldier_Walk_3":{"x":192,"y":128,"w":64,"h":64,"px":0.5,"py":0.09},"Soldier_Aim_0":{"x":0,"y":64,"w":64,"h":64,"px":0.5,"py":0.09},"Soldier_Aim_1":{"x":64,"y":64,"w":64,"h":64,"px":0.5,"py":0.09},"Soldier_Fire_0":{"x":128,"y":64,"w":64,"h":64,"px":0.5,"py":0.09},"Soldier_Fire_1":{"x":192,"y":64,"w":64,"h":64,"px":0.5,"py":0.09},"Soldier_Hurt_0":{"x":0,"y":0,"w":64,"h":64,"px":0.5,"py":0.09},"Soldier_Hurt_1":{"x":64,"y":0,"w":64,"h":64,"px":0.5,"py":0.09},"Soldier_Death_0":{"x":128,"y":0,"w":64,"h":64,"px":0.5,"py":0.09},"Soldier_Death_1":{"x":192,"y":0,"w":64,"h":64,"px":0.5,"py":0.09}},"boss":{"Boss_Idle_0":{"x":0,"y":0,"w":160,"h":160,"px":0.5,"py":0.08},"Boss_Idle_1":{"x":160,"y":0,"w":160,"h":160,"px":0.5,"py":0.08},"Boss_Slam_0":{"x":320,"y":0,"w":160,"h":160,"px":0.5,"py":0.08},"Boss_Slam_1":{"x":480,"y":0,"w":160,"h":160,"px":0.5,"py":0.08},"Boss_Sweep_0":{"x":640,"y":0,"w":160,"h":160,"px":0.5,"py":0.08},"Boss_Sweep_1":{"x":800,"y":0,"w":160,"h":160,"px":0.5,"py":0.08},"Boss_Enraged":{"x":960,"y":0,"w":160,"h":160,"px":0.5,"py":0.08},"Boss_Death":{"x":1120,"y":0,"w":160,"h":160,"px":0.5,"py":0.08}},"bossHud":{"Telegraph_Circle_GroundSlam":{"x":0,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Telegraph_Cone_ArmSweep":{"x":96,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Telegraph_WeakPoint_Marker":{"x":192,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Telegraph_Shockwave_Ring":{"x":288,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Boss_HUD_Frame":{"x":0,"y":0,"w":96,"h":96,"px":0.5,"py":0.5},"Boss_HUD_Fill":{"x":96,"y":0,"w":96,"h":96,"px":0.5,"py":0.5},"Boss_HUD_Phase2_Badge":{"x":192,"y":0,"w":96,"h":96,"px":0.5,"py":0.5},"Boss_HUD_WeakPoint_Icon":{"x":288,"y":0,"w":96,"h":96,"px":0.5,"py":0.5}},"vfx":{"VFX_Muzzle_Small":{"x":0,"y":64,"w":64,"h":64,"px":0.5,"py":0.5},"VFX_Muzzle_Medium":{"x":64,"y":64,"w":64,"h":64,"px":0.5,"py":0.5},"VFX_Muzzle_Large":{"x":128,"y":64,"w":64,"h":64,"px":0.5,"py":0.5},"VFX_Impact_0":{"x":192,"y":64,"w":64,"h":64,"px":0.5,"py":0.5},"VFX_Impact_1":{"x":256,"y":64,"w":64,"h":64,"px":0.5,"py":0.5},"VFX_Impact_2":{"x":320,"y":64,"w":64,"h":64,"px":0.5,"py":0.5},"VFX_Blood_0":{"x":0,"y":0,"w":64,"h":64,"px":0.5,"py":0.5},"VFX_Blood_1":{"x":64,"y":0,"w":64,"h":64,"px":0.5,"py":0.5},"VFX_Blood_2":{"x":128,"y":0,"w":64,"h":64,"px":0.5,"py":0.5},"VFX_Blood_Large":{"x":192,"y":0,"w":64,"h":64,"px":0.5,"py":0.5},"VFX_Explosion_0":{"x":256,"y":0,"w":64,"h":64,"px":0.5,"py":0.5},"VFX_Explosion_1":{"x":320,"y":0,"w":64,"h":64,"px":0.5,"py":0.5}},"hazards":{"Hazard_Acid_Pool_0":{"x":0,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Hazard_Acid_Pool_1":{"x":96,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Hazard_Fire_Pool_0":{"x":192,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Hazard_Fire_Pool_1":{"x":288,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Hazard_Toxic_Cloud_0":{"x":0,"y":0,"w":96,"h":96,"px":0.5,"py":0.5},"Hazard_Projectile_Acid":{"x":96,"y":0,"w":96,"h":96,"px":0.5,"py":0.5},"Hazard_Sparks_Burst":{"x":192,"y":0,"w":96,"h":96,"px":0.5,"py":0.5},"Hazard_Scorch_Decal":{"x":288,"y":0,"w":96,"h":96,"px":0.5,"py":0.5}},"tiles":{"Tile_Floor_Concrete_Clean":{"x":0,"y":96,"w":32,"h":32,"px":0.5,"py":0.5},"Tile_Floor_Metal_Grate":{"x":32,"y":96,"w":32,"h":32,"px":0.5,"py":0.5},"Tile_Floor_Cracked":{"x":64,"y":96,"w":32,"h":32,"px":0.5,"py":0.5},"Tile_Floor_Bloodstained":{"x":96,"y":96,"w":32,"h":32,"px":0.5,"py":0.5},"Tile_Floor_Asphalt":{"x":0,"y":64,"w":32,"h":32,"px":0.5,"py":0.5},"Tile_Floor_Hazard_Stripe":{"x":32,"y":64,"w":32,"h":32,"px":0.5,"py":0.5},"Tile_Floor_Reinforced_Slab":{"x":64,"y":64,"w":32,"h":32,"px":0.5,"py":0.5},"Tile_Floor_Dirt_Walkway":{"x":96,"y":64,"w":32,"h":32,"px":0.5,"py":0.5},"Tile_Wall_Concrete_Mid":{"x":0,"y":32,"w":32,"h":32,"px":0.5,"py":0.5},"Tile_Wall_Concrete_Top":{"x":32,"y":32,"w":32,"h":32,"px":0.5,"py":0.5},"Tile_Wall_Reinforced":{"x":64,"y":32,"w":32,"h":32,"px":0.5,"py":0.5},"Tile_Wall_Corner":{"x":96,"y":32,"w":32,"h":32,"px":0.5,"py":0.5},"Tile_Wall_BlastDoor_Left":{"x":0,"y":0,"w":32,"h":32,"px":0.5,"py":0.5},"Tile_Wall_BlastDoor_Right":{"x":32,"y":0,"w":32,"h":32,"px":0.5,"py":0.5},"Tile_Military_Fence_Mid":{"x":64,"y":0,"w":32,"h":32,"px":0.5,"py":0.5},"Tile_Military_Fence_Post":{"x":96,"y":0,"w":32,"h":32,"px":0.5,"py":0.5}},"props":{"Prop_WoodenCrate_Stack":{"x":0,"y":96,"w":96,"h":96,"px":0.5,"py":0.1},"Prop_Toxic_Barrel":{"x":96,"y":96,"w":96,"h":96,"px":0.5,"py":0.1},"Prop_Concrete_Rubble":{"x":192,"y":96,"w":96,"h":96,"px":0.5,"py":0.1},"Prop_Military_SupplyCrate":{"x":288,"y":96,"w":96,"h":96,"px":0.5,"py":0.1},"Prop_Ammo_Canister":{"x":0,"y":0,"w":96,"h":96,"px":0.5,"py":0.1},"Prop_Sandbag_Barricade":{"x":96,"y":0,"w":96,"h":96,"px":0.5,"py":0.1},"Prop_Concrete_Jersey_Barrier":{"x":192,"y":0,"w":96,"h":96,"px":0.5,"py":0.1},"Prop_Diesel_Generator":{"x":288,"y":0,"w":96,"h":96,"px":0.5,"py":0.1}},"outpost":{"Outpost_Scrap_Metal":{"x":0,"y":192,"w":96,"h":96,"px":0.5,"py":0.5},"Outpost_Gunpowder":{"x":96,"y":192,"w":96,"h":96,"px":0.5,"py":0.5},"Outpost_Medkit_Small":{"x":192,"y":192,"w":96,"h":96,"px":0.5,"py":0.5},"Outpost_Ammo_Crate":{"x":288,"y":192,"w":96,"h":96,"px":0.5,"py":0.5},"Outpost_Attachment_Suppressor":{"x":0,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Outpost_Attachment_Magazine":{"x":96,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Outpost_Attachment_RedDot":{"x":192,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Outpost_Attachment_Scope":{"x":288,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Outpost_Weapon_Rifle":{"x":0,"y":0,"w":96,"h":96,"px":0.5,"py":0.5},"Outpost_Workbench":{"x":96,"y":0,"w":96,"h":96,"px":0.5,"py":0.5},"Outpost_Military_Barricade":{"x":192,"y":0,"w":96,"h":96,"px":0.5,"py":0.5},"Outpost_Radar_Terminal":{"x":288,"y":0,"w":96,"h":96,"px":0.5,"py":0.5}},"gate":{"Extraction_Gate_Locked":{"x":0,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Extraction_Gate_Unlocked":{"x":96,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Keycard_Zone_Escape":{"x":192,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Objective_Banner_Frame":{"x":288,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Icon_Lock_Closed":{"x":0,"y":0,"w":96,"h":96,"px":0.5,"py":0.5},"Icon_Lock_Open":{"x":96,"y":0,"w":96,"h":96,"px":0.5,"py":0.5},"Badge_Victory_Extraction":{"x":192,"y":0,"w":96,"h":96,"px":0.5,"py":0.5},"Badge_Defeat_Skull":{"x":288,"y":0,"w":96,"h":96,"px":0.5,"py":0.5}},"weapons":{"Weapon_Pistol":{"x":0,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Weapon_Shotgun":{"x":96,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Weapon_SMG":{"x":192,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Weapon_Rifle":{"x":288,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Weapon_Heavy":{"x":384,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"Attachment_Suppressor":{"x":0,"y":0,"w":96,"h":96,"px":0.5,"py":0.5},"Attachment_Magazine":{"x":96,"y":0,"w":96,"h":96,"px":0.5,"py":0.5},"Attachment_Stock":{"x":192,"y":0,"w":96,"h":96,"px":0.5,"py":0.5},"Attachment_RedDot":{"x":288,"y":0,"w":96,"h":96,"px":0.5,"py":0.5},"Attachment_Scope":{"x":384,"y":0,"w":96,"h":96,"px":0.5,"py":0.5}},"hud":{"HUD_Icon_Health":{"x":0,"y":288,"w":96,"h":96,"px":0.5,"py":0.5},"HUD_Bar_Health":{"x":96,"y":288,"w":96,"h":96,"px":0.5,"py":0.5},"HUD_Icon_Ammo":{"x":192,"y":288,"w":96,"h":96,"px":0.5,"py":0.5},"HUD_Bar_Ammo":{"x":288,"y":288,"w":96,"h":96,"px":0.5,"py":0.5},"HUD_Icon_Reload":{"x":0,"y":192,"w":96,"h":96,"px":0.5,"py":0.5},"HUD_Icon_Dodge":{"x":96,"y":192,"w":96,"h":96,"px":0.5,"py":0.5},"HUD_Icon_Interact":{"x":192,"y":192,"w":96,"h":96,"px":0.5,"py":0.5},"HUD_QuickSlot_1":{"x":288,"y":192,"w":96,"h":96,"px":0.5,"py":0.5},"HUD_QuickSlot_2":{"x":0,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"HUD_QuickSlot_3":{"x":96,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"HUD_Radar_Frame":{"x":192,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"HUD_Crosshair_Default":{"x":288,"y":96,"w":96,"h":96,"px":0.5,"py":0.5},"HUD_Crosshair_Aim":{"x":0,"y":0,"w":96,"h":96,"px":0.5,"py":0.5},"HUD_Crosshair_Spread":{"x":96,"y":0,"w":96,"h":96,"px":0.5,"py":0.5},"HUD_Crosshair_Hit":{"x":192,"y":0,"w":96,"h":96,"px":0.5,"py":0.5},"HUD_Warning_Biohazard":{"x":288,"y":0,"w":96,"h":96,"px":0.5,"py":0.5}}};
+
+  const IMAGE_MANIFEST = {
+    player: 'assets/Characters/Player/player_spritesheet.png',
+    zombies: 'assets/Characters/Zombies/zombies_spritesheet.png',
+    mutants: 'assets/Characters/Zombies/phase4_mutated_zombies_spritesheet.png',
+    soldier: 'assets/Characters/CleanupForce/cleanup_soldier_spritesheet.png',
+    boss: 'assets/Characters/Boss/boss_giant_spritesheet.png',
+    bossHud: 'assets/VFX/boss_telegraph_hud_spritesheet.png',
+    vfx: 'assets/VFX/combat_vfx_spritesheet.png',
+    hazards: 'assets/VFX/phase4_hazards_spritesheet.png',
+    tiles: 'assets/Environment/Tiles/environment_tiles_sheet.png',
+    props: 'assets/Environment/Props/environment_props_sheet.png',
+    outpost: 'assets/Outpost/phase4_outpost_loot_spritesheet.png',
+    gate: 'assets/Environment/final_escape_gate_ui_spritesheet.png',
+    weapons: 'assets/Weapons/weapons_spritesheet.png',
+    hud: 'assets/UI/hud_ui_spritesheet.png'
   };
 
-  let readyCount = 0;
-  const totalSheets = Object.keys(SHEET_MANIFEST).length;
+  const sheets = {};
+  let loadedImagesCount = 0;
+  const totalImages = Object.keys(IMAGE_MANIFEST).length;
   let allAssetsReady = false;
 
-  function checkReady() {
-    readyCount++;
-    const percent = Math.min(100, Math.floor((readyCount / (totalSheets * 2)) * 100));
+  function onImageLoaded() {
+    loadedImagesCount++;
+    const percent = Math.min(100, Math.floor((loadedImagesCount / totalImages) * 100));
     if (assetStatusEl) {
-      if (readyCount >= totalSheets * 2) {
+      if (loadedImagesCount >= totalImages || allAssetsReady) {
         allAssetsReady = true;
-        assetStatusEl.textContent = '14/14 Sprites Ready • 60 FPS';
-        assetStatusEl.style.color = '#4ade80';
+        assetStatusEl.textContent = 'SYSTEM: ONLINE • 60 FPS';
+        assetStatusEl.style.color = '#34d399';
+        assetStatusEl.style.borderColor = 'rgba(52, 211, 153, 0.4)';
       } else {
-        assetStatusEl.textContent = `Loading (${percent}%)...`;
+        assetStatusEl.textContent = 'SYNCING SENSORS (' + percent + '%)...';
+        assetStatusEl.style.color = '#fbbf24';
       }
-    } else if (readyCount >= totalSheets * 2) {
+    } else if (loadedImagesCount >= totalImages) {
       allAssetsReady = true;
     }
   }
 
-  for (const key of Object.keys(SHEET_MANIFEST)) {
-    const entry = { img: new Image(), sprites: {}, imgReady: false, jsonReady: false };
-    entry.img.onload = () => { entry.imgReady = true; checkReady(); };
-    entry.img.src = SHEET_MANIFEST[key].img;
+  // Safety fallback timeout: unlock button after 1.2s regardless of network speed
+  setTimeout(() => {
+    allAssetsReady = true;
+    if (assetStatusEl) {
+      assetStatusEl.textContent = 'SYSTEM: ONLINE • 60 FPS';
+      assetStatusEl.style.color = '#34d399';
+      assetStatusEl.style.borderColor = 'rgba(52, 211, 153, 0.4)';
+    }
+  }, 1200);
 
-    fetch(SHEET_MANIFEST[key].json)
-      .then((r) => r.json())
-      .then((data) => {
-        if (data && Array.isArray(data.sprites)) {
-          for (const s of data.sprites) entry.sprites[s.name] = s;
-        }
-        entry.jsonReady = true;
-        checkReady();
-      })
-      .catch(() => checkReady());
-
-    sheets[key] = entry;
+  for (const key of Object.keys(IMAGE_MANIFEST)) {
+    const img = new Image();
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      onImageLoaded();
+    };
+    img.onload = finish;
+    img.onerror = () => {
+      console.warn('[Assets] Image fallback active for ' + key);
+      finish();
+    };
+    img.src = IMAGE_MANIFEST[key];
+    if (img.complete && img.naturalWidth > 0) {
+      finish();
+    }
+    sheets[key] = {
+      img,
+      sprites: EMBEDDED_SPRITES[key] || {}
+    };
   }
 
   function drawSprite(sheetKey, spriteName, x, y, scale = 1, flipX = false, alpha = 1, rotation = 0, centered = false) {
     const sheet = sheets[sheetKey];
-    if (!sheet || !sheet.imgReady || !sheet.jsonReady) return false;
+    if (!sheet) return false;
     const s = sheet.sprites[spriteName];
     if (!s) return false;
 
-    const sy = sheet.img.naturalHeight - s.y - s.height;
-    const dw = s.width * scale;
-    const dh = s.height * scale;
-    const px = centered ? 0.5 : (s.pivotX !== undefined ? s.pivotX : 0.5);
-    const py = centered ? 0.5 : (s.pivotY !== undefined ? s.pivotY : 0.1);
+    const img = sheet.img;
+    const dw = s.w * scale;
+    const dh = s.h * scale;
+    const px = centered ? 0.5 : (s.px !== undefined ? s.px : 0.5);
+    const py = centered ? 0.5 : (s.py !== undefined ? s.py : 0.1);
 
     ctx.save();
     if (alpha < 1) ctx.globalAlpha = Math.max(0, alpha);
@@ -1150,31 +1183,44 @@
     if (rotation !== 0) ctx.rotate(rotation);
     if (flipX) ctx.scale(-1, 1);
 
-    ctx.drawImage(
-      sheet.img,
-      s.x, sy, s.width, s.height,
-      -Math.round(dw * px),
-      -Math.round(dh * (1 - py)),
-      Math.round(dw),
-      Math.round(dh)
-    );
+    if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+      const sy = img.naturalHeight - s.y - s.h;
+      ctx.drawImage(
+        img,
+        s.x, sy, s.w, s.h,
+        -Math.round(dw * px),
+        -Math.round(dh * (1 - py)),
+        Math.round(dw),
+        Math.round(dh)
+      );
+    } else {
+      // Clean fallback silhouette so nothing is ever an invisible ghost
+      ctx.fillStyle = sheetKey === 'player' ? '#fb7185' : (sheetKey === 'boss' ? '#ef4444' : '#64748b');
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(6, Math.round(dw * 0.35)), 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.restore();
     return true;
   }
 
   function drawUiSprite(sheetKey, spriteName, x, y, w, h, alpha = 1) {
     const sheet = sheets[sheetKey];
-    if (!sheet || !sheet.imgReady || !sheet.jsonReady) return false;
+    if (!sheet) return false;
     const s = sheet.sprites[spriteName];
     if (!s) return false;
 
-    const sy = sheet.img.naturalHeight - s.y - s.height;
+    const img = sheet.img;
     ctx.save();
     if (alpha < 1) ctx.globalAlpha = Math.max(0, alpha);
-    ctx.drawImage(sheet.img, s.x, sy, s.width, s.height, Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+    if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+      const sy = img.naturalHeight - s.y - s.h;
+      ctx.drawImage(img, s.x, sy, s.w, s.h, Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+    }
     ctx.restore();
     return true;
   }
+
 
   // ==========================================
   // 3. CAMPAIGN: 3 FLOORS x 3 STAGES (9 MÀN CHƠI)
@@ -1472,10 +1518,9 @@
     if (gameState.status === 'start_menu') {
       if (e.code === 'Enter' || e.code === 'Space') {
         e.preventDefault();
-        if (allAssetsReady) {
-          playSound('ui_select');
-          openBuffDraft();
-        }
+        allAssetsReady = true;
+        playSound('ui_select');
+        openBuffDraft();
       }
       return;
     }
@@ -1487,11 +1532,12 @@
       return;
     }
 
-    if (e.code === 'Digit1') switchWeapon(1);
-    if (e.code === 'Digit2') switchWeapon(2);
-    if (e.code === 'Digit3') switchWeapon(3);
+    if (e.code === 'Digit1') { stopVoiceChannel('player_gun'); switchWeapon(1); }
+    if (e.code === 'Digit2') { stopVoiceChannel('player_gun'); switchWeapon(2); }
+    if (e.code === 'Digit3') { stopVoiceChannel('player_gun'); switchWeapon(3); }
 
     if (e.code === 'KeyR') {
+      stopVoiceChannel('player_gun');
       if (gameState.status === 'game_over' || gameState.status === 'won') {
         resetCampaign();
         openBuffDraft();
@@ -1544,10 +1590,9 @@
     initAudio();
     if (e.button === 0) {
       if (gameState.status === 'start_menu') {
-        if (allAssetsReady) {
-          playSound('ui_select');
-          openBuffDraft();
-        }
+        allAssetsReady = true;
+        playSound('ui_select');
+        openBuffDraft();
         return;
       }
       if (gameState.status === 'buff_draft') {
@@ -1577,7 +1622,10 @@
   });
 
   window.addEventListener('mouseup', (e) => {
-    if (e.button === 0) mouse.isDown = false;
+    if (e.button === 0) {
+      mouse.isDown = false;
+      stopVoiceChannel('player_gun');
+    }
   });
 
   // ==========================================
@@ -3077,29 +3125,37 @@
     ctx.fillRect(0, 0, WORLD_W, WORLD_H);
 
     const tileSheet = sheets.tiles;
-    if (tileSheet && tileSheet.imgReady && tileSheet.jsonReady) {
-      for (let tx = 0; tx < WORLD_W; tx += TILE_SIZE) {
-        for (let ty = 0; ty < WORLD_H; ty += TILE_SIZE) {
-          if (tx + TILE_SIZE < camera.x || tx > camera.x + V_WIDTH || ty + TILE_SIZE < camera.y || ty > camera.y + V_HEIGHT) continue;
-          const isBorder = tx === 0 || ty === 0 || tx >= WORLD_W - TILE_SIZE || ty >= WORLD_H - TILE_SIZE;
-          let tName = 'Tile_Floor_Concrete_Clean';
-          if (isBorder) {
-            tName = (tx === 0 || tx >= WORLD_W - TILE_SIZE) && (ty === 0 || ty >= WORLD_H - TILE_SIZE)
-              ? 'Tile_Wall_Corner'
-              : (ty === 0 ? 'Tile_Wall_Concrete_Top' : 'Tile_Wall_Reinforced');
-          } else {
-            const gx = tx / TILE_SIZE, gy = ty / TILE_SIZE;
-            if (gx === 14 || gx === 15) tName = (gy === 4 || gy === 15) ? 'Tile_Floor_Hazard_Stripe' : 'Tile_Floor_Metal_Grate';
-            else if (gy === 9 || gy === 10) tName = 'Tile_Floor_Asphalt';
-            else if (((gx * 7 + gy * 13) & 7) === 0) tName = 'Tile_Floor_Cracked';
-            else if (((gx * 11 + gy * 5) & 15) === 0) tName = 'Tile_Floor_Bloodstained';
-          }
+    const tileImg = tileSheet?.img;
+    const hasTileImg = tileImg && tileImg.naturalWidth > 0 && tileImg.naturalHeight > 0;
+    for (let tx = 0; tx < WORLD_W; tx += TILE_SIZE) {
+      for (let ty = 0; ty < WORLD_H; ty += TILE_SIZE) {
+        if (tx + TILE_SIZE < camera.x || tx > camera.x + V_WIDTH || ty + TILE_SIZE < camera.y || ty > camera.y + V_HEIGHT) continue;
+        const isBorder = tx === 0 || ty === 0 || tx >= WORLD_W - TILE_SIZE || ty >= WORLD_H - TILE_SIZE;
+        let tName = 'Tile_Floor_Concrete_Clean';
+        if (isBorder) {
+          tName = (tx === 0 || tx >= WORLD_W - TILE_SIZE) && (ty === 0 || ty >= WORLD_H - TILE_SIZE)
+            ? 'Tile_Wall_Corner'
+            : (ty === 0 ? 'Tile_Wall_Concrete_Top' : 'Tile_Wall_Reinforced');
+        } else {
+          const gx = tx / TILE_SIZE, gy = ty / TILE_SIZE;
+          if (gx === 14 || gx === 15) tName = (gy === 4 || gy === 15) ? 'Tile_Floor_Hazard_Stripe' : 'Tile_Floor_Metal_Grate';
+          else if (gy === 9 || gy === 10) tName = 'Tile_Floor_Asphalt';
+          else if (((gx * 7 + gy * 13) & 7) === 0) tName = 'Tile_Floor_Cracked';
+          else if (((gx * 11 + gy * 5) & 15) === 0) tName = 'Tile_Floor_Bloodstained';
+        }
+        if (hasTileImg) {
           const s = tileSheet.sprites[tName] || tileSheet.sprites['Tile_Floor_Concrete_Clean'];
           if (s) {
-            const sy = tileSheet.img.naturalHeight - s.y - s.height;
-            ctx.drawImage(tileSheet.img, s.x, sy, s.width, s.height, tx, ty, TILE_SIZE, TILE_SIZE);
+            const sy = tileImg.naturalHeight - s.y - s.h;
+            ctx.drawImage(tileImg, s.x, sy, s.w, s.h, tx, ty, TILE_SIZE, TILE_SIZE);
+            continue;
           }
         }
+        // Procedural tactile floor fallback
+        ctx.fillStyle = isBorder ? '#1e2436' : (((Math.floor(tx / TILE_SIZE) + Math.floor(ty / TILE_SIZE)) % 2 === 0) ? '#151924' : '#191e2b');
+        ctx.fillRect(tx, ty, TILE_SIZE, TILE_SIZE);
+        ctx.strokeStyle = '#232b3d';
+        ctx.strokeRect(tx, ty, TILE_SIZE, TILE_SIZE);
       }
     }
 
@@ -3492,8 +3548,8 @@
       ctx.fillText('Đạn Khan Hiếm • Nhặt Scrap & Thuốc Súng Bấm [C] Chế Đạn (Tối đa 3 lần/màn)', V_WIDTH / 2, 138);
       ctx.fillText('WASD: Di chuyển | Space: Lăn né (35 Stamina) | Chuột Trái: Bắn | 1/2/3: Đổi súng', V_WIDTH / 2, 156);
 
-      const percent = Math.min(100, Math.floor((readyCount / (totalSheets * 2)) * 100));
-      if (!allAssetsReady) {
+      const percent = Math.min(100, Math.floor((loadedImagesCount / totalImages) * 100));
+      if (!allAssetsReady && percent < 100) {
         ctx.fillStyle = '#64748b';
         ctx.fillRect(V_WIDTH / 2 - 120, 180, 240, 38);
         ctx.strokeStyle = '#475569';
@@ -3507,7 +3563,7 @@
         ctx.fillText(`ĐANG TẢI DỮ LIỆU GAME (${percent}%)...`, V_WIDTH / 2, 198);
         ctx.font = '7.5px monospace';
         ctx.fillStyle = '#94a3b8';
-        ctx.fillText('Vui lòng đợi vài giây để nạp xong hình ảnh...', V_WIDTH / 2, 226);
+        ctx.fillText('Bấm [ENTER] hoặc Click để bắt đầu ngay', V_WIDTH / 2, 226);
       } else {
         ctx.fillStyle = '#e11d48';
         ctx.fillRect(V_WIDTH / 2 - 110, 182, 220, 36);

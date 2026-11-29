@@ -3,108 +3,197 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Game Zombie 2D: Dark Anime Tactical Survival (Boss Movesets & Survival Crafting)</title>
+  <title>ZED-2D: Dark Anime Tactical Survival // Biohazard Protocol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-void: #050608;
+      --bg-panel: #0d1017;
+      --bg-panel-elevated: #141824;
+      --border-subtle: #1e2436;
+      --border-active: #384260;
+      --crimson-core: #e11d48;
+      --crimson-glow: rgba(225, 29, 72, 0.45);
+      --crimson-hover: #f43f5e;
+      --cyan-telemetry: #38bdf8;
+      --amber-hazard: #fbbf24;
+      --emerald-ready: #34d399;
+      --text-dim: #64748b;
+      --text-sub: #94a3b8;
+      --text-main: #f1f5f9;
+      --font-mono: 'JetBrains Mono', 'Share Tech Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       user-select: none;
+      -webkit-user-select: none;
     }
-    body {
-      background: #07080d;
-      color: #e2e8f0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.08) 0%, transparent 60%),
+        linear-gradient(rgba(13, 16, 23, 0.5) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(13, 16, 23, 0.5) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      color: var(--text-main);
+      font-family: var(--font-mono);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      overflow: hidden;
+      justify-content: space-between;
+      padding: 10px 16px;
     }
+
+    /* =========================================================
+       1. TOP COMMAND DECK (Tactical Operations Bar)
+       ========================================================= */
     #top-bar {
-      width: 960px;
+      width: 100%;
+      max-width: 1200px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
-      padding: 6px 12px;
-      background: linear-gradient(90deg, #111522 0%, #191d2e 100%);
-      border: 1px solid #2e364f;
-      border-radius: 6px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      padding: 8px 14px;
+      background: rgba(13, 16, 23, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      z-index: 20;
     }
-    .brand {
-      font-weight: 800;
-      font-size: 13px;
-      color: #fb7185;
-      letter-spacing: 0.5px;
+
+    .telemetry-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
       display: flex;
       align-items: center;
       gap: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--crimson-core);
+      text-transform: uppercase;
     }
-    .badge-fps {
-      background: #1e293b;
-      color: #38bdf8;
+
+    .status-beacon {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crimson-core);
+      box-shadow: 0 0 10px var(--crimson-core);
+      animation: pulse-beacon 1.8s infinite;
+    }
+
+    @keyframes pulse-beacon {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .telemetry-chip {
+      background: #090b10;
+      color: var(--cyan-telemetry);
       font-size: 11px;
-      padding: 2px 6px;
-      border-radius: 4px;
-      border: 1px solid #334155;
-      font-family: monospace;
-    }
-    .stage-buttons {
-      display: flex;
-      gap: 4px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .floor-group {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      background: #0d111c;
-      padding: 2px 5px;
-      border-radius: 4px;
-      border: 1px solid #242c40;
-    }
-    .floor-label {
-      font-size: 10.5px;
-      color: #94a3b8;
-      font-weight: 700;
-      margin-right: 2px;
-    }
-    .stage-btn {
-      background: #1e2436;
-      color: #cbd5e1;
-      border: 1px solid #334155;
-      padding: 3px 7px;
+      font-weight: 600;
+      padding: 3px 8px;
       border-radius: 3px;
+      border: 1px solid #1a2233;
+      letter-spacing: 0.04em;
+    }
+
+    .utility-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .action-btn {
+      background: var(--bg-panel-elevated);
+      color: var(--text-sub);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 10px;
+      border-radius: 3px;
+      font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       cursor: pointer;
-      transition: all 0.15s;
-      font-family: monospace;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
     }
-    .stage-btn:hover {
-      background: #334155;
-      color: #ffffff;
+
+    .action-btn:hover {
+      background: #1f2538;
+      color: var(--text-main);
+      border-color: var(--border-active);
     }
-    .stage-btn.active {
-      background: #e11d48;
-      border-color: #fb7185;
-      color: #ffffff;
-      box-shadow: 0 0 8px rgba(225, 29, 72, 0.5);
+
+    .action-btn.active {
+      background: rgba(225, 29, 72, 0.15);
+      border-color: var(--crimson-core);
+      color: #fff;
+      box-shadow: 0 0 10px var(--crimson-glow);
     }
+
+    .action-btn.dossier-btn {
+      background: rgba(225, 29, 72, 0.2);
+      border-color: var(--crimson-core);
+      color: #ffcad4;
+      font-weight: 800;
+    }
+
+    .action-btn.dossier-btn:hover {
+      background: var(--crimson-core);
+      color: #fff;
+    }
+
+    /* =========================================================
+       2. TACTICAL SCREEN BEZEL & CANVAS
+       ========================================================= */
+    #monitor-chassis {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      margin: 8px 0;
+    }
+
     #game-container {
       position: relative;
-      width: 960px;
-      height: 540px;
-      background: #0d0f17;
-      border: 2px solid #2e364f;
-      box-shadow: 0 0 35px rgba(0, 0, 0, 0.85), 0 0 18px rgba(225, 29, 72, 0.18);
-      border-radius: 6px;
+      aspect-ratio: 16 / 9;
+      height: 100%;
+      max-height: calc(100vh - 120px);
+      max-width: calc((100vh - 120px) * (16 / 9));
+      background: #090b10;
+      border: 2px solid #202738;
+      border-radius: 4px;
+      box-shadow:
+        0 0 0 1px #050608,
+        0 10px 40px rgba(0, 0, 0, 0.9),
+        0 0 25px rgba(225, 29, 72, 0.12);
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+
     canvas#gameCanvas {
       width: 100%;
       height: 100%;
@@ -113,74 +202,511 @@
       image-rendering: -webkit-crisp-edges;
       image-rendering: pixelated;
       image-rendering: crisp-edges;
-      background: #11141e;
-      cursor: none;
+      background: #0d0f17;
+      cursor: crosshair;
     }
-    #controls-hint {
-      margin-top: 8px;
-      font-size: 12px;
-      color: #8b98b8;
-      text-align: center;
-      line-height: 1.5;
+
+    /* Authentic CRT Scanline Simulation */
+    .crt-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+      background-size: 100% 3px, 6px 100%;
+      box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.7);
+      z-index: 6;
+      opacity: 0.85;
+      transition: opacity 0.2s ease;
     }
-    #controls-hint span {
-      display: inline-block;
-      background: #171c29;
-      color: #38bdf8;
-      padding: 1px 6px;
+
+    .crt-overlay.disabled {
+      opacity: 0;
+    }
+
+    /* Screen Bezel Decorative Screws */
+    .bezel-screw {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #252d40;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.8);
+      z-index: 7;
+    }
+    .screw-tl { top: 6px; left: 6px; }
+    .screw-tr { top: 6px; right: 6px; }
+    .screw-bl { bottom: 6px; left: 6px; }
+    .screw-br { bottom: 6px; right: 6px; }
+
+    /* =========================================================
+       3. MISSION DOSSIER (RETRACTABLE TACTICAL STAGE SELECT)
+       ========================================================= */
+    #dossier-modal {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 7, 10, 0.88);
+      backdrop-filter: blur(10px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #dossier-modal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .dossier-card {
+      width: 90%;
+      max-width: 820px;
+      background: #0d111a;
+      border: 1px solid #2d3850;
+      border-radius: 6px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.85), 0 0 25px rgba(225, 29, 72, 0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(12px) scale(0.98);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #dossier-modal.active .dossier-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .dossier-header {
+      padding: 12px 18px;
+      background: linear-gradient(90deg, #161b29 0%, #0d111a 100%);
+      border-bottom: 1px solid #222b40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dossier-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #fb7185;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dossier-close {
+      background: transparent;
+      border: 1px solid #334155;
+      color: #94a3b8;
+      padding: 3px 8px;
       border-radius: 3px;
-      border: 1px solid #2d374e;
-      font-family: monospace;
-      font-weight: bold;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .dossier-close:hover {
+      background: #334155;
+      color: #fff;
+    }
+
+    .dossier-body {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .sector-column {
+      background: #090c13;
+      border: 1px solid #1c2333;
+      border-radius: 4px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sector-header {
+      border-bottom: 1px solid #1e2638;
+      padding-bottom: 6px;
+    }
+
+    .sector-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--cyan-telemetry);
+      letter-spacing: 0.06em;
+    }
+
+    .sector-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-top: 2px;
+    }
+
+    .sector-mutator {
+      font-size: 10px;
+      color: #f59e0b;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .stage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stage-btn {
+      width: 100%;
+      background: #141824;
+      color: #cbd5e1;
+      border: 1px solid #28334a;
+      padding: 8px 10px;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .stage-btn:hover {
+      background: #20273a;
+      color: #ffffff;
+      border-color: #3b4968;
+    }
+
+    .stage-btn.active {
+      background: var(--crimson-core);
+      border-color: var(--crimson-hover);
+      color: #ffffff;
+      box-shadow: 0 0 12px var(--crimson-glow);
+    }
+
+    .stage-btn.boss-btn {
+      border-color: rgba(225, 29, 72, 0.4);
+      background: #1a1420;
+      color: #fca5a5;
+    }
+
+    .stage-btn.boss-btn.active {
+      background: var(--crimson-core);
+      color: #ffffff;
+    }
+
+    .stage-code {
+      font-weight: 800;
+    }
+
+    .stage-label {
+      font-size: 10px;
+      opacity: 0.85;
+    }
+
+    .dossier-footer {
+      padding: 10px 18px;
+      background: #090c13;
+      border-top: 1px solid #1a2233;
+      font-size: 11px;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* =========================================================
+       4. BOTTOM TACTICAL KEYBIND STRIP
+       ========================================================= */
+    #bottom-bar {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 6px 12px;
+      background: rgba(13, 16, 23, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      z-index: 20;
+    }
+
+    .keybind-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      color: #7d8ea8;
+    }
+
+    .keybind-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .kbd {
+      background: #171d2b;
+      color: #38bdf8;
+      border: 1px solid #2d3850;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    }
+
+    .kbd-accent {
+      background: rgba(225, 29, 72, 0.2);
+      color: #fb7185;
+      border-color: var(--crimson-core);
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 860px) {
+      .dossier-body {
+        grid-template-columns: 1fr;
+      }
+      .brand-mark span.full-title {
+        display: none;
+      }
+      .keybind-strip {
+        gap: 8px;
+        font-size: 10px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div id="top-bar">
-    <div class="brand">
-      <span>DARK ANIME SURVIVAL: 3 FLOORS</span>
-      <span class="badge-fps" id="assetStatus">Đang tải...</span>
+  <!-- TOP COMMAND DECK -->
+  <header id="top-bar">
+    <div class="telemetry-group">
+      <div class="brand-mark">
+        <div class="status-beacon"></div>
+        <span>ZED-2D</span>
+        <span class="full-title" style="color:var(--text-sub); font-weight:600;">// BIOHAZARD PROTOCOL</span>
+      </div>
+      <div class="telemetry-chip" id="assetStatus">LOADING SENSORS...</div>
     </div>
-    <div class="stage-buttons">
-      <button id="btn-audio-toggle" class="stage-btn" onclick="window.toggleAudioFromUI()" style="margin-right:6px; background:#1e293b; color:#38bdf8; border-color:#334155;" title="Phím tắt [M]">🔊 Âm Thanh: BẬT</button>
-      <div class="floor-group">
-        <span class="floor-label">Tầng 1:</span>
-        <button class="stage-btn active" data-stage="0" onclick="window.selectStageFromUI(0)">1-1</button>
-        <button class="stage-btn" data-stage="1" onclick="window.selectStageFromUI(1)">1-2</button>
-        <button class="stage-btn" data-stage="2" onclick="window.selectStageFromUI(2)">1-3</button>
+
+    <div class="utility-group">
+      <button id="btn-audio-toggle" class="action-btn" onclick="window.toggleAudioFromUI()" title="Phím tắt [M]">
+        <span id="audio-icon">🔊</span> <span id="audio-label">ÂM THANH: BẬT</span>
+      </button>
+
+      <button id="btn-crt-toggle" class="action-btn active" onclick="window.toggleCrtFilter()" title="Phím tắt [O]">
+        <span>📺</span> <span>CRT: ON</span>
+      </button>
+
+      <button id="btn-fullscreen" class="action-btn" onclick="window.toggleFullscreen()" title="Phím tắt [F]">
+        <span>⛶</span> <span>FULLSCREEN</span>
+      </button>
+
+      <button class="action-btn dossier-btn" onclick="window.toggleDossierModal()" title="Phím tắt [TAB]">
+        <span>📋</span> <span>CHIẾN DỊCH [TAB]</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- SCREEN CHASSIS & GAME CANVAS -->
+  <main id="monitor-chassis">
+    <div id="game-container">
+      <div class="bezel-screw screw-tl"></div>
+      <div class="bezel-screw screw-tr"></div>
+      <div class="bezel-screw screw-bl"></div>
+      <div class="bezel-screw screw-br"></div>
+
+      <div id="crtOverlay" class="crt-overlay"></div>
+      <canvas id="gameCanvas" width="480" height="270"></canvas>
+    </div>
+  </main>
+
+  <!-- TACTICAL MISSION DOSSIER MODAL -->
+  <div id="dossier-modal" onclick="if(event.target===this) window.toggleDossierModal();">
+    <div class="dossier-card">
+      <div class="dossier-header">
+        <div class="dossier-title">
+          <span>// HỒ SƠ CHIẾN DỊCH: ĐIỀU ĐỘNG CÁC TẦNG [1 - 3]</span>
+        </div>
+        <button class="dossier-close" onclick="window.toggleDossierModal()">ĐÓNG [ESC / TAB]</button>
       </div>
-      <div class="floor-group">
-        <span class="floor-label">Tầng 2:</span>
-        <button class="stage-btn" data-stage="3" onclick="window.selectStageFromUI(3)">2-1</button>
-        <button class="stage-btn" data-stage="4" onclick="window.selectStageFromUI(4)">2-2</button>
-        <button class="stage-btn" data-stage="5" onclick="window.selectStageFromUI(5)">2-3</button>
+
+      <div class="dossier-body">
+        <!-- SECTOR 1 -->
+        <div class="sector-column">
+          <div class="sector-header">
+            <div class="sector-tag">SECTOR 01</div>
+            <div class="sector-name">TRẠM NGOẠI VI</div>
+            <div class="sector-mutator">⚠ Đạn dược khan hiếm • Sương độc (-10% hồi Stamina)</div>
+          </div>
+          <div class="stage-list">
+            <button class="stage-btn active" data-stage="0" onclick="window.deployStage(0)">
+              <span class="stage-code">1-1</span>
+              <span class="stage-label">Trạm Gác Tiền Tiêu</span>
+            </button>
+            <button class="stage-btn" data-stage="1" onclick="window.deployStage(1)">
+              <span class="stage-code">1-2</span>
+              <span class="stage-label">Doanh Trại Bỏ Hoang</span>
+            </button>
+            <button class="stage-btn" data-stage="2" onclick="window.deployStage(2)">
+              <span class="stage-code">1-3</span>
+              <span class="stage-label">Cổng Chắn Thoát Hiểm</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SECTOR 2 -->
+        <div class="sector-column">
+          <div class="sector-header">
+            <div class="sector-tag">SECTOR 02</div>
+            <div class="sector-name">ỐNG THOÁT THẢI</div>
+            <div class="sector-mutator">☣ Quái phun axit & quái chạy nhanh gia tăng</div>
+          </div>
+          <div class="stage-list">
+            <button class="stage-btn" data-stage="3" onclick="window.deployStage(3)">
+              <span class="stage-code">2-1</span>
+              <span class="stage-label">Kênh Dẫn Nước Thải</span>
+            </button>
+            <button class="stage-btn" data-stage="4" onclick="window.deployStage(4)">
+              <span class="stage-code">2-2</span>
+              <span class="stage-label">Kho Hóa Chất Rò Rỉ</span>
+            </button>
+            <button class="stage-btn" data-stage="5" onclick="window.deployStage(5)">
+              <span class="stage-code">2-3</span>
+              <span class="stage-label">Trạm Bơm Áp Suất Cao</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SECTOR 3 -->
+        <div class="sector-column">
+          <div class="sector-header">
+            <div class="sector-tag" style="color:#fb7185;">SECTOR 03 (BIO-HAZARD)</div>
+            <div class="sector-name">TỔ MẪU SINH HỌC</div>
+            <div class="sector-mutator">☠ Kén quái nở liên tục • Bio-Titan Boss thức tỉnh</div>
+          </div>
+          <div class="stage-list">
+            <button class="stage-btn" data-stage="6" onclick="window.deployStage(6)">
+              <span class="stage-code">3-1</span>
+              <span class="stage-label">Khu Cách Ly Cấp 4</span>
+            </button>
+            <button class="stage-btn" data-stage="7" onclick="window.deployStage(7)">
+              <span class="stage-code">3-2</span>
+              <span class="stage-label">Lò Hỏa Táng Ngầm</span>
+            </button>
+            <button class="stage-btn boss-btn" data-stage="8" onclick="window.deployStage(8)">
+              <span class="stage-code">3-3</span>
+              <span class="stage-label">BIO-TITAN BOSS</span>
+            </button>
+          </div>
+        </div>
       </div>
-      <div class="floor-group">
-        <span class="floor-label">Tầng 3:</span>
-        <button class="stage-btn" data-stage="6" onclick="window.selectStageFromUI(6)">3-1</button>
-        <button class="stage-btn" data-stage="7" onclick="window.selectStageFromUI(7)">3-2</button>
-        <button class="stage-btn" data-stage="8" onclick="window.selectStageFromUI(8)">3-3 BOSS</button>
+
+      <div class="dossier-footer">
+        <span>Gợi ý: Nhặt Scrap Metal & Gunpowder để chế đạn [C] trước khi đối đầu Boss</span>
+        <span>Phím tắt: [1..3] Đổi súng | [Q] Đẩy cận chiến | [Space] Lăn né</span>
       </div>
     </div>
   </div>
 
-  <div id="game-container">
-    <canvas id="gameCanvas" width="480" height="270"></canvas>
-  </div>
+  <!-- BOTTOM KEYBIND STRIP -->
+  <footer id="bottom-bar">
+    <div class="keybind-strip">
+      <div class="keybind-item"><span class="kbd">W A S D</span> Di Chuyển</div>
+      <div class="keybind-item"><span class="kbd">CHUỘT TRÁI</span> Bắn</div>
+      <div class="keybind-item"><span class="kbd">SPACE</span> Lăn Né</div>
+      <div class="keybind-item"><span class="kbd kbd-accent">Q</span> ĐẨY CẬN CHIẾN</div>
+      <div class="keybind-item"><span class="kbd">1 2 3</span> Đổi Súng</div>
+      <div class="keybind-item"><span class="kbd">C</span> Chế Đạn (3/màn)</div>
+      <div class="keybind-item"><span class="kbd">H</span> Medkit</div>
+      <div class="keybind-item"><span class="kbd">E</span> Nâng Cấp/Thoát</div>
+      <div class="keybind-item"><span class="kbd">TAB</span> Hồ Sơ Màn</div>
+      <div class="keybind-item"><span class="kbd">M</span> Âm Thanh</div>
+      <div class="keybind-item"><span class="kbd">O</span> CRT</div>
+      <div class="keybind-item"><span class="kbd">F</span> Toàn Màn Hình</div>
+    </div>
+  </footer>
 
-  <div id="controls-hint">
-    <span>W/A/S/D</span> Di chuyển &nbsp;|&nbsp;
-    <span>Chuột Trái</span> Bắn &nbsp;|&nbsp;
-    <span>Space</span> Lăn né &nbsp;|&nbsp;
-    <span>Q</span> ĐẨY CẬN CHIẾN (Dí sát đẩy văng & choáng) &nbsp;|&nbsp;
-    <span>1 / 2 / 3</span> Đổi súng &nbsp;|&nbsp;
-    <span>C</span> Chế đạn (3 lần/màn) &nbsp;|&nbsp;
-    <span>H</span> Medkit &nbsp;|&nbsp;
-    <span>E</span> Nâng cấp / Thoát &nbsp;|&nbsp;
-    <span>M</span> Bật/Tắt Âm Thanh
-  </div>
+  <script>
+    // =========================================================
+    // FRONTEND INTERACTION LOGIC (Audio, CRT, Fullscreen, Modal)
+    // =========================================================
+    let isCrtEnabled = true;
 
-  <script src="game.js"></script>
+    window.toggleCrtFilter = function() {
+      isCrtEnabled = !isCrtEnabled;
+      const crtEl = document.getElementById('crtOverlay');
+      const crtBtn = document.getElementById('btn-crt-toggle');
+      if (crtEl) crtEl.classList.toggle('disabled', !isCrtEnabled);
+      if (crtBtn) {
+        crtBtn.classList.toggle('active', isCrtEnabled);
+        crtBtn.querySelector('span:last-child').textContent = isCrtEnabled ? 'CRT: ON' : 'CRT: OFF';
+      }
+    };
+
+    window.toggleFullscreen = function() {
+      const container = document.getElementById('game-container');
+      if (!document.fullscreenElement) {
+        if (container.requestFullscreen) {
+          container.requestFullscreen();
+        } else if (container.webkitRequestFullscreen) {
+          container.webkitRequestFullscreen();
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    };
+
+    window.toggleDossierModal = function() {
+      const modal = document.getElementById('dossier-modal');
+      if (modal) {
+        modal.classList.toggle('active');
+      }
+    };
+
+    window.deployStage = function(idx) {
+      if (window.selectStageFromUI) {
+        window.selectStageFromUI(idx);
+      }
+      window.toggleDossierModal();
+    };
+
+    // Global Key shortcuts for Web Front (F = Fullscreen, O = CRT, Tab = Dossier)
+    window.addEventListener('keydown', function(e) {
+      if (e.code === 'KeyF') {
+        window.toggleFullscreen();
+      } else if (e.code === 'KeyO') {
+        window.toggleCrtFilter();
+      } else if (e.code === 'Tab') {
+        e.preventDefault();
+        window.toggleDossierModal();
+      } else if (e.code === 'Escape') {
+        const modal = document.getElementById('dossier-modal');
+        if (modal && modal.classList.contains('active')) {
+          e.preventDefault();
+          modal.classList.remove('active');
+        }
+      }
+    });
+  </script>
+
+  <script src="game.js?v=2.2"></script>
 </body>
 </html>
